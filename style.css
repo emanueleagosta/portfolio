@@ -103,8 +103,6 @@ a:focus-visible, button:focus-visible {
   backdrop-filter: var(--nav-blur);
   -webkit-backdrop-filter: var(--nav-blur);
   background: var(--nav-bg);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
 }
 
 .nav-inner {
@@ -1175,6 +1173,25 @@ a:focus-visible, button:focus-visible {
     padding: 12px var(--nav-h-padding);
   }
 
+  .nav-right {
+    display: none;
+  }
+
+  .nav-center {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: var(--spacing-sm);
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .nav-center::-webkit-scrollbar {
+    display: none;
+  }
+
   .project-grid {
     grid-template-columns: 1fr !important;
     gap: var(--spacing-md);
@@ -1618,4 +1635,121 @@ a:focus-visible, button:focus-visible {
 .about-view.active .about-right-col {
   animation: fadeSlideUp 0.6s var(--ease-spring) both;
   animation-delay: 0.25s;
+}
+
+
+/* ============================================
+   MOBILE HAMBURGER MENU
+   ============================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 24px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 102; /* Above overlay */
+  padding: 0;
+  margin-left: auto;
+}
+
+.hamburger span {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s linear;
+  position: relative;
+  transform-origin: 1px;
+}
+
+/* Open State */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--nav-bg);
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+  z-index: 101;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.4s var(--ease-spring), transform 0.4s var(--ease-spring);
+}
+
+.mobile-menu.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--spacing-2xl);
+  gap: var(--spacing-2xl);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.mobile-nav-link {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s var(--ease);
+}
+.mobile-nav-link.active,
+.mobile-nav-link:hover {
+  color: var(--text-primary);
+}
+
+.mobile-social-links {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.mobile-social-links a {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s var(--ease);
+}
+.mobile-social-links a:hover {
+  color: var(--text-primary);
+}
+
+/* Fix mobile media query overriding display none */
+@media (max-width: 600px) {
+  .hamburger {
+    display: flex;
+  }
+  .nav-center {
+    display: none !important;
+  }
 }

@@ -56,8 +56,30 @@
         <a href="https://www.linkedin.com/in/emanueleagosta/" class="nav-link" target="_blank"
           rel="noopener">LinkedIn</a>
       </div>
+      <!-- Hamburger Button (Mobile Only) -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <div class="mobile-nav-links">
+        <button class="mobile-nav-link active" data-filter="work">Work</button>
+        <button class="mobile-nav-link" data-filter="talks">Talks & Workshops</button>
+        <button class="mobile-nav-link" data-filter="writing">Writing</button>
+        <button class="mobile-nav-link" id="mobile-about-toggle">About</button>
+      </div>
+      <div class="mobile-social-links">
+        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main class="main-layout">
@@ -383,6 +405,42 @@
   </div>
 
   <script src="script.js"></script>
+  <!-- Mobile Menu JS -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+      
+      if (hamburgerBtn && mobileMenu) {
+        hamburgerBtn.addEventListener("click", () => {
+          hamburgerBtn.classList.toggle("active");
+          mobileMenu.classList.toggle("active");
+          document.body.style.overflow = mobileMenu.classList.contains("active") ? "hidden" : "";
+        });
+
+        mobileNavLinks.forEach(link => {
+          link.addEventListener("click", () => {
+            hamburgerBtn.classList.remove("active");
+            mobileMenu.classList.remove("active");
+            document.body.style.overflow = "";
+            
+            const filterId = link.getAttribute("data-filter");
+            if (filterId) {
+              const desktopBtn = document.querySelector(".filter-pill[data-filter='" + filterId + "']");
+              if (desktopBtn) desktopBtn.click();
+              
+              mobileNavLinks.forEach(btn => btn.classList.remove("active"));
+              link.classList.add("active");
+            } else if (link.id === "mobile-about-toggle") {
+              const aboutBtn = document.getElementById("about-toggle");
+              if (aboutBtn) aboutBtn.click();
+            }
+          });
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
