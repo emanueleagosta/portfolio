@@ -1,81 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const filterButtons = document.querySelectorAll('.filter-pill');
-  const projectCards = document.querySelectorAll('.project-card');
-  const grid = document.querySelector('.project-grid');
-
-  // --- Filter & About View logic ---
-  const aboutToggle = document.getElementById('about-toggle');
-  const aboutView = document.getElementById('about-view');
-
-  if (filterButtons.length && grid) {
-    // Normal filter clicks
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        // Remove active from all filters and about
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        if (aboutToggle) aboutToggle.classList.remove('active');
-        
-        button.classList.add('active');
-        
-        // Hide about view, show grid
-        if (aboutView) {
-          aboutView.classList.remove('active');
-          setTimeout(() => {
-            if (!aboutToggle.classList.contains('active')) {
-              aboutView.style.display = 'none';
-              grid.style.display = '';
-              refreshFilter();
-            }
-          }, 400); // match CSS transition duration
-        } else {
-          refreshFilter();
-        }
-      });
-    });
-
-    // About toggle click
-    if (aboutToggle && aboutView) {
-      aboutToggle.addEventListener('click', () => {
-        // Remove active from filters
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        aboutToggle.classList.add('active');
-
-        // Hide grid, show about view
-        grid.style.display = 'none';
-        
-        // Ensure Hero Section is visible
-        const heroSection = document.querySelector('.hero-section');
-        if (heroSection) heroSection.style.display = 'flex';
-        
-        // Ensure section labels are hidden
-        const labels = document.querySelectorAll('.grid-section-label');
-        labels.forEach(label => label.style.display = 'none');
-        
-        // Ensure fallback is hidden
-        const fallback = document.getElementById('articles-fallback');
-        if (fallback) fallback.style.display = 'none';
-
-        // Add small delay to ensure display:grid applied before triggering transition
-        aboutView.style.display = 'grid';
-        setTimeout(() => {
-          aboutView.classList.add('active');
-        }, 10);
-      });
-    }
-
-    // Trigger initial filter
-    const defaultFilter = document.querySelector('.filter-pill.active');
-    if (defaultFilter) {
-      defaultFilter.click();
-    }
-  }
+  const container = document.getElementById('articles-container');
+  if (!container) return;
 
   // --- Dynamic Articles from Create with Swift ---
   // Ghost Content API: public, CORS-enabled, JSON, single request — no proxies needed
   const GHOST_API = 'https://create-with-swift.ghost.io/ghost/api/content/posts/';
   const GHOST_KEY = 'b69d3c353eb5dc4c23659ee250';
 
-  // Hardcoded fallback — loads instantly if API unreachable
+  // Cached articles keep the list available while Ghost responds.
   const FALLBACK_ARTICLES = [
     { title: "Exploring a new visual language: Liquid Glass", url: "https://www.createwithswift.com/exploring-a-new-visual-language-liquid-glass/", image: "https://storage.ghost.io/c/74/1b/741b667e-bca4-4d4a-a324-2feaee7a1038/content/images/2025/06/createwithswift.com-exploring-a-new-visual-language-liquid-glass-01.png", category: "App Design", subtitle: "Understand Apple\u2019s new design language and learn how to use it." },
     { title: "WWDC 2025: What\u2019s new for the Apple community?", url: "https://www.createwithswift.com/wwdc-2025-whats-new-for-the-apple-community/", image: "https://storage.ghost.io/c/74/1b/741b667e-bca4-4d4a-a324-2feaee7a1038/content/images/2025/06/createwithswift.com-wwdc-2025-whats-new-for-the-apple-community.jpg", category: "WWDC", subtitle: "This article covers the most inspiring new releases from WWDC 2025 and showcases some of our highlights from the developer conference." },
@@ -98,132 +30,81 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: "Creating App Prototypes from Low to High-Fidelity", url: "https://www.createwithswift.com/creating-app-prototypes-from-low-to-high-fidelity/", image: "https://storage.ghost.io/c/74/1b/741b667e-bca4-4d4a-a324-2feaee7a1038/content/images/2023/01/createwithswift.com-app-design-process-from-low-fidelity-to-high-fidelity-1.png", category: "UX Design", subtitle: "Dive deeper into the app design process and understand how to create an intuitive user experience with low and high-fidelity prototypes." }
   ];
 
+  const articleUrl = url => new URL(url).pathname.replace(/\/$/, '');
+
   function renderArticles(articles) {
-    const container = document.getElementById('articles-container');
-    const fallback = document.getElementById('articles-fallback');
-    if (!container) return;
-
-    // Clear skeletons
-    container.innerHTML = '';
-
-    articles.forEach((article, i) => {
+    const selectedUrls = new Set(
+      [...document.querySelectorAll('.selected-writing-card')].map(link => articleUrl(link.href))
+    );
+    const cards = articles.filter(article => {
+      const path = articleUrl(article.url);
+      if (selectedUrls.has(path)) return false;
+      selectedUrls.add(path);
+      return true;
+    }).map(article => {
       const card = document.createElement('a');
       card.href = article.url;
       card.target = '_blank';
       card.rel = 'noopener';
-      card.className = 'project-card small-card';
-      card.dataset.category = 'writing';
+      card.className = 'article-card';
 
-      // Initial hidden state for animation
-      card.style.display = 'none';
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(8px)';
+      if (article.image) {
+        const thumbnail = document.createElement('div');
+        thumbnail.className = 'article-media';
 
-      card.innerHTML = `
-        <div class="project-thumbnail">
-          ${article.category ? `<span class="card-pill">${article.category}</span>` : ''}
-          <img src="${article.image}" alt="${article.title}" class="thumbnail-img" loading="lazy">
-        </div>
-        <div class="project-info">
-          <h3 class="project-title">${article.title}</h3>
-          <p class="project-subtitle">${article.subtitle}</p>
-        </div>
-      `;
+        const image = document.createElement('img');
+        image.src = article.image;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        if (/\.gif(?:[?#]|$)/i.test(article.image)) image.classList.add('article-image-animated');
+        image.addEventListener('error', () => image.remove(), { once: true });
 
-      container.appendChild(card);
+        thumbnail.append(image);
+        card.append(thumbnail);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'article-copy';
+      if (article.category) {
+        const category = document.createElement('p');
+        category.className = 'archive-meta';
+        category.textContent = article.category;
+        info.append(category);
+      }
+
+      const title = document.createElement('h3');
+      title.textContent = article.title;
+      info.append(title);
+
+      if (article.subtitle) {
+        const description = document.createElement('p');
+        description.className = 'article-description';
+        description.textContent = article.subtitle;
+        info.append(description);
+      }
+
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+
+      arrow.className = 'article-arrow';
+      card.append(info, arrow);
+      return card;
     });
 
-    // Re-trigger the active filter to register new cards
-    refreshFilter();
-  }
-
-  function refreshFilter() {
-    // Re-query all project cards including dynamically added ones
-    const allCards = document.querySelectorAll('.project-card');
-    const activeFilter = document.querySelector('.filter-pill.active');
-
-    if (!activeFilter || !grid) return;
-
-    const filter = activeFilter.dataset.filter;
-
-    allCards.forEach(card => {
-      // Ensure transition is set for animation
-      card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
-      if (card.dataset.category === filter) {
-        card.style.display = '';
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(8px)';
-      } else {
-        card.style.display = 'none';
-        card.style.opacity = '0';
-      }
-    });
-
-    // Hide/show hero section and labels based on active filter
-    const heroSection = document.querySelector('.hero-section');
-    if (heroSection) {
-      if (filter !== 'work') {
-        heroSection.style.display = 'none';
-      } else {
-        heroSection.style.display = 'flex';
-      }
-    }
-
-    const labels = document.querySelectorAll('.grid-section-label');
-    labels.forEach(label => {
-      if (label.dataset.category === filter) {
-        label.style.display = '';
-      } else {
-        label.style.display = 'none';
-      }
-    });
-
-    // Hide/show articles fallback based on active filter
-    const fallback = document.getElementById('articles-fallback');
-    if (fallback) {
-      if (filter !== 'writing') {
-        fallback.style.display = 'none';
-      }
-      // Note: fallback display is managed by loadArticles when filter IS 'writing'
-    }
-
-    // Adjust grid columns for articles and talks via CSS class
-    if (filter === 'writing' || filter === 'talks') {
-      grid.classList.add('grid-4col');
-    } else {
-      grid.classList.remove('grid-4col');
-    }
-
-    // Collect visible cards and stagger their animation
-    const visibleCards = [...allCards].filter(c => c.dataset.category === filter);
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        visibleCards.forEach((card, i) => {
-          card.style.transitionDelay = `${i * 0.04}s`;
-          card.style.opacity = '1';
-          card.style.transform = 'translateY(0)';
-        });
-        // Clear delays after animation completes
-        setTimeout(() => {
-          visibleCards.forEach(card => {
-            card.style.transitionDelay = '';
-          });
-        }, visibleCards.length * 40 + 400);
-      });
-    });
+    container.replaceChildren(...cards);
+    container.dispatchEvent(new Event('articlesrendered'));
   }
 
   async function loadArticles() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+
     try {
       // Single fast JSON request — no CORS proxies, no HTML scraping
       const apiUrl = `${GHOST_API}?key=${GHOST_KEY}&filter=authors:emanueleagosta&fields=title,url,feature_image,excerpt&include=tags&limit=all`;
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-
       const response = await fetch(apiUrl, { signal: controller.signal });
-      clearTimeout(timeout);
-
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
 
@@ -235,45 +116,16 @@ document.addEventListener('DOMContentLoaded', () => {
         subtitle: post.excerpt || ''
       }));
 
-      if (articles.length > 0) {
+      if (articles.length && !container.contains(document.activeElement)) {
         renderArticles(articles);
-      } else {
-        throw new Error('No articles found');
       }
     } catch (error) {
       console.warn('Ghost API unavailable, using cached articles:', error);
-      // Instant fallback — hardcoded data, zero network dependency
-      renderArticles(FALLBACK_ARTICLES);
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
-  // Load articles
+  renderArticles(FALLBACK_ARTICLES);
   loadArticles();
-});
-
-// --- NDA Alert ---
-window.showNDAAlert = function(e) {
-  if (e) e.preventDefault();
-  const ndaAlert = document.getElementById('nda-alert');
-  if (ndaAlert) {
-    ndaAlert.classList.add('show');
-    ndaAlert.setAttribute('aria-hidden', 'false');
-    // auto hide after 5s
-    setTimeout(closeNDAAlert, 5000);
-  }
-};
-
-window.closeNDAAlert = function() {
-  const ndaAlert = document.getElementById('nda-alert');
-  if (ndaAlert) {
-    ndaAlert.classList.remove('show');
-    ndaAlert.setAttribute('aria-hidden', 'true');
-  }
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  const ndaCloseBtn = document.getElementById('nda-close');
-  if (ndaCloseBtn) {
-    ndaCloseBtn.addEventListener('click', closeNDAAlert);
-  }
 });

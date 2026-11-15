@@ -4,443 +4,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emanuele Agosta – Product Designer</title>
+  <title>Emanuele Agosta | Product Designer and Apple Certified Trainer</title>
   <meta name="description"
-    content="Portfolio of Emanuele Agosta – Product Designer specializing in UI/UX Design, Spatial Computing, visionOS, iOS and macOS apps. Apple Certified Trainer, conference speaker, and Learning Experience Designer based in Amsterdam.">
+    content="Product Designer and Apple Certified Trainer. Instructional Designer at Tesla, previously Senior Design Mentor at Apple Developer Academy. Explore my work, talks, and writing.">
   <meta name="keywords"
-    content="Emanuele Agosta, Product Designer, UX Designer, UI Designer, Spatial Computing, visionOS, Apple Vision Pro, iOS, macOS, SwiftUI, Apple Certified Trainer, Interaction Design, Learning Experience Design, Amsterdam, Tesla, Apple Developer Academy, designFAO, SwiftConf, Let's Vision, Figma, Xcode, User Research, Prototyping">
+    content="Emanuele Agosta, product design, Apple platforms, iPhone Duo, iOS, iPadOS, macOS, visionOS, interaction design, design education">
   <meta name="author" content="Emanuele Agosta">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://emanueleagosta.github.io/portfolio/">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Emanuele Agosta – Product Designer">
+  <meta property="og:title" content="Emanuele Agosta | Product Designer and Apple Certified Trainer">
   <meta property="og:description"
-    content="Portfolio of Emanuele Agosta – Product Designer specializing in UI/UX, Spatial Computing, visionOS, iOS and macOS apps.">
+    content="Product Designer and Apple Certified Trainer. Instructional Designer at Tesla, previously Senior Design Mentor at Apple Developer Academy. Explore my work, talks, and writing.">
   <meta property="og:url" content="https://emanueleagosta.github.io/portfolio/">
-  <meta property="og:image" content="https://emanueleagosta.github.io/portfolio/Assets/General%20Assets/open-graph.png">
+  <meta property="og:image" content="https://emanueleagosta.github.io/portfolio/assets/general-assets/open-graph.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emanuele Agosta – Product Designer">
+  <meta name="twitter:title" content="Emanuele Agosta | Product Designer and Apple Certified Trainer">
   <meta name="twitter:description"
-    content="Portfolio of Emanuele Agosta – Product Designer specializing in UI/UX, Spatial Computing, visionOS, iOS and macOS apps.">
+    content="Product Designer and Apple Certified Trainer. Instructional Designer at Tesla, previously Senior Design Mentor at Apple Developer Academy. Explore my work, talks, and writing.">
   <meta name="twitter:image"
-    content="https://emanueleagosta.github.io/portfolio/Assets/General%20Assets/open-graph.png">
+    content="https://emanueleagosta.github.io/portfolio/assets/general-assets/open-graph.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="Assets/General Assets/favicon.png">
-  <link rel="apple-touch-icon" href="Assets/General Assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/general-assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/general-assets/favicon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=editorial-layout-6">
+  <script src="navigation.js?v=editorial-layout-6" defer></script>
 </head>
 
-<body>
-
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <div class="nav-center">
-        <button class="filter-pill active" data-filter="work">Work</button>
-        <button class="filter-pill" data-filter="talks">Talks & Workshops</button>
-        <button class="filter-pill" data-filter="writing">Writing</button>
-        <button class="filter-pill" id="about-toggle">About</button>
-      </div>
-      <div class="nav-right" style="margin-left: auto;">
-        <a href="https://www.behance.net/emanueleagosta" class="nav-link" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.linkedin.com/in/emanueleagosta/" class="nav-link" target="_blank"
-          rel="noopener">LinkedIn</a>
-      </div>
-      <!-- Hamburger Button (Mobile Only) -->
-      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<body class="work-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="portfolio-header">
+    <div class="portfolio-shell portfolio-header-inner">
+      <nav class="portfolio-nav" aria-label="Main navigation">
+        <span class="portfolio-nav-selection" aria-hidden="true"></span>
+        <a href="index.html" aria-current="page">Work</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="writing.html">Writing</a>
+        <a href="about.html">About</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu" id="mobile-menu">
-    <div class="mobile-menu-inner">
-      <div class="mobile-nav-links">
-        <button class="mobile-nav-link active" data-filter="work">Work</button>
-        <button class="mobile-nav-link" data-filter="talks">Talks & Workshops</button>
-        <button class="mobile-nav-link" data-filter="writing">Writing</button>
-        <button class="mobile-nav-link" id="mobile-about-toggle">About</button>
+  <main class="work-main" id="main-content" tabindex="-1">
+    <section class="portfolio-shell work-intro" aria-labelledby="work-title">
+      <img src="assets/general-assets/emanuele-agosta-work-portrait.jpg" width="432" height="432" alt="">
+      <div>
+        <h1 id="work-title">Emanuele Agosta</h1>
+        <p class="work-intro-role">Product Designer and Apple Certified Trainer.</p>
+        <p class="work-intro-history">
+          Instructional Designer at <a href="https://www.tesla.com/" target="_blank" rel="noopener">Tesla</a>.<br>
+          Previously Senior Design Mentor at <a href="https://developer.apple.com/academies/" target="_blank" rel="noopener">Apple Developer Academy</a>.
+        </p>
       </div>
-      <div class="mobile-social-links">
-        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Main Content -->
-  <main class="main-layout">
-    <section class="archive-column">
-
-      <!-- Hero Section -->
-      <style>
-        .hero-link {
-          color: var(--text-primary);
-          text-decoration: none;
-          position: relative;
-          display: inline-block;
-          transition: color 0.2s ease;
-        }
-
-        .hero-link::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          bottom: -2px;
-          width: 100%;
-          height: 1px;
-          background: var(--text-primary);
-          transform: scaleX(0);
-          transform-origin: right;
-          transition: transform 0.3s ease;
-        }
-
-        .hero-link:hover {
-          color: var(--text-primary);
-        }
-
-        .hero-link:hover::after {
-          transform: scaleX(1);
-          transform-origin: left;
-        }
-      </style>
-      <div class="hero-section" id="hero"
-        style="display: flex; align-items: flex-start; gap: 20px; margin-bottom: 48px; animation: fadeInUp 0.8s ease both;">
-        <img loading="lazy" src="Assets/General Assets/emanuele_agosta_profile.jpg" alt="Emanuele Agosta"
-          style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 4px;">
-
-        <div class="hero-text"
-          style="display: flex; flex-direction: column; justify-content: space-between; min-height: 96px; padding: 2px 0;">
-          <!-- Top Group -->
-          <div>
-            <h1 class="hero-name" style="margin: 0 0 2px 0;">Emanuele Agosta</h1>
-            <div class="hero-role" style="margin: 0;">Product Designer and Apple Certified Trainer.
+    <section class="work-collection" aria-label="Projects">
+      <div class="portfolio-shell work-gallery">
+        <article>
+          <a class="work-card" href="projects/b-roll/index.html" aria-labelledby="b-roll-title" aria-describedby="b-roll-description">
+            <div class="work-card-caption">
+              <h2 id="b-roll-title">B.Roll</h2>
+              <p id="b-roll-description">Movies and TV shows, organized around how you watch.</p>
             </div>
-          </div>
-
-          <!-- Bottom Group (Experiences) -->
-          <div
-            style="font-size: 13px; line-height: 1.35; color: #86868b; display: flex; flex-direction: column; gap: 2px;">
-            <div style="margin: 0; padding: 0;">Instructional Designer @ <a href="https://www.tesla.com" target="_blank"
-                rel="noopener" class="hero-link">Tesla</a>.</div>
-            <div style="margin: 0; padding: 0;">Previously Senior Design Mentor @ <a
-                href="https://developer.apple.com/academies/" target="_blank" rel="noopener" class="hero-link">Apple
-                Developer Academy</a>.</div>
-          </div>
-        </div>
-      </div>
-
-    <!-- Project Grid -->
-      <div class="project-grid">
-
-        <a href="project-broll.html" class="project-card wide-card" data-category="work">
-          <div class="project-thumbnail">
-            <img loading="lazy" src="Assets/Product Design/B.Roll/B.Roll-thumbnail.png" alt="B.Roll app thumbnail"
-              class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">B.Roll – Movies & TV Tracker</h3>
-            <p class="project-subtitle">iOS and iPadOS App · 2025</p>
-          </div>
-        </a>
-
-        <a href="project-geoshot.html" class="project-card wide-card" data-category="work">
-          <div class="project-thumbnail">
-            <img loading="lazy" src="Assets/Product Design/Geoshot/Geoshot-thumbnail.png" alt="Geoshot app thumbnail"
-              class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Geoshot - Map Snapshots</h3>
-            <p class="project-subtitle">iOS app · 2024</p>
-          </div>
-        </a>
-
-        <a href="project-medusa.html" class="project-card wide-card" data-category="work">
-          <div class="project-thumbnail">
-            <img loading="lazy" src="Assets/Product Design/Medusa/Medusa-thumbnail.png" alt="Medusa app thumbnail"
-              class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Medusa - Cursor</h3>
-            <p class="project-subtitle">Create with Swift · macOS app · 2025</p>
-          </div>
-        </a>
-
-        <a href="project-lucid.html" class="project-card wide-card" data-category="work">
-          <div class="project-thumbnail">
-            <img loading="lazy" src="Assets/Product Design/Lucid/Lucid-thumbnail.png" alt="Lucid app thumbnail"
-              class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Lucid - Floating Timers</h3>
-            <p class="project-subtitle">Create with Swift · macOS app · 2025</p>
-          </div>
-        </a>
-
-        <a href="project-apple-music-classical.html" class="project-card wide-card" data-category="work">
-          <div class="project-thumbnail">
-            <img loading="lazy" src="Assets/Product Design/Apple Music Classical/Apple_Music_Classical_thumbnail.png"
-              alt="Apple Music Classical thumbnail" class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Apple Music Classical</h3>
-            <p class="project-subtitle">UX Case Study · 2023</p>
-          </div>
-        </a>
-
-        <!-- Articles (dynamically loaded from Create with Swift) -->
-        <div id="articles-container">
-          <!-- Skeleton placeholders shown while loading -->
-          <div class="article-skeleton project-card small-card" data-category="writing">
-            <div class="project-thumbnail skeleton-thumbnail"></div>
-            <div class="project-info">
-              <div class="skeleton-title"></div>
-              <div class="skeleton-subtitle"></div>
+            <div class="work-card-art work-card-art--phone">
+              <img src="assets/product-design/b-roll/b-roll-work.webp"
+                width="660" height="1350" alt="Severance series page in B.Roll on iPhone" fetchpriority="high" decoding="async">
             </div>
-          </div>
-          <div class="article-skeleton project-card small-card" data-category="writing">
-            <div class="project-thumbnail skeleton-thumbnail"></div>
-            <div class="project-info">
-              <div class="skeleton-title"></div>
-              <div class="skeleton-subtitle"></div>
+          </a>
+        </article>
+
+        <article>
+          <a class="work-card" href="projects/geoshot/index.html" aria-labelledby="geoshot-title" aria-describedby="geoshot-description">
+            <div class="work-card-caption">
+              <h2 id="geoshot-title">Geoshot</h2>
+              <p id="geoshot-description">A camera for capturing and sharing places on a map.</p>
             </div>
-          </div>
-          <div class="article-skeleton project-card small-card" data-category="writing">
-            <div class="project-thumbnail skeleton-thumbnail"></div>
-            <div class="project-info">
-              <div class="skeleton-title"></div>
-              <div class="skeleton-subtitle"></div>
+            <div class="work-card-art work-card-art--phone">
+              <img src="assets/product-design/geoshot/geoshot-work.webp"
+                width="660" height="1350" alt="3D map of Florence with capture controls on iPhone" decoding="async">
             </div>
-          </div>
-          <div class="article-skeleton project-card small-card" data-category="writing">
-            <div class="project-thumbnail skeleton-thumbnail"></div>
-            <div class="project-info">
-              <div class="skeleton-title"></div>
-              <div class="skeleton-subtitle"></div>
+          </a>
+        </article>
+
+        <article>
+          <a class="work-card" href="projects/medusa/index.html" aria-labelledby="medusa-title" aria-describedby="medusa-description">
+            <div class="work-card-caption">
+              <h2 id="medusa-title">Medusa</h2>
+              <p id="medusa-description">Making the Mac pointer easier to follow.</p>
             </div>
-          </div>
-        </div>
-        <!-- Fallback if articles fail to load -->
-        <a href="https://www.createwithswift.com/author/emanueleagosta/" target="_blank" rel="noopener"
-          class="articles-fallback" id="articles-fallback" data-category="writing" style="display: none;">
-          View articles on Create with Swift ↗
-        </a>
-
-        <!-- Talks & Workshops -->
-        <a href="https://www.youtube.com/watch?v=yuDELsJElsA" class="project-card small-card" data-category="talks"
-          target="_blank" rel="noopener">
-          <div class="project-thumbnail">
-            <span class="card-pill">Let's Vision 25, China</span>
-            <img loading="lazy" src="Assets/Talks/letsvision.JPG" alt="Let's Vision 25" class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Designing human‑centered spatial experiences</h3>
-            <p class="project-subtitle">How visionOS, gestures and eye‑tracking reshape digital spaces beyond flat
-              screens.</p>
-          </div>
-        </a>
-
-        <a href="#" class="project-card small-card" data-category="talks" onclick="showNDAAlert(event)">
-          <div class="project-thumbnail">
-            <span class="card-pill">designFAO 2024, Portugal</span>
-            <img loading="lazy" src="Assets/Talks/designfao.jpg" alt="designFAO 2024" class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Designing human‑centered spatial experiences</h3>
-            <p class="project-subtitle">From mouse to multi‑touch to spatial input, and what it means for designers.</p>
-          </div>
-        </a>
-
-        <a href="https://www.xrsalento.it/xrsalento2025/demo/design-human-centered-spatial-experiences"
-          class="project-card small-card" data-category="talks" target="_blank" rel="noopener">
-          <div class="project-thumbnail">
-            <span class="card-pill">XRSalento, Italy</span>
-            <img loading="lazy" src="Assets/Talks/xrsalento.jpeg" alt="XRSalento" class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Designing human‑centered spatial experiences</h3>
-            <p class="project-subtitle">Spatial interaction in visionOS and speculative design applied to different
-              fields.</p>
-          </div>
-        </a>
-
-        <a href="https://swiftconf.com/#/" class="project-card small-card" data-category="talks" target="_blank"
-          rel="noopener">
-          <div class="project-thumbnail">
-            <span class="card-pill">SwiftConf 2024, Germany</span>
-            <img loading="lazy" src="Assets/Talks/swifconf.jpeg" alt="SwiftConf 2024" class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Redefining user interactions on visionOS</h3>
-            <p class="project-subtitle">Building next‑generation apps for Apple Vision Pro with eye and gesture input.
-            </p>
-          </div>
-        </a>
-
-        <a href="https://2024.desina.it/ospiti/imaginary-institute" class="project-card small-card"
-          data-category="talks" target="_blank" rel="noopener">
-          <div class="project-thumbnail">
-            <span class="card-pill">DESINA 02 Festival, Napoli</span>
-            <img loading="lazy" src="Assets/Talks/desina.png" alt="DESINA 02 Festival" class="thumbnail-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Redefining the visible: visionOS and the new frontiers of spatial computing</h3>
-            <p class="project-subtitle">Guiding designers and architects through AR and immersive spatial experiences.
-            </p>
-          </div>
-        </a>
-
-      </div>
-      </div>
-      
-      <!-- ABOUT VIEW -->
-      <div class="about-view" id="about-view">
-        <div class="about-left-col">
-          <div class="about-narrative">
-            <h3 class="section-divider">About</h3>
-            <p>Hi, I'm Emanuele.<br>
-            Passionate designer crafting intuitive interfaces and learning ecosystems for global teams.<br>
-            I specialize in simplifying complexity, whether it’s designing human-centered experiences or building scalable enterprise training platforms.</p>
-
-            <p>What I focus on:</p>
-            <ul>
-              <li>✦ Product design for mobile, web, and XR.</li>
-              <li>✦ Learning experience design and curriculum development for global teams.</li>
-              <li>✦ Speaking internationally on design and emerging technology.</li>
-            </ul>
-          </div>
-
-          <div class="work-experience" style="margin-top: var(--spacing-3xl);">
-            <h3 class="section-divider">Work Experience</h3>
-            <div class="work-experience-list">
-              <a href="https://www.tesla.com" target="_blank" rel="noopener" class="work-row">
-                <div class="work-logo">
-                  <img loading="lazy" src="Assets/General Assets/tesla_motors_logo.jpeg" alt="Tesla">
-                </div>
-                <div class="work-info">
-                  <span class="work-company">Tesla <span class="work-arrow">↗</span></span>
-                  <span class="work-role">Instructional Designer</span>
-                  <span class="work-date">2025 - Present</span>
-                </div>
-              </a>
-              <a href="https://developer.apple.com/academies/" target="_blank" rel="noopener" class="work-row">
-                <div class="work-logo">
-                  <img loading="lazy" src="Assets/General Assets/developer_academy_federico_ii_logo.jpeg"
-                    alt="Apple Developer Academy">
-                </div>
-                <div class="work-info">
-                  <span class="work-company">Apple Developer Academy <span class="work-arrow">↗</span></span>
-                  <span class="work-role">Senior Design Mentor</span>
-                  <span class="work-date">2019 - 2025</span>
-                </div>
-              </a>
+            <div class="work-card-art work-card-art--mac">
+              <img src="assets/product-design/medusa/medusa-work.webp"
+                width="1080" height="675" alt="Cursor highlight next to Medusa’s settings on a Mac desktop" loading="lazy" decoding="async">
             </div>
-          </div>
-        </div>
-        
-        <div class="about-right-col">
-          <div class="skills-section">
-            <h3 class="section-divider">Skills</h3>
-            <div class="skills-container">
-              <span class="skill-chip">Product Design</span>
-              <span class="skill-chip">UX/UI Design</span>
-              <span class="skill-chip">Spatial Computing</span>
-              <span class="skill-chip">Instructional Design</span>
-              <span class="skill-chip">Design Systems</span>
-              <span class="skill-chip">Prototyping</span>
+          </a>
+        </article>
+
+        <article>
+          <a class="work-card" href="projects/lucid/index.html" aria-labelledby="lucid-title" aria-describedby="lucid-description">
+            <div class="work-card-caption">
+              <h2 id="lucid-title">Lucid</h2>
+              <p id="lucid-description">Floating timers that fit around your work.</p>
             </div>
-          </div>
-          
-          <div class="contact-section" style="margin-top: var(--spacing-2xl);">
-            <h3 class="section-divider">Get in touch</h3>
-            <div class="contact-links">
-              <div class="contact-row">
-                <span class="contact-label">Email</span>
-                <a href="mailto:emanuele.agosta@icloud.com" class="contact-value">
-                  emanuele.agosta@icloud.com <span class="contact-arrow">↗</span>
-                </a>
-              </div>
-              <div class="contact-row">
-                <span class="contact-label">LinkedIn</span>
-                <a href="https://www.linkedin.com/in/emanueleagosta/?skipRedirect=true" target="_blank" rel="noopener" class="contact-value">
-                  emanueleagosta <span class="contact-arrow">↗</span>
-                </a>
-              </div>
+            <div class="work-card-art work-card-art--mac">
+              <img src="assets/product-design/lucid/lucid-work.webp"
+                width="1080" height="675" alt="Two Lucid timers floating above a Mac desktop" loading="lazy" decoding="async">
             </div>
-          </div>
-        </div>
+          </a>
+        </article>
+
+        <article>
+          <a class="work-card" href="projects/apple-music-classical/index.html" aria-labelledby="apple-music-classical-title" aria-describedby="apple-music-classical-description">
+            <div class="work-card-caption">
+              <h2 id="apple-music-classical-title">Apple Music Classical</h2>
+              <p id="apple-music-classical-description">An independent study of discovery and navigation.</p>
+            </div>
+            <div class="work-card-art work-card-art--phone">
+              <img src="assets/product-design/apple-music-classical/apple-music-classical-work.webp"
+                width="660" height="1350" alt="Proposed Library showing categories and recently added music" loading="lazy" decoding="async">
+            </div>
+          </a>
+        </article>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-copy">&copy; 2026 Emanuele Agosta</p>
+  <footer class="portfolio-shell portfolio-footer">
+    <p>&copy; 2026 Emanuele Agosta</p>
+    <div class="portfolio-footer-links">
+      <a href="mailto:emanuele.agosta@icloud.com">Email</a>
+      <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener">Behance</a>
     </div>
   </footer>
-
-  <div class="nda-alert" id="nda-alert" aria-hidden="true">
-    <p>Protected by NDA. Please reach out to know more about this project.</p>
-    <button class="nda-close" id="nda-close" aria-label="Close">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
+  <div class="work-scroll-edge" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
   </div>
-
-  <script src="script.js"></script>
-  <!-- Mobile Menu JS -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const hamburgerBtn = document.getElementById("hamburger-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
-      
-      if (hamburgerBtn && mobileMenu) {
-        hamburgerBtn.addEventListener("click", () => {
-          hamburgerBtn.classList.toggle("active");
-          mobileMenu.classList.toggle("active");
-          document.body.style.overflow = mobileMenu.classList.contains("active") ? "hidden" : "";
-        });
-
-        mobileNavLinks.forEach(link => {
-          link.addEventListener("click", () => {
-            hamburgerBtn.classList.remove("active");
-            mobileMenu.classList.remove("active");
-            document.body.style.overflow = "";
-            
-            const filterId = link.getAttribute("data-filter");
-            if (filterId) {
-              const desktopBtn = document.querySelector(".filter-pill[data-filter='" + filterId + "']");
-              if (desktopBtn) desktopBtn.click();
-              
-              mobileNavLinks.forEach(btn => btn.classList.remove("active"));
-              link.classList.add("active");
-            } else if (link.id === "mobile-about-toggle") {
-              const aboutBtn = document.getElementById("about-toggle");
-              if (aboutBtn) aboutBtn.click();
-            }
-          });
-        });
-      }
-    });
-  </script>
 </body>
-
 </html>

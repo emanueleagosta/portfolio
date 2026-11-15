@@ -6,28 +6,37 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://emanueleagosta.github.io/portfolio/project-broll.html</loc>
+    <loc>https://emanueleagosta.github.io/portfolio/projects/b-roll/index.html</loc>
     <lastmod>2026-02-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emanueleagosta.github.io/portfolio/project-geoshot.html</loc>
+    <loc>https://emanueleagosta.github.io/portfolio/projects/geoshot/index.html</loc>
     <lastmod>2026-02-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emanueleagosta.github.io/portfolio/project-medusa.html</loc>
+    <loc>https://emanueleagosta.github.io/portfolio/projects/medusa/index.html</loc>
     <lastmod>2026-02-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emanueleagosta.github.io/portfolio/project-lucid.html</loc>
+    <loc>https://emanueleagosta.github.io/portfolio/projects/lucid/index.html</loc>
     <lastmod>2026-02-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emanueleagosta.github.io/portfolio/project-apple-music-classical.html</loc>
+    <loc>https://emanueleagosta.github.io/portfolio/projects/apple-music-classical/index.html</loc>
     <lastmod>2026-02-25</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://emanueleagosta.github.io/portfolio/speaking.html</loc>
+  </url>
+  <url>
+    <loc>https://emanueleagosta.github.io/portfolio/writing.html</loc>
+  </url>
+  <url>
+    <loc>https://emanueleagosta.github.io/portfolio/about.html</loc>
   </url>
 </urlset>
