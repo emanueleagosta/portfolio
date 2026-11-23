@@ -12,9 +12,9 @@
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
-    <link rel="stylesheet" href="../../style.css?v=editorial-layout-6">
-    <link rel="stylesheet" href="../../case-studies.css?v=editorial-layout-6">
-    <script src="../../navigation.js?v=editorial-layout-6" defer></script>
+    <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
+    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
+    <script src="../../navigation.js?v=nav-motion-14" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -30,6 +30,10 @@
           <a href="../../writing.html">Writing</a>
           <a href="../../about.html">About</a>
         </nav>
+        <nav class="portfolio-social" aria-label="Social profiles">
+          <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+          <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        </nav>
       </div>
     </header>
 
@@ -38,17 +42,15 @@
             <a href="../../index.html" class="case-back">← All work</a>
 
             <div class="case-layout">
-                <details class="case-contents" open>
-                    <summary>On this page</summary>
+                <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
-                        <p class="case-chapter-label" aria-hidden="true">On this page</p>
-                        <a href="#overview">The interruption problem</a>
-                        <a href="#features">Independent timer windows</a>
-                        <a href="#entry">Typing a duration</a>
+                        <a href="#overview">Overview</a>
+                        <a href="#features">Floating timer windows</a>
+                        <a href="#entry">Entering a duration</a>
                         <a href="#use-cases">Reading time at a glance</a>
-                        <a href="#design-process">Design takeaway</a>
+                        <a href="#design-process">What we learned</a>
                     </nav>
-                </details>
+                </div>
                 <div class="case-body">
                     <div class="case-hero case-hero--lucid">
                         <header class="case-intro">
@@ -66,7 +68,7 @@
                     </div>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="overview" tabindex="-1">Keep time visible while working in another app</h2>
+                        <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
                             <p>A timer often supports something happening in another app. Someone might be presenting, writing, or running an exercise while keeping track of the time left. Bringing a timer window forward repeatedly interrupts that workflow.</p>
                             <p>I contributed product design to Lucid with the Create with Swift team. Its floating countdowns let people keep time visible alongside the activity they are timing.</p>
@@ -74,7 +76,7 @@
                     </section>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="features" tabindex="-1">Give each countdown its own window</h2>
+                        <h2 class="case-section-title" id="features" tabindex="-1">Floating timer windows</h2>
                         <div class="case-reading">
                             <p>Each timer has its own small window, which can be positioned near the relevant content. Independent controls allow one countdown to pause while another continues.</p>
                             <p>This supports activities with overlapping times. In a workshop, for example, one timer could track the session while another counts down an exercise. The person running it decides where each belongs on their screen.</p>
@@ -87,7 +89,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="entry" tabindex="-1">Start a timer in familiar terms</h2>
+                        <h2 class="case-section-title" id="entry" tabindex="-1">Entering a duration</h2>
                         <div class="case-reading">
                             <p>Lucid accepts a duration typed in familiar terms, such as “25 min.” The input connects the time someone has in mind with the countdown they want to start.</p>
                             <p>The timer list provides a place to manage several countdowns, while the floating windows keep the active readouts close to the work.</p>
@@ -100,7 +102,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Give the remaining time the most space</h2>
+                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Reading time at a glance</h2>
                         <div class="case-reading">
                             <p>The readout occupies most of the floating window, with a visual indicator supporting the remaining time. A translucent surface helps the timer sit within the desktop while retaining a distinct boundary.</p>
                             <p>That balance matters for a utility that stays visible. The timer needs to be easy to find and small enough to position around the content someone is using.</p>
@@ -113,9 +115,9 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="design-process" tabindex="-1">Design the timer around the work it supports</h2>
+                        <h2 class="case-section-title" id="design-process" tabindex="-1">What we learned</h2>
                         <div class="case-reading">
-                            <p>Lucid’s contribution is a focused interaction. Someone can start a countdown, place it where it helps, and continue with another app. The window model, duration entry, and visual hierarchy all support that flow.</p>
+                            <p>A timer can be useful even when it only takes up a corner of the screen. We designed around that moment when you need to check the time and get straight back to what you were doing.</p>
                             <p>A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift</a> project. Created by Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
                         </div>
                     </section>
@@ -135,10 +137,12 @@
     </main>
 
     <footer class="portfolio-shell portfolio-footer">
-        <p>&copy; 2026 Emanuele Agosta</p>
+        <p class="portfolio-footer-credit">&copy; 2026 Emanuele Agosta. All rights reserved.</p>
         <div class="portfolio-footer-links">
-            <a href="../../index.html">All work</a>
-            <a href="#main-content">Back to top ↑</a>
+            <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+            <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+            <a href="../../index.html"><span>All work</span></a>
+            <a href="#main-content"><span>Back to top ↑</span></a>
         </div>
     </footer>
 

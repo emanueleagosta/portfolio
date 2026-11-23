@@ -10,7 +10,7 @@ Welcome to the repository for my personal product design portfolio. This site sh
 
 This portfolio was designed with a focus on minimalism, clean typography, and a seamless user experience that lets the work speak for itself. 
 
-- **Typography:** The site uses [General Sans](https://www.fontshare.com/fonts/general-sans) for headings, body copy, and navigation.
+- **Typography:** [General Sans](https://www.fontshare.com/fonts/general-sans) stays consistent across the site. The shared scale in `style.css` gives page titles, section headings, cards, prose, and labels distinct roles. Case studies use more space between lines for longer reading, while the Work introduction uses a compact identity size beside the portrait.
 - **Color Palette & Theme:** I established a subtle, neutral color palette that ensures high contrast and accessibility without distracting from the vibrant project imagery. The UI components leverage CSS variables for easy theming and consistency.
 - **Component System:** The architecture is built on reusable vanilla HTML/CSS components such as navigation pills, responsive grids for case studies, and structured detail pages, allowing for a scalable and maintainable codebase.
 

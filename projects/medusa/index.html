@@ -12,9 +12,9 @@
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
-    <link rel="stylesheet" href="../../style.css?v=editorial-layout-6">
-    <link rel="stylesheet" href="../../case-studies.css?v=editorial-layout-6">
-    <script src="../../navigation.js?v=editorial-layout-6" defer></script>
+    <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
+    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
+    <script src="../../navigation.js?v=nav-motion-14" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -30,6 +30,10 @@
           <a href="../../writing.html">Writing</a>
           <a href="../../about.html">About</a>
         </nav>
+        <nav class="portfolio-social" aria-label="Social profiles">
+          <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+          <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        </nav>
       </div>
     </header>
 
@@ -38,16 +42,14 @@
             <a href="../../index.html" class="case-back">← All work</a>
 
             <div class="case-layout">
-                <details class="case-contents" open>
-                    <summary>On this page</summary>
+                <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
-                        <p class="case-chapter-label" aria-hidden="true">On this page</p>
-                        <a href="#overview">The disappearing pointer</a>
-                        <a href="#features">Position, movement, and clicks</a>
+                        <a href="#overview">Overview</a>
+                        <a href="#features">Pointer cues</a>
                         <a href="#use-cases">Contrast and visibility</a>
-                        <a href="#design-process">Design takeaway</a>
+                        <a href="#design-process">What we learned</a>
                     </nav>
-                </details>
+                </div>
                 <div class="case-body">
                     <div class="case-hero case-hero--medusa">
                         <header class="case-intro">
@@ -65,7 +67,7 @@
                     </div>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="overview" tabindex="-1">Help an audience find the pointer</h2>
+                        <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
                             <p>During a demonstration, an audience follows the explanation and the movement on screen together. A small pointer can become difficult to locate as it moves between windows or crosses a detailed interface.</p>
                             <p>I contributed product design to Medusa with the Create with Swift team. The app adds visual cues to the Mac pointer so presenters, educators, and people recording their screen can make their actions easier to follow.</p>
@@ -73,10 +75,10 @@
                     </section>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="features" tabindex="-1">Give each pointer cue a distinct job</h2>
+                        <h2 class="case-section-title" id="features" tabindex="-1">Pointer cues</h2>
                         <div class="case-reading">
                             <p>A pointer cue can communicate position, movement, or an action. Medusa gives these moments different visual treatments. An aura emphasizes where the pointer is, a trail makes its path visible, and click feedback identifies when an action occurs.</p>
-                            <p>Keeping those purposes distinct gives the person presenting a way to choose the emphasis that suits the demonstration.</p>
+                            <p>A trail helps when you move from one window to another. When you stop to demonstrate a command, the click cue shows which control you used.</p>
                         </div>
                     </section>
 
@@ -93,7 +95,7 @@
                     </div>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Keep the pointer visible as backgrounds change</h2>
+                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Contrast and visibility</h2>
                         <div class="case-reading">
                             <p>A presentation may move between a bright slide, a dark editor, and detailed imagery. The pointer needs to remain recognizable as its background changes.</p>
                             <p>Medusa combines dynamic contrast with controls for cursor size and effects. These options let people adjust visibility for the material they are showing and their own viewing needs. The design also has to leave the underlying control legible.</p>
@@ -106,7 +108,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="design-process" tabindex="-1">Make the action part of the explanation</h2>
+                        <h2 class="case-section-title" id="design-process" tabindex="-1">What we learned</h2>
                         <div class="case-reading">
                             <p>Medusa connects interface design with teaching. A demonstration is easier to follow when the audience can locate the pointer and see the action that accompanies the explanation. The product gives presenters control over those visual cues within their existing Mac workflow.</p>
                             <p>A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift</a> project. Created by Matteo Altobello, Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
@@ -129,10 +131,12 @@
     </main>
 
     <footer class="portfolio-shell portfolio-footer">
-        <p>&copy; 2026 Emanuele Agosta</p>
+        <p class="portfolio-footer-credit">&copy; 2026 Emanuele Agosta. All rights reserved.</p>
         <div class="portfolio-footer-links">
-            <a href="../../index.html">All work</a>
-            <a href="#main-content">Back to top ↑</a>
+            <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+            <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+            <a href="../../index.html"><span>All work</span></a>
+            <a href="#main-content"><span>Back to top ↑</span></a>
         </div>
     </footer>
 

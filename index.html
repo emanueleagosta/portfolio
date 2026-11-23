@@ -36,8 +36,8 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=editorial-layout-6">
-  <script src="navigation.js?v=editorial-layout-6" defer></script>
+  <link rel="stylesheet" href="style.css?v=uniform-work-20">
+  <script src="navigation.js?v=nav-motion-14" defer></script>
 </head>
 
 <body class="work-page">
@@ -50,6 +50,10 @@
         <a href="speaking.html">Speaking</a>
         <a href="writing.html">Writing</a>
         <a href="about.html">About</a>
+      </nav>
+      <nav class="portfolio-social" aria-label="Social profiles">
+        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
       </nav>
     </div>
   </header>
@@ -73,11 +77,13 @@
           <a class="work-card" href="projects/b-roll/index.html" aria-labelledby="b-roll-title" aria-describedby="b-roll-description">
             <div class="work-card-caption">
               <h2 id="b-roll-title">B.Roll</h2>
-              <p id="b-roll-description">Movies and TV shows, organized around how you watch.</p>
+              <p id="b-roll-description">A movie and TV show tracker designed for iPhone, iPhone Duo, and iPad.</p>
             </div>
-            <div class="work-card-art work-card-art--phone">
-              <img src="assets/product-design/b-roll/b-roll-work.webp"
-                width="660" height="1350" alt="Severance series page in B.Roll on iPhone" fetchpriority="high" decoding="async">
+            <div class="work-card-art work-card-art--devices">
+              <img class="work-card-device--phone" src="assets/product-design/b-roll/b-roll-dune-part-two-iphone-18-pro-mockup.png"
+                width="446" height="911" alt="Dune: Part Two in B.Roll on iPhone 18 Pro" fetchpriority="high" decoding="async">
+              <img class="work-card-device--duo" src="assets/product-design/b-roll/b-roll-oppenheimer-iphone-duo-folded-mockup.png"
+                width="520" height="725" alt="Oppenheimer in B.Roll on a folded iPhone Duo" decoding="async">
             </div>
           </a>
         </article>
@@ -86,7 +92,7 @@
           <a class="work-card" href="projects/geoshot/index.html" aria-labelledby="geoshot-title" aria-describedby="geoshot-description">
             <div class="work-card-caption">
               <h2 id="geoshot-title">Geoshot</h2>
-              <p id="geoshot-description">A camera for capturing and sharing places on a map.</p>
+              <p id="geoshot-description">Capture and share map snapshots of your favorite places.</p>
             </div>
             <div class="work-card-art work-card-art--phone">
               <img src="assets/product-design/geoshot/geoshot-work.webp"
@@ -99,7 +105,7 @@
           <a class="work-card" href="projects/medusa/index.html" aria-labelledby="medusa-title" aria-describedby="medusa-description">
             <div class="work-card-caption">
               <h2 id="medusa-title">Medusa</h2>
-              <p id="medusa-description">Making the Mac pointer easier to follow.</p>
+              <p id="medusa-description">Make your Mac pointer easier to see and follow during presentations.</p>
             </div>
             <div class="work-card-art work-card-art--mac">
               <img src="assets/product-design/medusa/medusa-work.webp"
@@ -112,7 +118,7 @@
           <a class="work-card" href="projects/lucid/index.html" aria-labelledby="lucid-title" aria-describedby="lucid-description">
             <div class="work-card-caption">
               <h2 id="lucid-title">Lucid</h2>
-              <p id="lucid-description">Floating timers that fit around your work.</p>
+              <p id="lucid-description">Keep time in view during work sessions, presentations, and workshops.</p>
             </div>
             <div class="work-card-art work-card-art--mac">
               <img src="assets/product-design/lucid/lucid-work.webp"
@@ -125,7 +131,7 @@
           <a class="work-card" href="projects/apple-music-classical/index.html" aria-labelledby="apple-music-classical-title" aria-describedby="apple-music-classical-description">
             <div class="work-card-caption">
               <h2 id="apple-music-classical-title">Apple Music Classical</h2>
-              <p id="apple-music-classical-description">An independent study of discovery and navigation.</p>
+              <p id="apple-music-classical-description">An independent concept study exploring consistency with Apple Music.</p>
             </div>
             <div class="work-card-art work-card-art--phone">
               <img src="assets/product-design/apple-music-classical/apple-music-classical-work.webp"
@@ -138,11 +144,11 @@
   </main>
 
   <footer class="portfolio-shell portfolio-footer">
-    <p>&copy; 2026 Emanuele Agosta</p>
+    <p class="portfolio-footer-credit">&copy; 2026 Emanuele Agosta. All rights reserved.</p>
     <div class="portfolio-footer-links">
-      <a href="mailto:emanuele.agosta@icloud.com">Email</a>
-      <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+      <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+      <a href="mailto:emanuele.agosta@icloud.com"><span>Email</span></a>
     </div>
   </footer>
   <div class="work-scroll-edge" aria-hidden="true">

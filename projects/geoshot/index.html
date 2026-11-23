@@ -11,9 +11,9 @@
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
-    <link rel="stylesheet" href="../../style.css?v=editorial-layout-6">
-    <link rel="stylesheet" href="../../case-studies.css?v=editorial-layout-6">
-    <script src="../../navigation.js?v=editorial-layout-6" defer></script>
+    <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
+    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
+    <script src="../../navigation.js?v=nav-motion-14" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -29,6 +29,10 @@
           <a href="../../writing.html">Writing</a>
           <a href="../../about.html">About</a>
         </nav>
+        <nav class="portfolio-social" aria-label="Social profiles">
+          <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+          <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        </nav>
       </div>
     </header>
 
@@ -37,18 +41,16 @@
             <a href="../../index.html" class="case-back">← All work</a>
 
             <div class="case-layout">
-                <details class="case-contents" open>
-                    <summary>On this page</summary>
+                <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
-                        <p class="case-chapter-label" aria-hidden="true">On this page</p>
-                        <a href="#overview">The screenshot problem</a>
-                        <a href="#features">The camera metaphor</a>
+                        <a href="#overview">Overview</a>
+                        <a href="#features">The map as a viewfinder</a>
                         <a href="#controls">Composition controls</a>
                         <a href="#use-cases">Video capture</a>
-                        <a href="#adaptive">iPhone Duo layouts</a>
-                        <a href="#design-process">Design takeaway</a>
+                        <a href="#adaptive">Adapting to iPhone Duo</a>
+                        <a href="#design-process">What I learned</a>
                     </nav>
-                </details>
+                </div>
                 <div class="case-body">
                     <div class="case-hero case-hero--geoshot">
                         <header class="case-intro">
@@ -74,7 +76,7 @@
                     </div>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="overview" tabindex="-1">Capture a place without capturing the controls</h2>
+                        <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
                             <p>Travelers and hikers often want to share the place they are looking at on a map. A screenshot also captures the surrounding controls, which can leave them with an image to crop or edit before sharing.</p>
                             <p>I led the research and designed Geoshot’s interface and interactions around a clean map capture. Giovanni Monaco developed the app. The central design question was how to offer composition tools while giving the map enough room.</p>
@@ -82,10 +84,10 @@
                     </section>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="features" tabindex="-1">Turn the map into a viewfinder</h2>
+                        <h2 class="case-section-title" id="features" tabindex="-1">The map as a viewfinder</h2>
                         <div class="case-reading">
                             <p>The earlier capture button did little to explain the action. I replaced it with a familiar camera shutter. That gave people a recognizable sequence for exploring the map, choosing a viewpoint, and capturing it.</p>
-                            <p>The camera metaphor also helped organize the surrounding controls. The map becomes the viewfinder, with tools supporting the composition before capture.</p>
+                            <p>With the map as the viewfinder, people choose what belongs in the image before pressing the shutter.</p>
                         </div>
                     </section>
 
@@ -97,7 +99,7 @@
                     <!-- Media to add. The capture action before and after Show the earlier button beside the camera shutter, at the same scale and map position. -->
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="controls" tabindex="-1">Reveal tools as people compose a shot</h2>
+                        <h2 class="case-section-title" id="controls" tabindex="-1">Composition controls</h2>
                         <div class="case-reading">
                             <p>Map style, marker color, grid, and viewpoint all affect the result. Showing every option together would reduce the space available to judge the image.</p>
                             <p>I used progressive disclosure to balance control and visibility. Map styles share a contextual menu, while editing tools appear when selected. During map manipulation, controls fade so the person can concentrate on positioning the shot.</p>
@@ -110,7 +112,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Use motion to show more of a place</h2>
+                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Video capture</h2>
                         <div class="case-reading">
                             <p>Requests for video led to additional capture modes. A moving view can show the shape of a place and its surroundings over time, extending what someone can communicate with a still image.</p>
                             <p>The interface keeps these choices within the camera model. People choose a mode and compose the view using familiar capture controls.</p>
@@ -118,20 +120,20 @@
                     </section>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="adaptive" tabindex="-1">Place editing controls beside the map</h2>
+                        <h2 class="case-section-title" id="adaptive" tabindex="-1">Adapting to iPhone Duo</h2>
                         <div class="case-reading">
                             <p>I proposed layouts for the iPhone Duo adaptation, which Giovanni implemented. The larger display creates an opportunity to move editing controls beside the map composition and keep more of the scene visible.</p>
-                            <p>The design priority remains the relationship between the map and its tools. The person should be able to adjust the view while understanding the image they are preparing to capture.</p>
+                            <p>Moving those tools aside gives the person room to judge the map while adjusting the shot.</p>
                         </div>
                     </section>
 
                     <figure class="case-figure case-comparison case-comparison-single">
                         <img loading="lazy" src="../../assets/product-design/geoshot/geoshot-duo-field-of-view.jpg" width="928" height="1350" alt="Geoshot on iPhone Duo with a field of view cone over the map and toolbars along the side.">
-                        <figcaption>Geoshot on iPhone Duo. The field of view stays on the map while tools move into the side bar.</figcaption>
+                        <figcaption>On iPhone Duo, editing tools move to the side so the field of view stays visible on the map.</figcaption>
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="design-process" tabindex="-1">Use a familiar action to explain a new task</h2>
+                        <h2 class="case-section-title" id="design-process" tabindex="-1">What I learned</h2>
                         <div class="case-reading">
                             <p>Geoshot applies a camera interaction to map content. The shutter gives the action a familiar meaning, and progressively revealed controls leave room to compose. These decisions connect the purpose of the app with the way it behaves.</p>
                             <p>Research and product design by Emanuele Agosta. Development by <a class="case-link" href="https://www.linkedin.com/in/giovanni-monaco/" target="_blank" rel="noopener">Giovanni Monaco</a>. App icon by <a class="case-link" href="https://www.linkedin.com/in/floradamiano/" target="_blank" rel="noopener">Flora Damiano</a>.</p>
@@ -154,10 +156,12 @@
     </main>
 
     <footer class="portfolio-shell portfolio-footer">
-        <p>&copy; 2026 Emanuele Agosta</p>
+        <p class="portfolio-footer-credit">&copy; 2026 Emanuele Agosta. All rights reserved.</p>
         <div class="portfolio-footer-links">
-            <a href="../../index.html">All work</a>
-            <a href="#main-content">Back to top ↑</a>
+            <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+            <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+            <a href="../../index.html"><span>All work</span></a>
+            <a href="#main-content"><span>Back to top ↑</span></a>
         </div>
     </footer>
 

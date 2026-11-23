@@ -3,9 +3,11 @@ const portfolioSelection = portfolioNav.querySelector('.portfolio-nav-selection'
 const portfolioLinks = [...portfolioNav.querySelectorAll('a')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let selectionAnimation;
+let selectionMotion;
 const reveals = new Map();
 const seen = new WeakSet();
 let revealObserver;
+const selectionStorageKey = 'portfolio-nav-departure';
 
 const scrollReveals = [
   '.work-gallery > article',
@@ -30,7 +32,7 @@ function sectionLink(url) {
   return portfolioLinks.find(link => new URL(link.href).pathname.replace(/\/index\.html$/, '/') === path);
 }
 
-function slideSelection(previousURL) {
+function slideSelection(previousURL, departure) {
   selectionAnimation?.cancel();
   if (!previousURL || reduceMotion.matches || !portfolioSelection.animate) return;
 
@@ -40,35 +42,99 @@ function slideSelection(previousURL) {
 
   const from = previous.getBoundingClientRect();
   const to = current.getBoundingClientRect();
-  const widthRatio = from.width / to.width;
-  const distance = from.left - to.left;
+  const nav = portfolioNav.getBoundingClientRect();
+  const continuing = departure && Math.abs(departure.navWidth - nav.width) < 1;
+  const motion = departure?.motion;
+  if (continuing && motion?.destination === current.href) {
+    const elapsed = Date.now() - motion.started;
+    if (elapsed >= motion.duration) return;
+    selectionMotion = motion;
+    playSelection(motion.left + nav.left - to.left, motion.width / to.width, motion.duration, elapsed);
+    return;
+  }
+  const widthRatio = (continuing ? departure.width : from.width) / to.width;
+  const distance = continuing ? departure.left + nav.left - to.left : from.left - to.left;
+  playSelection(distance, widthRatio);
+}
+
+function playSelection(distance, widthRatio, duration, elapsed = 0) {
+  selectionAnimation?.cancel();
   const motion = getComputedStyle(portfolioNav);
   selectionAnimation = portfolioSelection.animate([
     { transform: `translateX(${distance}px) scaleX(${widthRatio})` },
     { transform: 'none' }
   ], {
-    duration: Number.parseFloat(motion.getPropertyValue('--portfolio-slide')),
+    duration: duration ?? Number.parseFloat(motion.getPropertyValue('--portfolio-slide')),
     easing: motion.getPropertyValue('--portfolio-glide').trim()
   });
+  selectionAnimation.currentTime = elapsed;
 }
 
-function animateArrival() {
-  slideSelection(window.navigation?.activation?.from?.url ?? document.referrer);
+portfolioNav.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      link.target === '_blank' || link.href === location.href ||
+      reduceMotion.matches || !portfolioSelection.animate) return;
+
+  const from = portfolioSelection.getBoundingClientRect();
+  const nav = portfolioNav.getBoundingClientRect();
+  const to = link.getBoundingClientRect();
+  selectionMotion = {
+    destination: link.href,
+    left: from.left - nav.left,
+    width: from.width,
+    started: Date.now(),
+    duration: Number.parseFloat(getComputedStyle(portfolioNav).getPropertyValue('--portfolio-slide'))
+  };
+  portfolioSelection.style.gridColumn = getComputedStyle(link).gridColumn;
+  playSelection(from.left - to.left, from.width / to.width, selectionMotion.duration);
+});
+
+function animateArrival(restored = false) {
+  selectionAnimation?.cancel();
+  selectionMotion = undefined;
+  portfolioSelection.style.removeProperty('grid-column');
+  const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (!restored && reloaded) return;
+
+  let departure;
+  try {
+    departure = JSON.parse(sessionStorage.getItem(selectionStorageKey));
+    sessionStorage.removeItem(selectionStorageKey);
+  } catch {
+    // Native links and the referrer fallback also work when storage is unavailable.
+  }
+  const recent = departure && Date.now() - departure.time < 30000;
+  const previousURL = recent ? departure.url :
+    window.navigation?.activation?.from?.url ?? document.referrer;
+  slideSelection(previousURL, recent ? departure : undefined);
 }
 
-// Reuse the arrival slide when the browser cannot capture both pages (including file previews).
-if ('CSSViewTransitionRule' in window && /^https?:$/.test(location.protocol) && 'onpagereveal' in window) {
-  window.addEventListener('pagereveal', event => {
-    if (!event.viewTransition && window.navigation?.activation?.navigationType !== 'reload') {
-      animateArrival();
-    }
-  });
-} else {
-  if (window.navigation?.activation?.navigationType !== 'reload') animateArrival();
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) animateArrival();
-  });
-}
+// Capture the visible pill so a quick second navigation continues from its current position.
+window.addEventListener('pagehide', () => {
+  const pill = portfolioSelection.getBoundingClientRect();
+  const nav = portfolioNav.getBoundingClientRect();
+  try {
+    sessionStorage.setItem(selectionStorageKey, JSON.stringify({
+      url: location.href,
+      left: pill.left - nav.left,
+      width: pill.width,
+      navWidth: nav.width,
+      motion: selectionMotion,
+      time: Date.now()
+    }));
+  } catch {
+    // Storage is optional for navigation.
+  }
+  selectionAnimation?.cancel();
+  portfolioSelection.style.removeProperty('grid-column');
+});
+animateArrival();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) animateArrival(true);
+});
+window.addEventListener('resize', () => selectionAnimation?.cancel());
 
 function reveal(element, kind, delay = 0) {
   if (seen.has(element)) return;
@@ -162,12 +228,10 @@ function startReveals() {
 
 const chapterContents = document.querySelector('.case-contents');
 if (chapterContents) {
-  const wide = matchMedia('(min-width: 55rem)');
   const chapters = [...chapterContents.querySelectorAll('.case-chapters a')].map(link => ({
     link,
     heading: document.getElementById(link.hash.slice(1))
   })).filter(chapter => chapter.heading);
-  const syncContents = () => { chapterContents.open = wide.matches; };
   let frame = 0;
 
   function updateChapter() {
@@ -184,8 +248,6 @@ if (chapterContents) {
     if (!frame) frame = requestAnimationFrame(updateChapter);
   }
 
-  syncContents();
-  wide.addEventListener('change', syncContents);
   window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
   window.addEventListener('resize', scheduleChapterUpdate);
   window.addEventListener('pageshow', scheduleChapterUpdate);
@@ -193,7 +255,6 @@ if (chapterContents) {
   for (const { link, heading } of chapters) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (!wide.matches) chapterContents.open = false;
       heading.focus({ preventScroll: true });
     });
   }

@@ -12,9 +12,9 @@
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
-    <link rel="stylesheet" href="../../style.css?v=editorial-layout-6">
-    <link rel="stylesheet" href="../../case-studies.css?v=editorial-layout-6">
-    <script src="../../navigation.js?v=editorial-layout-6" defer></script>
+    <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
+    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
+    <script src="../../navigation.js?v=nav-motion-14" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -30,6 +30,10 @@
           <a href="../../writing.html">Writing</a>
           <a href="../../about.html">About</a>
         </nav>
+        <nav class="portfolio-social" aria-label="Social profiles">
+          <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+          <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        </nav>
       </div>
     </header>
 
@@ -38,18 +42,16 @@
             <a href="../../index.html" class="case-back">← All work</a>
 
             <div class="case-layout">
-                <details class="case-contents" open>
-                    <summary>On this page</summary>
+                <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
-                        <p class="case-chapter-label" aria-hidden="true">On this page</p>
-                        <a href="#overview">Scope of the concept</a>
+                        <a href="#overview">Overview</a>
                         <a href="#search">Search by work or performer</a>
                         <a href="#listen-now">Listen Now recommendations</a>
                         <a href="#browse">Browse and discovery</a>
                         <a href="#library">Recently saved music</a>
-                        <a href="#conclusion">What to test next</a>
+                        <a href="#conclusion">What I would test next</a>
                     </nav>
-                </details>
+                </div>
                 <div class="case-body">
                     <div class="case-hero case-hero--apple-music-classical">
                         <header class="case-intro">
@@ -79,7 +81,7 @@
                     </div>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="overview" tabindex="-1">Compare how both apps organize listening</h2>
+                        <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
                             <p>I independently studied Apple Music Classical and Apple Music in 2023, then developed interface proposals for Search, Listen Now, Browse, and Library. The comparison explored how familiar navigation could support a catalog organized around works, composers, and recordings.</p>
                             <p>This is a concept study of the apps as they appeared in 2023. The proposals show my design reasoning, with their effect on listening and discovery remaining a question for validation.</p>
@@ -93,7 +95,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="search" tabindex="-1">Group results by how listeners look for recordings</h2>
+                        <h2 class="case-section-title" id="search" tabindex="-1">Search by work or performer</h2>
                         <div class="case-reading">
                             <p>A listener might start with a work, a conductor, an orchestra, or a particular performance. A single composition can lead to many recordings, so the structure of the results affects how someone narrows the choice.</p>
                             <p>I compared results for Puccini’s La Bohème and proposed adding categories and curated playlists to the Search landing page. Grouped results with a “Show All” action would allow someone to scan the available types before exploring a specific group.</p>
@@ -115,7 +117,7 @@
                     </div>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="listen-now" tabindex="-1">Give returning listeners a personal starting point</h2>
+                        <h2 class="case-section-title" id="listen-now" tabindex="-1">Listen Now recommendations</h2>
                         <div class="case-reading">
                             <p>In the version I studied, Listen Now emphasized popular and newly released content. That overlapped with the discovery role of Browse.</p>
                             <p>I proposed a stronger focus on recommendations connected to listening interests. The aim was to give returning listeners a reason to begin here. The concept assumes access to recommendation capabilities that would need to be established in a real product project.</p>
@@ -129,7 +131,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="browse" tabindex="-1">Bring discovery routes into a single view</h2>
+                        <h2 class="case-section-title" id="browse" tabindex="-1">Browse and discovery</h2>
                         <div class="case-reading">
                             <p>The 2023 Browse interface separated Catalog, Playlists, and Instruments. I explored bringing new releases and curated collections into a single browsing view while retaining routes through instruments and genres.</p>
                             <p>This makes more options visible together, with a trade-off in page length. Testing would need to establish whether that broader view helps listeners discover a useful starting point.</p>
@@ -143,7 +145,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="library" tabindex="-1">Make recent saves easy to find in Library</h2>
+                        <h2 class="case-section-title" id="library" tabindex="-1">Recently saved music</h2>
                         <div class="case-reading">
                             <p>In my comparison, music saved in Apple Music Classical appeared in Recently Added in Apple Music, while the classical app lacked the equivalent section. I proposed adding it to Library so a listener could return to a recent save within the same app.</p>
                             <p>An Edit control would also allow people to choose the categories shown in their library. Both proposals apply familiar organizational patterns to the way someone returns to a collection.</p>
@@ -157,7 +159,7 @@
                     </figure>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="conclusion" tabindex="-1">Test consistency against real listening tasks</h2>
+                        <h2 class="case-section-title" id="conclusion" tabindex="-1">What I would test next</h2>
                         <div class="case-reading">
                             <p>The study gave me a way to examine the value of consistency at the level of an individual task. Returning to a saved recording suggested a familiar Library pattern. Finding a particular performance required careful treatment of classical metadata.</p>
                             <p>The next step would be to test those tasks with listeners of different levels of experience, looking at how they interpret the destinations and distinguish a work from a recording.</p>
@@ -169,10 +171,12 @@
     </main>
 
     <footer class="portfolio-shell portfolio-footer">
-        <p>&copy; 2026 Emanuele Agosta</p>
+        <p class="portfolio-footer-credit">&copy; 2026 Emanuele Agosta. All rights reserved.</p>
         <div class="portfolio-footer-links">
-            <a href="../../index.html">All work</a>
-            <a href="#main-content">Back to top ↑</a>
+            <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+            <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+            <a href="../../index.html"><span>All work</span></a>
+            <a href="#main-content"><span>Back to top ↑</span></a>
         </div>
     </footer>
 
