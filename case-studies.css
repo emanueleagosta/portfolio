@@ -332,6 +332,11 @@
   overflow-wrap: anywhere;
 }
 
+.case-reading .case-credits {
+  padding-left: 0;
+  list-style: none;
+}
+
 .case-credits .case-link {
   color: inherit;
   font-weight: inherit;
