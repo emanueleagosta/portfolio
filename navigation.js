@@ -20,8 +20,13 @@ const scrollReveals = [
   '.profile-experience > h2',
   '.profile-role',
   '.profile-panel',
-  '.case-hero-art',
-  ':is(.case-body, .case-study) > :is(.case-section, .case-project-meta, .case-figure, .case-media-pair, .case-photo-grid, .case-devices, .case-closing)'
+  '.case-hero-art:not(.case-devices)',
+  '.case-device',
+  '.case-visual',
+  '.case-mockups > .case-mockup',
+  '.case-media-pair > .case-figure',
+  '.case-section > :is(.case-section-title, .case-reading)',
+  ':is(.case-body, .case-study) > :is(.case-project-meta, .case-figure, .case-closing, .case-concept-note)'
 ].join(', ');
 
 function sectionLink(url) {
@@ -136,17 +141,57 @@ window.addEventListener('pageshow', event => {
 });
 window.addEventListener('resize', () => selectionAnimation?.cancel());
 
-function reveal(element, kind, delay = 0) {
+function caseRevealKind(element) {
+  if (element.matches('.case-device, .case-mockup, .case-visual, .case-figure, .case-hero-art, .case-closing')) return 'case-media';
+  if (element.closest('.case-body')) return 'case-text';
+  return undefined;
+}
+
+function caseRevealSlot(element) {
+  const group = element.parentElement;
+  if (!group?.matches('.case-devices, .case-mockups, .case-media-pair, .case-photo-grid')) return 0;
+  return [...group.children].indexOf(element);
+}
+
+async function reveal(element, kind, delay = 0) {
   if (seen.has(element)) return;
   seen.add(element);
   revealObserver?.unobserve(element);
 
-  if (element.matches(':focus-within') || element.contains(currentAnchor())) return;
+  if (element.matches(':focus-within') || element.contains(currentAnchor())) {
+    element.removeAttribute('data-case-reveal');
+    return;
+  }
+
+  if (kind === 'case-media') {
+    // Start the reveal when the image can actually be seen, rather than while it loads.
+    const images = [...element.querySelectorAll('img')];
+    await Promise.allSettled(images.filter(img => !img.complete).map(img => img.decode()));
+    const bounds = element.getBoundingClientRect();
+    if (reduceMotion.matches || element.matches(':focus-within') || element.contains(currentAnchor()) || bounds.bottom < 0 || bounds.top > innerHeight) {
+      element.removeAttribute('data-case-reveal');
+      return;
+    }
+  }
 
   const motion = getComputedStyle(document.documentElement);
   const easing = motion.getPropertyValue('--portfolio-entrance-ease').trim();
-  const duration = Number.parseFloat(motion.getPropertyValue(`--portfolio-${kind}`));
+  const caseMedia = kind === 'case-media';
+  const caseText = kind === 'case-text';
+  const slot = caseRevealSlot(element);
+  const duration = caseMedia ? 1500 + Math.min(slot, 3) * 100
+    : caseText ? 650 : Number.parseFloat(motion.getPropertyValue(`--portfolio-${kind}`));
+  if (caseMedia) delay += Math.min(slot, 3) * 140;
   const frames = {
+    'case-media': [
+      { opacity: 0, translate: '0 32px' },
+      { opacity: 1, offset: .78 },
+      { opacity: 1, translate: 'none' }
+    ],
+    'case-text': [
+      { opacity: 0, translate: '0 12px' },
+      { opacity: 1, translate: 'none' }
+    ],
     lead: [
       { opacity: .35, translate: '0 24px', scale: .98, easing },
       { opacity: 1, translate: 'none', scale: 1 }
@@ -162,7 +207,9 @@ function reveal(element, kind, delay = 0) {
     ]
   };
 
-  const animation = element.animate(frames[kind], { duration, delay, fill: 'backwards' });
+  const animation = element.animate(frames[kind], { duration, delay, easing: caseMedia || caseText ? 'cubic-bezier(.25, .46, .45, .94)' : 'linear', fill: 'backwards' });
+  // The animation owns the first frame before the pending style is released.
+  element.removeAttribute('data-case-reveal');
   reveals.set(element, animation);
   const cleanup = () => reveals.delete(element);
   animation.onfinish = cleanup;
@@ -179,6 +226,7 @@ function currentAnchor() {
 }
 
 function cancelReveals() {
+  document.querySelectorAll('[data-case-reveal]').forEach(element => element.removeAttribute('data-case-reveal'));
   for (const animation of reveals.values()) animation.cancel();
   reveals.clear();
 }
@@ -186,7 +234,9 @@ function cancelReveals() {
 function observeReveals(container = document) {
   if (!revealObserver) return;
   for (const element of container.querySelectorAll(scrollReveals)) {
-    if (!seen.has(element)) revealObserver.observe(element);
+    if (seen.has(element)) continue;
+    if (caseRevealKind(element)) element.setAttribute('data-case-reveal', 'pending');
+    revealObserver.observe(element);
   }
 }
 
@@ -199,14 +249,16 @@ function startReveals() {
   const portrait = document.querySelector('.work-intro > img');
 
   if (firstView && portrait) reveal(portrait, 'artwork');
-  if (firstView && lead) reveal(lead, 'lead', portrait ? 55 : 0);
+  if (firstView && lead) reveal(lead, document.body.classList.contains('case-page') ? 'case-text' : 'lead', portrait ? 55 : 0);
 
   const initial = [...document.querySelectorAll(scrollReveals)]
     .filter(element => element.getBoundingClientRect().top < topLimit);
 
   if (firstView) {
     initial.forEach((element, index) => {
-      const kind = element.matches('.case-hero-art, .about-profile') ? 'artwork' : 'reveal';
+      // Case studies use the same visibility gate on arrival and on scroll.
+      if (caseRevealKind(element)) return;
+      const kind = element.matches('.about-profile') ? 'artwork' : 'reveal';
       reveal(element, kind, 95 + Math.min(index, 2) * 45);
     });
   } else {
@@ -215,49 +267,100 @@ function startReveals() {
 
   if (!('IntersectionObserver' in window)) return;
   revealObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting)
+    const visible = entries.filter(entry => entry.isIntersecting && (!caseRevealKind(entry.target) || entry.intersectionRatio >= .18))
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top ||
         a.boundingClientRect.left - b.boundingClientRect.left);
     visible.forEach((entry, index) => {
-      const kind = entry.target.matches('.case-hero-art, .case-figure, .case-media-pair, .case-photo-grid') ? 'artwork' : 'reveal';
-      reveal(entry.target, kind, Math.min(index, 2) * 45);
+      const kind = caseRevealKind(entry.target) || 'reveal';
+      reveal(entry.target, kind, kind.startsWith('case-') ? 0 : Math.min(index, 2) * 45);
     });
-  }, { rootMargin: '0px 0px -24px 0px' });
+  }, {
+    rootMargin: document.body.classList.contains('case-page') ? `0px 0px -${Math.round(innerHeight * .18)}px 0px` : '0px 0px -24px 0px',
+    threshold: document.body.classList.contains('case-page') ? .18 : 0
+  });
   observeReveals();
 }
 
 const chapterContents = document.querySelector('.case-contents');
 if (chapterContents) {
-  const chapters = [...chapterContents.querySelectorAll('.case-chapters a')].map(link => ({
+  const nav = chapterContents.querySelector('.case-chapters');
+  const chapters = [...nav.querySelectorAll('a')].map(link => ({
     link,
     heading: document.getElementById(link.hash.slice(1))
   })).filter(chapter => chapter.heading);
+  const marker = document.createElement('span');
+  marker.className = 'case-chapter-selection';
+  marker.setAttribute('aria-hidden', 'true');
+  nav.prepend(marker);
+  nav.dataset.animated = '';
   let frame = 0;
+  let selected;
+  let pending;
+  let scrollTimer;
+
+  function selectChapter(chapter) {
+    if (!chapter) return;
+    for (const { link } of chapters) {
+      if (link === chapter.link) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    marker.style.height = `${chapter.link.offsetHeight}px`;
+    marker.style.transform = `translateY(${chapter.link.offsetTop}px)`;
+    selected = chapter;
+    requestAnimationFrame(() => { nav.dataset.markerReady = ''; });
+  }
 
   function updateChapter() {
     frame = 0;
     const readingLine = document.querySelector('.portfolio-header').getBoundingClientRect().bottom + 48;
-    const current = chapters.findLast(({ heading }) => heading.getBoundingClientRect().top <= readingLine);
-    for (const chapter of chapters) {
-      if (chapter === current) chapter.link.setAttribute('aria-current', 'location');
-      else chapter.link.removeAttribute('aria-current');
-    }
+    const current = pending || chapters.findLast(({ heading }) => heading.getBoundingClientRect().top <= readingLine) || chapters[0];
+    selectChapter(current);
   }
 
   function scheduleChapterUpdate() {
     if (!frame) frame = requestAnimationFrame(updateChapter);
   }
 
-  window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+  function finishScroll() {
+    clearTimeout(scrollTimer);
+    pending = undefined;
+    scheduleChapterUpdate();
+  }
+
+  window.addEventListener('scroll', () => {
+    scheduleChapterUpdate();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(finishScroll, 160);
+  }, { passive: true });
+  window.addEventListener('scrollend', finishScroll);
+  for (const event of ['wheel', 'touchstart']) {
+    window.addEventListener(event, () => { pending = undefined; }, { passive: true });
+  }
   window.addEventListener('resize', scheduleChapterUpdate);
   window.addEventListener('pageshow', scheduleChapterUpdate);
   window.addEventListener('hashchange', scheduleChapterUpdate);
-  for (const { link, heading } of chapters) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      heading.focus({ preventScroll: true });
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleChapterUpdate).observe(nav);
+  document.fonts?.ready.then(scheduleChapterUpdate);
+  for (const chapter of chapters) {
+    chapter.link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      pending = chapter;
+      // Keyboard navigation updates immediately; pointer navigation glides.
+      const instant = event.detail === 0 || reduceMotion.matches;
+      if (instant) {
+        nav.removeAttribute('data-marker-ready');
+        marker.getBoundingClientRect();
+      }
+      selectChapter(chapter);
+      if (instant) marker.getBoundingClientRect();
+      chapter.heading.focus({ preventScroll: true });
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(finishScroll, 1200);
     });
   }
+  reduceMotion.addEventListener('change', () => {
+    if (selected) selectChapter(selected);
+  });
   scheduleChapterUpdate();
 }
 
@@ -266,6 +369,12 @@ document.getElementById('articles-container')?.addEventListener('articlesrendere
 });
 
 document.addEventListener('focusin', event => {
+  const pending = event.target.closest('[data-case-reveal]');
+  if (pending) {
+    pending.removeAttribute('data-case-reveal');
+    seen.add(pending);
+    revealObserver?.unobserve(pending);
+  }
   for (const [element, animation] of reveals) {
     if (element.contains(event.target)) animation.cancel();
   }
@@ -274,6 +383,13 @@ document.addEventListener('focusin', event => {
 window.addEventListener('hashchange', () => {
   const target = currentAnchor();
   if (!target) return;
+  for (const element of document.querySelectorAll('[data-case-reveal]')) {
+    if (element.contains(target)) {
+      element.removeAttribute('data-case-reveal');
+      seen.add(element);
+      revealObserver?.unobserve(element);
+    }
+  }
   for (const [element, animation] of reveals) {
     if (element.contains(target)) animation.cancel();
   }

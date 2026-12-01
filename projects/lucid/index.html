@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucid | Emanuele Agosta</title>
+    <title>Lucid: Floating Timers | Emanuele Agosta</title>
     <meta name="description"
-        content="Lucid case study by Emanuele Agosta. Floating windows, duration entry, and visual hierarchy for a focused Mac timer.">
+        content="Product design for floating Mac timers for work, presentations, and workshops.">
     <link rel="preconnect" href="https://api.fontshare.com">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
     <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
-    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
-    <script src="../../navigation.js?v=nav-motion-14" defer></script>
+    <link rel="stylesheet" href="../../case-studies.css?v=case-media-18">
+    <script src="../../navigation.js?v=case-reveals-19" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -39,23 +39,21 @@
 
     <main class="case-main portfolio-shell" id="main-content" tabindex="-1">
         <article class="case-study" aria-labelledby="case-title">
-            <a href="../../index.html" class="case-back">← All work</a>
+            <a href="../../index.html" class="case-back"><span aria-hidden="true">←</span> <span class="case-back-label">All work</span></a>
 
             <div class="case-layout">
                 <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
                         <a href="#overview">Overview</a>
-                        <a href="#features">Floating timer windows</a>
-                        <a href="#entry">Entering a duration</a>
-                        <a href="#use-cases">Reading time at a glance</a>
-                        <a href="#design-process">What we learned</a>
+                        <a href="#challenge">Challenge</a>
+                        <a href="#features">Interaction design</a>
                     </nav>
                 </div>
                 <div class="case-body">
                     <div class="case-hero case-hero--lucid">
                         <header class="case-intro">
-                            <h1 class="case-title" id="case-title">Lucid</h1>
-                            <p class="case-subtitle">Designing floating Mac timers that keep the time visible alongside the work being timed.</p>
+                            <h1 class="case-title" id="case-title">Lucid: Floating Timers</h1>
+                            <p class="case-subtitle">Product design for floating Mac timers for work, presentations, and workshops.</p>
                             <a href="https://apps.apple.com/it/app/lucid-floating-timers/id6739492783?l=en-GB&mt=12"
                                 class="case-action" target="_blank" rel="noopener">
                                 Lucid on the Mac App Store ↗
@@ -70,57 +68,67 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>A timer often supports something happening in another app. Someone might be presenting, writing, or running an exercise while keeping track of the time left. Bringing a timer window forward repeatedly interrupts that workflow.</p>
-                            <p>I contributed product design to Lucid with the Create with Swift team. Its floating countdowns let people keep time visible alongside the activity they are timing.</p>
+                            <p>Lucid keeps <strong>countdowns visible alongside work</strong>. Each translucent timer window stays above other apps, beside notes, slides, an editor, or a simulator.</p>
+                            <p>My role: <strong>product design</strong> with the Create with Swift team.</p>
+                            <p id="design-process" tabindex="-1">A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift ↗</a> project, created by Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
+                            <h3 class="case-minor-heading case-use-cases-heading">Use cases</h3>
+                            <ul class="case-audience-list case-audience-list--lucid" role="list">
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/mic-lucid.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Presenters and workshop hosts</h4><p>Keep track of activities, questions, and breaks alongside slides or notes.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/laptopcomputer-lucid.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Live coders and demo presenters</h4><p>Keep a countdown visible above the editor or simulator.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/timer-lucid.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Users managing work sessions</h4><p>Time focus sessions and breaks while working in another app.</p></div>
+                                </li>
+                            </ul>
                         </div>
                     </section>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="features" tabindex="-1">Floating timer windows</h2>
+                        <h2 class="case-section-title" id="challenge" tabindex="-1">Challenge</h2>
                         <div class="case-reading">
-                            <p>Each timer has its own small window, which can be positioned near the relevant content. Independent controls allow one countdown to pause while another continues.</p>
-                            <p>This supports activities with overlapping times. In a workshop, for example, one timer could track the session while another counts down an exercise. The person running it decides where each belongs on their screen.</p>
+                            <p>Bringing a timer forward interrupts work in another app, especially during presentations and workshops.</p>
+                            <p>The challenge: keep time easy to check in a small window people can position around their work.</p>
                         </div>
                     </section>
+
+                    <section class="case-section">
+                        <h2 class="case-section-title" id="features" tabindex="-1">Interaction design</h2>
+                        <div class="case-reading">
+                            <h3 class="case-minor-heading">Independent countdowns</h3>
+                            <p>Each floating timer has independent controls. People can position, pause, and resume it without interrupting other countdowns.</p>
+                            <p>One timer can track a workshop while another times an exercise, both visible as the presenter switches apps.</p>
+                        </div>
 
                     <figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/lucid/lucid-04.png" width="2880" height="1800" alt="Multiple Lucid timers in separate floating windows">
-                        <figcaption>Separate floating windows allow several countdowns to remain visible at once.</figcaption>
                     </figure>
 
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="entry" tabindex="-1">Entering a duration</h2>
                         <div class="case-reading">
-                            <p>Lucid accepts a duration typed in familiar terms, such as “25 min.” The input connects the time someone has in mind with the countdown they want to start.</p>
-                            <p>The timer list provides a place to manage several countdowns, while the floating windows keep the active readouts close to the work.</p>
+                            <h3 class="case-minor-heading" id="entry" tabindex="-1">Natural language input</h3>
+                            <p>A single field accepts durations such as “1 hr 20 min”, “25 min”, or “45 sec” and converts them into countdowns.</p>
+                            <p>The timer list combines duration entry and management. People create countdowns there, then place the floating readouts beside their work.</p>
                         </div>
-                    </section>
 
                     <figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/lucid/lucid-03.png" width="2880" height="1800" alt="Duration field above a list of timers, with a floating countdown beside it">
-                        <figcaption>Duration entry and timer management sit together, with an active countdown beside them.</figcaption>
                     </figure>
 
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Reading time at a glance</h2>
                         <div class="case-reading">
-                            <p>The readout occupies most of the floating window, with a visual indicator supporting the remaining time. A translucent surface helps the timer sit within the desktop while retaining a distinct boundary.</p>
-                            <p>That balance matters for a utility that stays visible. The timer needs to be easy to find and small enough to position around the content someone is using.</p>
+                            <h3 class="case-minor-heading" id="use-cases" tabindex="-1">Reading time at a glance</h3>
+                            <p>The countdown occupies most of the floating window, supported by a visual indicator of the remaining time. Controls sit with the readout so users can pause or close the timer where they are already looking.</p>
+                            <p>Translucency gives each window a distinct boundary within the desktop. Typography and spacing keep time readable at a glance, while the compact size leaves room for other content.</p>
                         </div>
                     </section>
 
                     <figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/lucid/lucid-02.png" width="2880" height="1800" alt="Lucid countdown window floating over the desktop">
-                        <figcaption>The countdown is the primary information in a compact, movable window.</figcaption>
                     </figure>
-
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="design-process" tabindex="-1">What we learned</h2>
-                        <div class="case-reading">
-                            <p>A timer can be useful even when it only takes up a corner of the screen. We designed around that moment when you need to check the time and get straight back to what you were doing.</p>
-                            <p>A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift</a> project. Created by Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
-                        </div>
-                    </section>
 
                     <section class="case-closing">
                         <img loading="lazy" src="../../assets/product-design/lucid/lucid-app-icon.png" width="1074" height="1074" alt="" class="case-app-icon">

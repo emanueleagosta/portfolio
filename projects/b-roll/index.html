@@ -6,15 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B.Roll: Movie and TV Tracker | Emanuele Agosta</title>
     <meta name="description"
-        content="Research, interaction design, and implementation for B.Roll, a movie and TV tracker across iPhone, iPhone Duo, and iPad.">
+        content="Research, design, and development across iPhone, iPhone Duo, and iPad.">
     <link rel="preconnect" href="https://api.fontshare.com">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
     <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
-    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
-    <script src="../../navigation.js?v=nav-motion-14" defer></script>
+    <link rel="stylesheet" href="../../case-studies.css?v=case-media-18">
+    <script src="../../navigation.js?v=case-reveals-19" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -39,15 +39,15 @@
 
     <main class="case-main portfolio-shell" id="main-content" tabindex="-1">
         <article class="case-study" aria-labelledby="case-title">
-            <a href="../../index.html" class="case-back">← All work</a>
+            <a href="../../index.html" class="case-back"><span aria-hidden="true">←</span> <span class="case-back-label">All work</span></a>
 
             <div class="case-layout">
                 <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
                         <a href="#overview">Overview</a>
                         <a href="#challenge">Challenge</a>
-                        <a href="#adaptive">Adaptive design</a>
                         <a href="#features">Interaction design</a>
+                        <a href="#adaptive">Adaptive design</a>
                         <a href="#accessibility">Accessibility</a>
                         <a href="#use-cases">Localization</a>
                     </nav>
@@ -56,35 +56,44 @@
                     <div class="case-hero case-hero--b-roll">
                         <header class="case-intro">
                             <h1 class="case-title" id="case-title">B.Roll: Movie and TV Tracker</h1>
-                            <p class="case-subtitle">Research, interaction design, and implementation for a movie and TV tracker across iPhone, iPhone Duo, and iPad.</p>
+                            <p class="case-subtitle">Research, design, and development across iPhone, iPhone Duo, and iPad.</p>
                             <a href="https://apps.apple.com/us/app/b-roll-movies-tv-tracker/id6751709573" class="case-action"
                                 target="_blank" rel="noopener">
                                 B.Roll on the App Store ↗
                             </a>
                         </header>
 
-                        <div class="case-devices case-hero-art">
-                            <div class="case-device">
-                                <img src="../../assets/product-design/b-roll/b-roll-1.png" width="1398" height="2859" alt="Explore tab with rows of movie and TV posters on iPhone">
-                            </div>
-                            <div class="case-device">
-                                <img src="../../assets/product-design/b-roll/b-roll-2.png" width="1398" height="2859" alt="Severance page with watch status, synopsis, and episodes on iPhone">
-                            </div>
-                            <div class="case-device">
-                                <img src="../../assets/product-design/b-roll/b-roll-3.png" width="1398" height="2859" alt="Watch Next list in the TV Shows tab on iPhone">
-                            </div>
+                        <div class="case-devices case-hero-art case-devices--bare">
+                            <div class="case-device"><img src="../../assets/product-design/b-roll/b-roll-explore-iphone-18-pro-mockup.webp" width="446" height="911" alt="Explore with trending movies and TV shows on iPhone" fetchpriority="high" decoding="async"></div>
+                            <div class="case-device"><img src="../../assets/product-design/b-roll/b-roll-movie-details-iphone-18-pro-mockup.webp" width="446" height="911" alt="The Dark Knight with viewing status, synopsis, and streaming options on iPhone" loading="lazy" decoding="async"></div>
+                            <div class="case-device"><img src="../../assets/product-design/b-roll/b-roll-search-iphone-18-pro-mockup.webp" width="446" height="911" alt="Search collections by streaming service and genre on iPhone" loading="lazy" decoding="async"></div>
                         </div>
                     </div>
 
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>B.Roll helps users <strong>organize movies, track TV shows, and pick up where they left off</strong>. I started the project by interviewing movie and TV enthusiasts and reviewing existing trackers to understand how users manage their collections and viewing progress.</p>
-                            <p>I led the <strong>research, product design, and implementation</strong>. More than <strong>500 beta testers</strong> tried the app before its App Store launch, with their feedback informing navigation, tracking interactions, and accessibility.</p>
+                            <p>B.Roll helps people <strong>organize movies, track TV shows</strong>, and resume watching. Interviews with movie and TV enthusiasts, alongside a review of existing trackers, informed how collections and viewing progress work.</p>
+                            <p>Feedback from more than <strong>500 beta testers</strong> shaped navigation, tracking, and accessibility before the App Store launch.</p>
                             <ul class="case-credits" role="list">
-                                <li>Emanuele Agosta · Research, product design, and development.</li>
+                                <li>Emanuele Agosta · Research, design, and development.</li>
                                 <li><a class="case-link" href="https://www.linkedin.com/in/alessandrostuppino/" target="_blank" rel="noopener">Alessandro Stuppino ↗</a> · Development collaboration.</li>
                                 <li><a class="case-link" href="https://www.linkedin.com/in/floradamiano/" target="_blank" rel="noopener">Flora Damiano ↗</a> · App icon design.</li>
+                            </ul>
+                            <h3 class="case-minor-heading case-use-cases-heading">Use cases</h3>
+                            <ul class="case-audience-list case-audience-list--b-roll" role="list">
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/film-b-roll.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Movie enthusiasts</h4><p>Save films to watch later and keep a record of those already watched.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/tv-b-roll.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Series viewers</h4><p>Track episode progress and find where to continue.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/magnifyingglass-b-roll.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Users looking for something to watch</h4><p>Explore titles by genre or streaming service.</p></div>
+                                </li>
                             </ul>
                         </div>
                     </section>
@@ -92,86 +101,100 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="challenge" tabindex="-1">Challenge</h2>
                         <div class="case-reading">
-                            <p>My research identified three recurring sources of friction. Dense screens made tracking information difficult to find. Some products required an account before users could explore the app. Navigation and controls often departed from familiar iOS patterns.</p>
-                            <p>I focused B.Roll on <strong>saving titles and understanding viewing progress</strong>, using native navigation and controls. Users can start a collection without creating a B.Roll account, and their library syncs through iCloud.</p>
+                            <p>Interviews and comparisons with TV Time, Letterboxd, and Trakt revealed three recurring problems: dense screens hid viewing progress, some apps required an account before exploration, and controls departed from familiar iOS patterns.</p>
+                            <p>I prioritized <strong>saving titles and understanding viewing progress</strong>, using native controls. People can start without a B.Roll account and sync their library through iCloud.</p>
                         </div>
+                        <figure class="case-visual"><img src="../../assets/product-design/b-roll/b-roll-iphone-18-pro-and-ipad-mockup.webp" width="1416" height="937" alt="Movie details adapted for iPhone and landscape iPad" loading="lazy" decoding="async"></figure>
+
                     </section>
-
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="adaptive" tabindex="-1">Adaptive design</h2>
-                        <div class="case-reading">
-                            <p>I adapted B.Roll around the space available for browsing, tracking, and reading about a title. Navigation reflects the platform, while the core tasks remain familiar.</p>
-                            <h3 class="case-minor-heading">iPhone Duo</h3>
-                            <p>I retained the iPhone navigation structure, with filters above the content. The adaptation focuses on how each screen uses compact and regular widths.</p>
-                            <p>Title pages change their artwork and alignment to suit the available space. On the wider layout, the title, details, and primary actions align toward the left, placing the controls together near the edge. Search results expand into columns so users can see more results at once.</p>
-                        </div>
-                    </section>
-
-                    <figure class="case-figure case-comparison">
-                        <div class="case-comparison-panels">
-                            <div><img loading="lazy" src="../../assets/product-design/b-roll/b-roll-duo-outer.jpg" width="859" height="1250" alt="The B.Roll watchlist on the outer display, with three columns of posters."><span>Outer display</span></div>
-                            <div><img loading="lazy" src="../../assets/product-design/b-roll/b-roll-duo-inner.jpg" width="1520" height="1069" alt="The same watchlist on the inner display, with seven columns of posters."><span>Inner display</span></div>
-                        </div>
-                    </figure>
-
-                    <div class="case-section">
-                        <div class="case-reading">
-                            <h3 class="case-minor-heading">iPad</h3>
-                            <p>The sidebar provides direct access to collections such as Watchlist, Seen, and Upcoming for movies, and Watch Next, Completed, and Stopped for TV shows. Users can move directly to the collection they need.</p>
-                            <p>Pointer hover feedback and keyboard support extend those interactions to a setup with a mouse, trackpad, or keyboard.</p>
-                        </div>
-                    </div>
 
                     <section class="case-section">
                         <h2 class="case-section-title" id="features" tabindex="-1">Interaction design</h2>
                         <div class="case-reading">
-                            <p id="filters" tabindex="-1">An early version grouped saved titles and episode progress in one Library tab. I separated Movies and TV Shows so each could support its own tracking needs. Within TV Shows, Watch Next provides a direct route to the next unwatched episode.</p>
-                            <p>Series tracking also needed clear distinctions between <strong>Added, In Progress, and Watched</strong>. I paired visible states with explicit action labels so users could understand both the current status and what tapping a control would change.</p>
-                            <h3 class="case-minor-heading" id="progress" tabindex="-1">Protecting viewing progress</h3>
-                            <p>Marking an episode as watched can mean logging that episode alone or catching up everything before it. Applying the wrong choice changes the record the user relies on.</p>
-                            <p>I introduced a <strong>native confirmation alert</strong> when earlier episodes remain unwatched. It asks whether to mark only the selected episode or include previous episodes. The additional step makes the scope clear before the change is applied.</p>
+                            <p id="filters" tabindex="-1">Four tabs separate the main tasks: <strong>Explore</strong> for new and trending titles, <strong>Movies</strong> for saved and watched films, <strong>TV Shows</strong> for series progress and <strong>Watch Next</strong>, and <strong>Search</strong> for titles, genres, and streaming services.</p>
+                            <p>Early versions mixed saved series and upcoming episodes. Top filters now separate <strong>Watchlist</strong> from <strong>Watch Next</strong>, so people can switch between browsing saved series and finding their next episode.</p>
+                        </div>
+                        <div class="case-mockups case-mockups--cropped">
+                            <figure class="case-mockup">
+                                <figcaption class="case-detail-copy">
+                                    <h3>Your saved series</h3>
+                                    <p>Browse series in your Watchlist.</p>
+                                </figcaption>
+                                <div class="case-crop-window"><img src="../../assets/product-design/b-roll/b-roll-tv-shows-iphone-18-pro-mockup.webp" width="446" height="911" alt="TV Shows with Watchlist selected in the top filters" loading="lazy" decoding="async"></div>
+                            </figure>
+                            <figure class="case-mockup">
+                                <figcaption class="case-detail-copy">
+                                    <h3>Your next episode</h3>
+                                    <p>Pick up where you left off in Watch Next.</p>
+                                </figcaption>
+                                <div class="case-crop-window"><img src="../../assets/product-design/b-roll/b-roll-watch-next-iphone-18-pro-mockup.webp" width="446" height="911" alt="TV Shows with Watch Next selected and the next episodes listed" loading="lazy" decoding="async"></div>
+                            </figure>
+                        </div>
+                        <div class="case-reading">
+                            <p>Visible states and explicit action labels distinguish <strong>Added</strong>, <strong>In Progress</strong>, and <strong>Watched</strong>, showing both the status and what a tap changes. Beta feedback also led to <strong>Stopped</strong>: series stay in the collection without appearing among shows to continue.</p>
+                            <p id="progress" tabindex="-1">When earlier episodes remain unwatched, a <strong>confirmation alert</strong> asks whether to mark just the selected episode or previous ones too. Marking an entire series as watched also requires confirmation, protecting the viewing record from unintended changes.</p>
                         </div>
                     </section>
 
-                    <figure class="case-figure">
-                        <img loading="lazy" src="../../assets/product-design/b-roll/b-roll-4.png" width="5760" height="3240" alt="Movie details on iPhone and iPad">
-                    </figure>
+
+                    <section class="case-section">
+                        <h2 class="case-section-title" id="adaptive" tabindex="-1">Adaptive design</h2>
+                        <div class="case-reading">
+                            <p>Layouts adapt to the space available for browsing, tracking, and title details. Navigation follows each device while keeping the core tasks familiar.</p>
+                        </div>
+                        <figure class="case-visual case-visual--boxed case-visual--pose"><img src="../../assets/product-design/b-roll/b-roll-iphone-duo-ai.webp" width="1920" height="1080" alt="B.Roll recommendations on a partially folded iPhone Duo above a hand" loading="lazy" decoding="async"></figure>
+                        <div class="case-reading">
+                            <h3 class="case-minor-heading">iPhone Duo</h3>
+                            <p>The original title page stretched its vertical poster across the inner display and kept actions centered beneath it, making controls harder to reach.</p>
+                            <p>Title pages now use <strong>posters at compact widths and landscape artwork at regular widths</strong>. Details, status, Add to Watchlist, and Mark as Watched align left for easier reach when the device is open or partially folded.</p>
+                            <p>Filters stay above the content. Wider search results show more titles, cast, and crew in columns, retaining the iPhone navigation structure.</p>
+                        </div>
+                        <div class="case-mockups case-mockups--adaptive"><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-movie-details-iphone-duo-mockup.webp" width="520" height="725" alt="Oppenheimer with poster artwork on a folded iPhone Duo" loading="lazy" decoding="async"><figcaption>Compact width</figcaption></figure><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-movie-details-iphone-duo-open-mockup.webp" width="1021" height="742" alt="Oppenheimer with landscape artwork and actions aligned left on an open iPhone Duo" loading="lazy" decoding="async"><figcaption>Regular width</figcaption></figure></div>
+                        <div class="case-reading">
+                            <h3 class="case-minor-heading">iPad</h3>
+                            <p>On iPad, layouts respond to window resizing and Split View. A wide window shows a sidebar with movie collections such as Watchlist, Seen, and Upcoming, plus Watch Next, Completed, and Stopped for TV shows.</p>
+                            <p>In narrow windows, <strong>the sidebar becomes a tab bar</strong> and title actions return to the centered iPhone arrangement. Search and collection grids use fewer columns, while episode lists adapt to the width.</p>
+                            <p>Pointer feedback highlights controls before selection; keyboard shortcuts switch tabs.</p>
+                        </div>
+                        <figure class="case-visual"><img src="../../assets/product-design/b-roll/b-roll-explore-ipad-mockup.webp" width="1405" height="1078" alt="Explore on iPad with a sidebar of movie and TV collections" loading="lazy" decoding="async"><figcaption>Sidebar adaptation on iPad</figcaption></figure>
+                    </section>
+
 
                     <section class="case-section">
                         <h2 class="case-section-title" id="accessibility" tabindex="-1">Accessibility</h2>
                         <div class="case-reading">
-                            <p>Title artwork can contribute to the character of a movie page, but stylized lettering can be difficult to read. I added a preference for <strong>title logos or plain text</strong>, giving users control over that presentation.</p>
-                            <p>B.Roll also supports <strong>VoiceOver, Voice Control, Dynamic Type, and Reduce Motion</strong>. These informed how I labeled actions, accommodated larger text, and adapted animated transitions.</p>
+                            <p>Stylized title artwork adds character but can be hard to read. A preference lets people choose <strong>title logos or plain text</strong>.</p>
+                            <p><strong>VoiceOver</strong>, <strong>Voice Control</strong>, <strong>Dynamic Type</strong>, and <strong>Reduce Motion</strong> informed action labels, larger text layouts, and transitions. The comparison below also shows <strong>Reduce Transparency</strong>.</p>
                         </div>
+                        <div class="case-mockups case-mockups--accessibility"><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-actor-view-standard.webp?v=2" width="446" height="911" alt="Anne Hathaway’s profile with the standard text size and translucent surfaces" loading="lazy" decoding="async"><figcaption>Standard appearance</figcaption></figure><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-actor-view-reduced-transparency.webp?v=2" width="446" height="911" alt="Anne Hathaway’s profile with Reduce Transparency enabled" loading="lazy" decoding="async"><figcaption>Reduce Transparency</figcaption></figure><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-actor-view-larger-text.webp?v=2" width="446" height="911" alt="Anne Hathaway’s profile with larger text and adapted spacing" loading="lazy" decoding="async"><figcaption>Larger text</figcaption></figure></div>
+
                     </section>
 
                     <section class="case-section">
                         <h2 class="case-section-title" id="use-cases" tabindex="-1">Localization</h2>
                         <div class="case-reading">
-                            <p>I used <strong>App Store Connect data to prioritize languages</strong> based on demand. Each localization also required reviewing how the interface handled different text lengths, reading directions, and regional content.</p>
-                            <p>German helped expose layouts that needed more room for text. Arabic required adapting navigation and content for reading from right to left. Localized artwork, release information, and streaming availability helped make the catalog relevant to the user’s region.</p>
+                            <p>B.Roll supports nine languages, prioritized using <strong>App Store Connect demand</strong>. Each required reviewing text length, reading direction, and regional content.</p>
+                            <p>German exposed layouts needing more room for text. Arabic required navigation and content to read from right to left. Localized artwork, release information, and streaming availability make the catalog relevant to each region.</p>
                         </div>
+                        <div class="case-mockups case-mockups--adaptive"><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-movie-details-arabic.webp" width="520" height="725" alt="Movie details in Arabic, with text and controls arranged from right to left" loading="lazy" decoding="async"><figcaption>Right-to-left support</figcaption></figure><figure class="case-mockup"><img src="../../assets/product-design/b-roll/b-roll-movie-details-japanese.webp" width="1021" height="742" alt="Spirited Away with Japanese artwork and text on an open iPhone Duo" loading="lazy" decoding="async"><figcaption>Japanese localization</figcaption></figure></div>
+
                     </section>
 
-        <div class="case-devices"><div class="case-device"><img loading="lazy" src="../../assets/product-design/b-roll/b-roll-8.png" width="1398" height="2859" alt="Explore in Italian"></div><div class="case-device"><img loading="lazy" src="../../assets/product-design/b-roll/b-roll-9.png" width="1398" height="2859" alt="Howl’s Moving Castle title page in Japanese"></div><div class="case-device"><img loading="lazy" src="../../assets/product-design/b-roll/b-roll-10.png" width="1398" height="2859" alt="Search in Arabic with navigation and text arranged from right to left"></div></div>
 
-
-                    <section class="case-closing">
-                        <img loading="lazy" src="../../assets/product-design/b-roll/b-roll-site-icon.png" width="256" height="256" alt=""
-                            class="case-app-icon">
-                        <h2 class="case-closing-title">Download B.Roll</h2>
-                        <a href="https://apps.apple.com/us/app/b-roll-movies-tv-tracker/id6751709573" class="case-store-badge"
-                            target="_blank" rel="noopener">
-                            <img loading="lazy" src="../../assets/product-design/b-roll/download-on-the-app-store-badge.svg"
-                                alt="Download B.Roll on the App Store">
+                    <p class="case-concept case-concept-note" id="design-process" tabindex="-1">Early concept of B.Roll: <a class="case-link case-link--animated" href="https://www.behance.net/gallery/148074483/B-Roll-Movies-and-TV-Shows-App-concept" target="_blank" rel="noopener">View Concept ↗</a></p>
+                    <section class="case-closing case-closing--b-roll" aria-labelledby="try-b-roll">
+                        <div class="case-closing-product">
+                            <img loading="lazy" src="../../assets/product-design/b-roll/b-roll-app-icon.webp" width="256" height="256" alt="" class="case-app-icon">
+                            <div>
+                                <h2 class="case-closing-title" id="try-b-roll">B.Roll</h2>
+                                <p class="case-closing-copy">Keep the films you want to see and the series you’re following in one place.</p>
+                            </div>
+                        </div>
+                        <a href="https://apps.apple.com/us/app/b-roll-movies-tv-tracker/id6751709573" class="case-store-badge" target="_blank" rel="noopener">
+                            <img loading="lazy" src="../../assets/product-design/b-roll/download-on-the-app-store-badge.svg" alt="Download B.Roll on the App Store">
                         </a>
                     </section>
 
-                    <div class="case-section">
-                        <div class="case-reading">
-                            <p id="design-process" tabindex="-1">Early concept of B.Roll: <strong><a class="case-link" href="https://www.behance.net/gallery/148074483/B-Roll-Movies-and-TV-Shows-App-concept" target="_blank" rel="noopener">View Concept ↗</a></strong></p>
-                        </div>
-                    </div>
                 </div>
             </div>
         </article>

@@ -6,15 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apple Music Classical concept | Emanuele Agosta</title>
     <meta name="description"
-        content="Independent Apple Music Classical concept study by Emanuele Agosta. Search, discovery, and library proposals based on the 2023 interfaces.">
+        content="An independent 2023 concept study bringing familiar Apple Music patterns to classical listening.">
     <link rel="preconnect" href="https://api.fontshare.com">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
     <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
-    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
-    <script src="../../navigation.js?v=nav-motion-14" defer></script>
+    <link rel="stylesheet" href="../../case-studies.css?v=case-media-18">
+    <script src="../../navigation.js?v=case-reveals-19" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -39,17 +39,15 @@
 
     <main class="case-main portfolio-shell" id="main-content" tabindex="-1">
         <article class="case-study" aria-labelledby="case-title">
-            <a href="../../index.html" class="case-back">← All work</a>
+            <a href="../../index.html" class="case-back"><span aria-hidden="true">←</span> <span class="case-back-label">All work</span></a>
 
             <div class="case-layout">
                 <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
                         <a href="#overview">Overview</a>
-                        <a href="#search">Search by work or performer</a>
-                        <a href="#listen-now">Listen Now recommendations</a>
-                        <a href="#browse">Browse and discovery</a>
-                        <a href="#library">Recently saved music</a>
-                        <a href="#conclusion">What I would test next</a>
+                        <a href="#challenge">Challenge</a>
+                        <a href="#features">Interaction design</a>
+                        <a href="#conclusion">Conclusion</a>
                     </nav>
                 </div>
                 <div class="case-body">
@@ -57,7 +55,7 @@
                         <header class="case-intro">
                             <p class="case-kicker">Independent concept study · 2023</p>
                             <h1 class="case-title" id="case-title">Apple Music Classical</h1>
-                            <p class="case-subtitle">Exploring how listeners discover classical music, find a work, and browse its recordings.</p>
+                            <p class="case-subtitle">An independent 2023 concept study bringing familiar Apple Music patterns to classical listening.</p>
                             <a href="https://www.behance.net/gallery/170931499/Apple-Music-Classical-UX-case-study"
                                 class="case-action" target="_blank" rel="noopener">
                                 Full concept on Behance ↗
@@ -83,8 +81,8 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>I independently studied Apple Music Classical and Apple Music in 2023, then developed interface proposals for Search, Listen Now, Browse, and Library. The comparison explored how familiar navigation could support a catalog organized around works, composers, and recordings.</p>
-                            <p>This is a concept study of the apps as they appeared in 2023. The proposals show my design reasoning, with their effect on listening and discovery remaining a question for validation.</p>
+                            <p>I compared <strong><strong>Apple Music</strong> Classical</strong> and Apple Music in 2023, proposing more consistent navigation and content across Search, Listen Now, Browse, and Library.</p>
+                            <p>The goal: make familiar listening tasks recognizable while preserving classical music’s detail. This independent study reflects the apps as they appeared in 2023.</p>
                         </div>
                     </section>
 
@@ -93,78 +91,76 @@
                             width="5760" height="3240" alt="Diagram of the 2023 Apple Music Classical tabs and their sections">
                         <figcaption>The information architecture examined in the 2023 study.</figcaption>
                     </figure>
-
                     <section class="case-section">
-                        <h2 class="case-section-title" id="search" tabindex="-1">Search by work or performer</h2>
+                        <h2 class="case-section-title" id="challenge" tabindex="-1">Challenge</h2>
                         <div class="case-reading">
-                            <p>A listener might start with a work, a conductor, an orchestra, or a particular performance. A single composition can lead to many recordings, so the structure of the results affects how someone narrows the choice.</p>
-                            <p>I compared results for Puccini’s La Bohème and proposed adding categories and curated playlists to the Search landing page. Grouped results with a “Show All” action would allow someone to scan the available types before exploring a specific group.</p>
+                            <p>Music metadata usually centers on artist, genre, track, and album. Classical music adds composers, conductors, orchestras, and choirs.</p>
+                            <p>These details distinguish recordings of the same work. Listeners may seek a composition or a particular conductor or cast. The challenge: preserve those distinctions within navigation familiar from Apple Music.</p>
                         </div>
                     </section>
 
-                    <div class="case-media-pair">
-                        <figure class="case-figure">
+                    <section class="case-section">
+                        <h2 class="case-section-title" id="features" tabindex="-1">Interaction design</h2>
+                        <div class="case-reading">
+                            <h3 class="case-minor-heading" id="search" tabindex="-1">Search</h3>
+                            <p>Puccini’s La Bohème has been recorded by many different performers. Finding the opera and finding a specific interpretation are different tasks. In the version I studied, Search offered a list of text suggestions, while catalog categories and curated playlists were available in Browse.</p>
+                            <p>My proposal brings <strong>catalog categories and curated playlists into Search</strong>. Someone who knows what they want can use the search field; someone still exploring can start with a composer, period, instrument, or playlist. Each collection shows a preview with a link to the full list, following a familiar pattern from Apple Music.</p>
+                        </div>
+
+                        <div class="case-media-pair">
+<figure class="case-figure">
                             <img loading="lazy" src="../../assets/product-design/apple-music-classical/apple-music-classical-5.png"
                                 width="5760" height="3240" alt="Search results for La Bohème in Spotify and Apple Music Classical">
                             <figcaption>A comparison of search results for La Bohème in the apps examined in 2023.</figcaption>
                         </figure>
-
-                        <figure class="case-figure">
+<figure class="case-figure">
                             <img loading="lazy" src="../../assets/product-design/apple-music-classical/apple-music-classical-6.png"
-                                width="5760" height="3240" alt="Search comparison with suggested queries, browse categories, and grouped results">
+                                width="5760" height="3240" alt="2023 Search suggestions beside the concept with catalog categories, playlists, and instruments">
                             <figcaption>The original Search interface and my proposed entry points for exploration.</figcaption>
                         </figure>
-                    </div>
-
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="listen-now" tabindex="-1">Listen Now recommendations</h2>
-                        <div class="case-reading">
-                            <p>In the version I studied, Listen Now emphasized popular and newly released content. That overlapped with the discovery role of Browse.</p>
-                            <p>I proposed a stronger focus on recommendations connected to listening interests. The aim was to give returning listeners a reason to begin here. The concept assumes access to recommendation capabilities that would need to be established in a real product project.</p>
                         </div>
-                    </section>
+                        <div class="case-reading">
+                            <h3 class="case-minor-heading" id="listen-now" tabindex="-1">Listen Now</h3>
+                            <p>Apple Music’s Listen Now used listening history and preferences. The classical version emphasized popular music and new releases, overlapping with Browse.</p>
+                            <p>I proposed making <strong>Listen Now a personal starting point</strong>, with playlists, works, and recordings suggested around the listener’s interests. General releases and curated collections would move into Browse, giving each tab a clearer purpose: recommendations for you in Listen Now, and a wider view of the catalog in Browse.</p>
+                        </div>
 
-                    <figure class="case-figure">
+                        <figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/apple-music-classical/apple-music-classical-7.png"
                             width="5760" height="3240" alt="Listen Now comparison showing new releases and proposed recommendations">
                         <figcaption>My Listen Now proposal uses listening recommendations to give the destination a distinct purpose.</figcaption>
                     </figure>
-
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="browse" tabindex="-1">Browse and discovery</h2>
                         <div class="case-reading">
-                            <p>The 2023 Browse interface separated Catalog, Playlists, and Instruments. I explored bringing new releases and curated collections into a single browsing view while retaining routes through instruments and genres.</p>
-                            <p>This makes more options visible together, with a trade-off in page length. Testing would need to establish whether that broader view helps listeners discover a useful starting point.</p>
+                            <h3 class="case-minor-heading" id="browse" tabindex="-1">Browse</h3>
+                            <p>Browse used a segmented control to separate Catalog, Playlists, and Instruments. The concept brings <strong>new releases, popular recordings, and curated collections into one view</strong>, closer to the browsing experience in Apple Music.</p>
+                            <p>A listener could start with a new release, follow a collection around a mood or activity, or explore by period, genre, or instrument. Bringing these options together makes more of the catalog visible on the same page, although it also means more scrolling.</p>
                         </div>
-                    </section>
 
-                    <figure class="case-figure">
+                        <figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/apple-music-classical/apple-music-classical-8.png"
                             width="5760" height="3240" alt="Browse comparison showing the original tabs and a proposed collection layout">
                         <figcaption>The Browse comparison shows a proposed collection layout alongside the 2023 interface.</figcaption>
                     </figure>
-
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="library" tabindex="-1">Recently saved music</h2>
                         <div class="case-reading">
-                            <p>In my comparison, music saved in Apple Music Classical appeared in Recently Added in Apple Music, while the classical app lacked the equivalent section. I proposed adding it to Library so a listener could return to a recent save within the same app.</p>
-                            <p>An Edit control would also allow people to choose the categories shown in their library. Both proposals apply familiar organizational patterns to the way someone returns to a collection.</p>
+                            <h3 class="case-minor-heading" id="library" tabindex="-1">Library</h3>
+                            <p>Saved classical music appeared in Apple Music’s <strong>Recently Added</strong>, but the classical app had no equivalent section in the version studied. Saving synced; returning to it differed.</p>
+                            <p>The concept adds <strong>Recently Added</strong> below the Library categories so listeners can return to music within the app where they saved it. An <strong>Edit</strong> control lets them choose which categories to show, such as Albums, Playlists, Composers, or Works, and organize the library around how they listen.</p>
                         </div>
-                    </section>
 
-                    <figure class="case-figure">
+                        <figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/apple-music-classical/apple-music-classical-9.png"
                             width="5760" height="3240" alt="Library comparison showing the original category list and a proposed Recently Added section">
                         <figcaption>Recently Added and editable categories provide the proposed routes back into saved music.</figcaption>
                     </figure>
-
+                    </section>
                     <section class="case-section">
-                        <h2 class="case-section-title" id="conclusion" tabindex="-1">What I would test next</h2>
+                        <h2 class="case-section-title" id="conclusion" tabindex="-1">Conclusion</h2>
                         <div class="case-reading">
-                            <p>The study gave me a way to examine the value of consistency at the level of an individual task. Returning to a saved recording suggested a familiar Library pattern. Finding a particular performance required careful treatment of classical metadata.</p>
-                            <p>The next step would be to test those tasks with listeners of different levels of experience, looking at how they interpret the destinations and distinguish a work from a recording.</p>
+                            <p>The study clarified where the two apps could share familiar patterns and where classical music needs its own structure. Returning to a recent save is a task they have in common. Choosing a specific performance requires the additional detail of works, conductors, and performers. My proposals bring the everyday navigation closer together while keeping those distinctions visible.</p>
+                            <p><a class="case-link" href="https://www.behance.net/gallery/170931499/Apple-Music-Classical-UX-case-study" target="_blank" rel="noopener">View the full concept on Behance ↗</a></p>
                         </div>
                     </section>
+
                 </div>
             </div>
         </article>

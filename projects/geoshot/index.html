@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geoshot: Map snapshots and videos | Emanuele Agosta</title>
-    <meta name="description" content="Research and interaction design for Geoshot, a map photo and video app for iPhone and iPhone Duo, with adjustable overlays and capture previews.">
+    <title>Geoshot: Map Snapshots and Videos | Emanuele Agosta</title>
+    <meta name="description" content="Research and interaction design for map capture on iPhone and iPhone Duo.">
     <link rel="preconnect" href="https://api.fontshare.com">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
     <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
-    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
-    <script src="../../navigation.js?v=nav-motion-14" defer></script>
+    <link rel="stylesheet" href="../../case-studies.css?v=case-media-18">
+    <script src="../../navigation.js?v=case-reveals-19" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -38,7 +38,7 @@
 
     <main class="case-main portfolio-shell" id="main-content" tabindex="-1">
         <article class="case-study" aria-labelledby="case-title">
-            <a href="../../index.html" class="case-back">← All work</a>
+            <a href="../../index.html" class="case-back"><span aria-hidden="true">←</span> <span class="case-back-label">All work</span></a>
 
             <div class="case-layout">
                 <div class="case-contents">
@@ -52,8 +52,8 @@
                 <div class="case-body">
                     <div class="case-hero case-hero--geoshot">
                         <header class="case-intro">
-                            <h1 class="case-title" id="case-title">Geoshot: Map snapshots and videos</h1>
-                            <p class="case-subtitle">Research and interaction design for capturing map photos and videos on iPhone and iPhone Duo.</p>
+                            <h1 class="case-title" id="case-title">Geoshot: Map Snapshots and Videos</h1>
+                            <p class="case-subtitle">Research and interaction design for map capture on iPhone and iPhone Duo.</p>
                             <a href="https://apps.apple.com/it/app/geoshot/id6504120634?l=en-GB" class="case-action" target="_blank"
                                 rel="noopener">
                                 Geoshot on the App Store ↗
@@ -76,12 +76,27 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>Geoshot helps users <strong>capture and share places through map photos and videos</strong>. Users can compose a view, add information about their position and direction, and preview camera movements before recording.</p>
-                            <p>I worked on <strong>research, interface design, and interactions</strong>, collaborating with Giovanni Monaco to develop a capture experience informed by user testing.</p>
+                            <p>Geoshot lets people <strong>capture and share map photos and videos</strong>: compose a view, annotate position and direction, and preview camera movements before recording.</p>
+                            <p>I worked with Giovanni Monaco on <strong>research, interface design, and interactions</strong>, informed by user testing.</p>
                             <ul class="case-credits" role="list">
                                 <li id="design-process" tabindex="-1">Emanuele Agosta · Research, interface design, and interaction design.</li>
                                 <li><a class="case-link" href="https://www.linkedin.com/in/giovanni-monaco/" target="_blank" rel="noopener">Giovanni Monaco ↗</a> · Research, interaction design, and development.</li>
                                 <li><a class="case-link" href="https://www.linkedin.com/in/floradamiano/" target="_blank" rel="noopener">Flora Damiano ↗</a> · App icon design.</li>
+                            </ul>
+                            <h3 class="case-minor-heading case-use-cases-heading">Use cases</h3>
+                            <ul class="case-audience-list case-audience-list--geoshot" role="list">
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/map-geoshot.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Travelers</h4><p>Capture and share the places visited on a trip.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/figure.hiking-geoshot.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Hikers and outdoor explorers</h4><p>Show a viewpoint’s location, viewing direction, and surrounding landscape.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/video-geoshot.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Content creators</h4><p>Compose map photos and animated videos to introduce a place.</p></div>
+                                </li>
                             </ul>
                         </div>
                     </section>
@@ -89,60 +104,42 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="challenge" tabindex="-1">Challenge</h2>
                         <div class="case-reading">
-                            <p>Sharing a place through a map often starts with a screenshot. That image includes interface controls, leaving the user to crop or edit it before sharing. A location marker identifies a position, but communicating <strong>viewing direction or distance</strong> requires additional visual information.</p>
-                            <p>The challenge was to bring composition, annotation, and capture into one workflow. Users needed precise controls while retaining enough space to see how each adjustment affected the map.</p>
+                            <p>Map screenshots include controls that need cropping before sharing. They also need context: a pin marks a location, a cone shows the viewing direction, and a line communicates distance.</p>
+                            <p>The challenge: combine composition, annotation, and capture, with precise controls that leave room to see each adjustment.</p>
                         </div>
                     </section>
 
                     <section class="case-section">
                         <h2 class="case-section-title" id="features" tabindex="-1">Interaction design</h2>
                         <div class="case-reading">
-                            <h3 class="case-minor-heading">Making capture recognizable</h3>
-                            <p>We used <strong>tap heatmaps during user testing</strong> to understand where users expected to interact and how they found the capture action. The findings helped us evaluate whether the control communicated its purpose.</p>
-                            <p>The earlier capture button was replaced with a <strong>camera shutter</strong>. Testing showed improved interaction with the capture control, supporting a familiar sequence of composing the view and pressing the shutter.</p>
+                            <p>Tap heatmaps from user testing showed where people expected to interact and how they found capture, helping us evaluate whether the control communicated its purpose.</p>
+                            <p>Replacing the capture button with a <strong>camera shutter</strong> improved interaction in testing, following a familiar sequence: compose, then press the shutter.</p>
+                            <p>Three visualization modes let users communicate different information. <strong>Point</strong> marks a location. <strong>Cone</strong> shows a viewing direction and field of view. <strong>Line</strong> indicates a direction and distance from the starting point.</p>
+                            <p>Each overlay can be adjusted on the map or through its editing controls. Users can refine direction, reach, and opacity, adjust the cone’s angle, and choose whether a line displays its distance. These controls make the annotation part of the composition.</p>
+                            <p id="controls" tabindex="-1">To keep the map visible, settings appear only for the selected tool, map styles sit in a contextual menu, and controls fade during map manipulation.</p>
+                            <p id="use-cases" tabindex="-1">Video extends the same capture workflow with three camera movements. <strong>Orbit</strong> moves around the location, <strong>Push in</strong> approaches it, and <strong>Push out</strong> reveals more of its surroundings.</p>
+                            <p>A <strong>preview mode</strong> lets users inspect the movement and framing before recording. The selected overlays remain part of the animated map, carrying position, direction, and distance into the video.</p>
                         </div>
                     </section>
 
-                    <figure class="case-figure">
+<figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/geoshot/geoshot-4.png" width="5760" height="3240" alt="Examples of map compositions in Geoshot on iPhone">
                     </figure>
-
-                    <div class="case-section">
-                        <div class="case-reading">
-                            <h3 class="case-minor-heading">Choosing what the map communicates</h3>
-                            <p>Three visualization modes let users communicate different information. <strong>Point</strong> marks a location. <strong>Cone</strong> shows a viewing direction and field of view. <strong>Line</strong> indicates a direction and distance from the starting point.</p>
-                            <p>Each overlay can be adjusted on the map or through its editing controls. Users can refine direction, reach, and opacity, adjust the cone’s angle, and choose whether a line displays its distance. These controls make the annotation part of the composition.</p>
-                            <h3 class="case-minor-heading" id="controls" tabindex="-1">Keeping the map visible</h3>
-                            <p>The controls need to support precise adjustments without obscuring the area being captured. I used <strong>progressive disclosure</strong> to reveal settings for the selected tool, with map styles grouped in a contextual menu.</p>
-                            <p>During map manipulation, controls fade so users can concentrate on the view. They can then return to the selected tool to refine its appearance before capture.</p>
-                        </div>
-                    </div>
-
-                    <figure class="case-figure">
+<figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/geoshot/geoshot-7.png" width="5760" height="3240" alt="Examples of the Geoshot interface on iPhone">
                     </figure>
-
-                    <div class="case-section">
-                        <div class="case-reading">
-                            <h3 class="case-minor-heading" id="use-cases" tabindex="-1">Previewing movement before recording</h3>
-                            <p>Video extends the same capture workflow with three camera movements. <strong>Orbit</strong> moves around the location, <strong>Push in</strong> approaches it, and <strong>Push out</strong> reveals more of its surroundings.</p>
-                            <p>A <strong>preview mode</strong> lets users inspect the movement and framing before recording. The selected overlays remain part of the animated map, carrying position, direction, and distance into the video.</p>
-                        </div>
-                    </div>
-
                     <section class="case-section">
                         <h2 class="case-section-title" id="adaptive" tabindex="-1">Adaptive design</h2>
                         <div class="case-reading">
-                            <p>On iPhone Duo, the relationship between the map and its controls changes with the available space. The interface adapts to compact and regular widths, keeping the composition visible while users adjust it.</p>
+                            <p>On iPhone Duo, compact and regular layouts reposition controls to keep the composition visible during adjustments.</p>
                             <p>The system’s vertical toolbar accommodates frequently used actions. When there is enough space beside the composition, editing panels move into the margins. A <strong>portrait composition guide</strong> provides a framing reference within the wider map.</p>
-                            <p>Custom controls also respond to the fold, moving away from it while the map stays in place. Users can continue adjusting the view with the relevant controls positioned beside it.</p>
+                            <p>Custom controls move away from the fold while the map stays in place, keeping adjustments beside the composition.</p>
                         </div>
                     </section>
 
-                    <figure class="case-figure case-comparison case-comparison-single">
+<figure class="case-figure case-comparison case-comparison-single">
                         <img loading="lazy" src="../../assets/product-design/geoshot/geoshot-duo-field-of-view.jpg" width="928" height="1350" alt="Geoshot on iPhone Duo with a field of view cone over the map and toolbars along the side.">
                     </figure>
-
                     <section class="case-closing">
                         <img loading="lazy" src="../../assets/product-design/geoshot/geoshot-site-icons.png" width="256" height="134" alt="Geoshot app icon variants"
                             class="case-app-icon case-app-icon--wide">

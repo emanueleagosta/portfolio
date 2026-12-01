@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medusa | Emanuele Agosta</title>
+    <title>Medusa Cursor | Emanuele Agosta</title>
     <meta name="description"
-        content="Medusa case study by Emanuele Agosta. Visual feedback, pointer visibility, and configurable cues for presentations and recordings.">
+        content="Product design for a Mac pointer utility for presentations, workshops, and recordings.">
     <link rel="preconnect" href="https://api.fontshare.com">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
     <link rel="stylesheet" href="../../style.css?v=nav-motion-14">
-    <link rel="stylesheet" href="../../case-studies.css?v=type-system-12">
-    <script src="../../navigation.js?v=nav-motion-14" defer></script>
+    <link rel="stylesheet" href="../../case-studies.css?v=case-media-18">
+    <script src="../../navigation.js?v=case-reveals-19" defer></script>
 </head>
 
 <body class="case-page narrative-page">
@@ -39,22 +39,22 @@
 
     <main class="case-main portfolio-shell" id="main-content" tabindex="-1">
         <article class="case-study" aria-labelledby="case-title">
-            <a href="../../index.html" class="case-back">← All work</a>
+            <a href="../../index.html" class="case-back"><span aria-hidden="true">←</span> <span class="case-back-label">All work</span></a>
 
             <div class="case-layout">
                 <div class="case-contents">
                     <nav class="case-chapters" aria-label="On this page">
                         <a href="#overview">Overview</a>
-                        <a href="#features">Pointer cues</a>
-                        <a href="#use-cases">Contrast and visibility</a>
-                        <a href="#design-process">What we learned</a>
+                        <a href="#challenge">Challenge</a>
+                        <a href="#features">Interaction design</a>
+                        <a href="#use-cases">Accessibility</a>
                     </nav>
                 </div>
                 <div class="case-body">
                     <div class="case-hero case-hero--medusa">
                         <header class="case-intro">
-                            <h1 class="case-title" id="case-title">Medusa</h1>
-                            <p class="case-subtitle">Making pointer position, movement, and clicks easier to follow in Mac presentations and recordings.</p>
+                            <h1 class="case-title" id="case-title">Medusa Cursor</h1>
+                            <p class="case-subtitle">Product design for a Mac pointer utility for presentations, workshops, and recordings.</p>
                             <a href="https://apps.apple.com/it/app/medusa-cursor/id6742331297?l=en-GB&mt=12" class="case-action"
                                 target="_blank" rel="noopener">
                                 Medusa on the Mac App Store ↗
@@ -69,52 +69,71 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>During a demonstration, an audience follows the explanation and the movement on screen together. A small pointer can become difficult to locate as it moves between windows or crosses a detailed interface.</p>
-                            <p>I contributed product design to Medusa with the Create with Swift team. The app adds visual cues to the Mac pointer so presenters, educators, and people recording their screen can make their actions easier to follow.</p>
+                            <p>Medusa makes <strong>pointer position, movement, and clicks easier to follow</strong>, with click cues and trails that guide viewers between windows.</p>
+                            <p>My role: <strong>research and product design</strong> with the Create with Swift team.</p>
+                            <p id="design-process" tabindex="-1">A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift ↗</a> project, created by Matteo Altobello, Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
+                            <h3 class="case-minor-heading case-use-cases-heading">Use cases</h3>
+                            <ul class="case-audience-list case-audience-list--medusa" role="list">
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/mic-medusa.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Presenters and educators</h4><p>Help an audience follow pointer movements and clicks during a demonstration.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/laptopcomputer-medusa.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Live coders</h4><p>Guide viewers as the pointer moves between code and the running app.</p></div>
+                                </li>
+                                <li>
+                                    <img class="case-audience-icon" src="../../assets/general-assets/symbols/video-medusa.png" width="96" height="96" alt="" aria-hidden="true" loading="lazy">
+                                    <div><h4>Tutorial creators</h4><p>Make clicks and cursor movements visible while recording a walkthrough.</p></div>
+                                </li>
+                            </ul>
                         </div>
                     </section>
 
                     <section class="case-section">
-                        <h2 class="case-section-title" id="features" tabindex="-1">Pointer cues</h2>
+                        <h2 class="case-section-title" id="challenge" tabindex="-1">Challenge</h2>
                         <div class="case-reading">
-                            <p>A pointer cue can communicate position, movement, or an action. Medusa gives these moments different visual treatments. An aura emphasizes where the pointer is, a trail makes its path visible, and click feedback identifies when an action occurs.</p>
-                            <p>A trail helps when you move from one window to another. When you stop to demonstrate a command, the click cue shows which control you used.</p>
+                            <p>During workshops and live coding, audiences needed to follow the explanation and the pointer. Detailed interfaces and movement between windows made it easy to lose.</p>
+                            <p>The challenge: make actions visible with enough emphasis to guide attention while keeping the interface readable.</p>
                         </div>
                     </section>
 
-                    <div class="case-media-pair">
-                        <figure class="case-figure">
+                    <section class="case-section">
+                        <h2 class="case-section-title" id="features" tabindex="-1">Interaction design</h2>
+                        <div class="case-reading">
+                            <h3 class="case-minor-heading">Aura and click effects</h3>
+                            <p>An <strong>aura</strong> places a visible ring around the pointer, helping the audience locate it over a busy interface. <strong>Click feedback</strong> identifies the moment a control is selected, connecting the presenter’s explanation to the action on screen.</p>
+                            <p>During a live demo, these cues help viewers see both where the presenter is pointing and which control they use. In a tutorial recording, the same feedback makes those actions visible as they happen.</p>
+                            <h3 class="case-minor-heading">Dynamic trails</h3>
+                            <p>A <strong>customizable trail</strong> shows the pointer’s path during fast movements, such as switching from an editor to a running app or crossing windows during a walkthrough.</p>
+                            <p>The trail connects the pointer’s previous and current positions.</p>
+                            <h3 class="case-minor-heading">Customization</h3>
+                            <p>The team explored different treatments for auras, trails, and click feedback, balancing visibility for an audience with the need to keep the underlying interface readable.</p>
+                            <p>Settings group these choices for preparation before presenting or recording. People can adjust the emphasis for their screen and material, from projected workshops to everyday work.</p>
+                            <h3 class="case-minor-heading">Performance</h3>
+                            <p>Lightweight background operation was a design constraint: pointer feedback must stay responsive while other apps handle presentations, coding, or recording.</p>
+                        </div>
+                    </section>
+
+<div class="case-media-pair">
+<figure class="case-figure">
                             <img loading="lazy" src="../../assets/product-design/medusa/medusa-02.png" width="2880" height="1800" alt="Aura surrounding the Mac pointer">
-                            <figcaption>The aura provides a visible reference around the pointer’s current position.</figcaption>
                         </figure>
-
-                        <figure class="case-figure">
+<figure class="case-figure">
                             <img loading="lazy" src="../../assets/product-design/medusa/medusa-03.png" width="2880" height="1800" alt="Pointer trail with blue, pink, and yellow rings beside the effect settings">
-                            <figcaption>A trail makes movement across the desktop easier to follow.</figcaption>
                         </figure>
-                    </div>
-
+</div>
                     <section class="case-section">
-                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Contrast and visibility</h2>
+                        <h2 class="case-section-title" id="use-cases" tabindex="-1">Accessibility</h2>
                         <div class="case-reading">
-                            <p>A presentation may move between a bright slide, a dark editor, and detailed imagery. The pointer needs to remain recognizable as its background changes.</p>
-                            <p>Medusa combines dynamic contrast with controls for cursor size and effects. These options let people adjust visibility for the material they are showing and their own viewing needs. The design also has to leave the underlying control legible.</p>
+                            <p>A presentation may move between a bright slide, a dark editor, and detailed imagery. <strong>Adaptive contrast</strong> adjusts the pointer’s visibility as the background changes, reducing the need to keep changing settings during a demonstration.</p>
+                            <p><strong>Cursor size and effect controls</strong> provide additional ways to make the pointer easier to locate. These settings also support everyday use for users who benefit from stronger visual cues. The effect needs to remain distinct while leaving the content underneath it legible.</p>
                         </div>
                     </section>
 
-                    <figure class="case-figure">
+<figure class="case-figure">
                         <img loading="lazy" src="../../assets/product-design/medusa/medusa-04.png" width="2880" height="1800" alt="Medusa settings with callouts for dynamic contrast, cursor size, clicks, and trails">
-                        <figcaption>Controls for contrast, cursor size, clicks, and trails let people tailor the pointer to their screen.</figcaption>
                     </figure>
-
-                    <section class="case-section">
-                        <h2 class="case-section-title" id="design-process" tabindex="-1">What we learned</h2>
-                        <div class="case-reading">
-                            <p>Medusa connects interface design with teaching. A demonstration is easier to follow when the audience can locate the pointer and see the action that accompanies the explanation. The product gives presenters control over those visual cues within their existing Mac workflow.</p>
-                            <p>A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift</a> project. Created by Matteo Altobello, Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
-                        </div>
-                    </section>
-
                     <section class="case-closing">
                         <img loading="lazy" src="../../assets/product-design/medusa/medusa-app-icon.png" width="1074" height="1074" alt=""
                             class="case-app-icon">
