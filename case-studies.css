@@ -125,18 +125,6 @@
   background: var(--portfolio-surface);
 }
 
-.case-hero .case-devices {
-  grid-template-columns: repeat(3, minmax(0, 11.5rem));
-  justify-content: center;
-  align-items: end;
-  gap: clamp(.625rem, 4vw, 3rem);
-  padding: clamp(1.25rem, 5vw, 3.75rem) var(--case-inset);
-}
-
-.case-hero .case-device:nth-child(2) {
-  padding-bottom: 8%;
-}
-
 .case-hero-art--mac {
   display: grid;
   justify-items: center;
@@ -329,9 +317,8 @@
 .case-link {
   color: var(--portfolio-ink);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: .06em;
-  text-underline-offset: .18em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
   overflow-wrap: anywhere;
 }
 
@@ -927,14 +914,14 @@
   object-fit: cover;
 }
 
-.case-hero--b-roll .case-devices {
+.case-hero .case-devices {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.75rem, 2.5vw, 2rem);
   align-items: start;
   padding: clamp(1rem, 3vw, 2rem) 0;
 }
 
-.case-hero--b-roll .case-device:nth-child(2) {
+.case-hero .case-device:nth-child(2) {
   padding-bottom: 0;
 }
 
@@ -1023,14 +1010,14 @@
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
 }
 
-.case-closing--b-roll {
+.case-closing--product {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2rem);
   margin-top: clamp(1.5rem, 3vw, 2rem);
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  border: 1px solid #deeee5;
-  background: #f2faf6;
+  border: 1px solid var(--case-closing-line, var(--portfolio-line));
+  background: var(--case-closing-surface, var(--portfolio-surface));
 }
 
 .case-closing-product {
@@ -1039,23 +1026,23 @@
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-.case-closing--b-roll .case-app-icon {
+.case-closing--product .case-app-icon {
   flex: none;
   width: clamp(3.5rem, 6vw, 5rem);
   height: auto;
 }
 
-.case-closing--b-roll .case-closing-title {
+.case-closing--product .case-closing-title {
   font-size: var(--portfolio-type-card);
 }
 
-.case-closing--b-roll .case-closing-copy {
+.case-closing--product .case-closing-copy {
   max-width: 35ch;
   margin-top: .5rem;
   font-size: var(--portfolio-type-compact);
 }
 
-.case-closing--b-roll .case-store-badge {
+.case-closing--product .case-store-badge {
   margin: 0;
 }
 
@@ -1072,7 +1059,7 @@
 }
 
 @media (max-width: 46rem) {
-  .case-closing--b-roll {
+  .case-closing--product {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
   }
@@ -1088,4 +1075,53 @@
   [data-case-reveal="pending"] {
     opacity: 1;
   }
+}
+
+/* Approved case study presentation, shared by every project. */
+.case-closing--b-roll { --case-closing-line: #deeee5; --case-closing-surface: #f2faf6; }
+.case-closing--geoshot { --case-closing-line: #f6e7dc; --case-closing-surface: #fff7f1; }
+.case-closing--medusa { --case-closing-line: #eae1f4; --case-closing-surface: #f8f5fc; }
+
+.case-closing--product .case-app-icon--wide {
+  width: clamp(5rem, 9vw, 7rem);
+  border-radius: 0;
+}
+
+.case-closing--product .case-action { margin-top: 0; }
+.case-closing--resource { margin-top: var(--case-gap); }
+
+.case-hero-art--mac {
+  overflow: visible;
+  padding: clamp(1rem, 3vw, 2rem) 0;
+  border-radius: 0;
+  background: transparent;
+}
+.case-hero-art--mac img { width: 100%; }
+.case-hero--medusa .case-hero-art--mac img { mask-image: none; }
+.case-hero-art--photo { aspect-ratio: 1.65; }
+
+.case-visual--portrait img { width: min(100%, 23rem); margin-inline: auto; }
+.case-visual--portrait figcaption { max-width: none; text-align: center; }
+.case-media-pair--comparisons { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.case-media-pair--comparisons .case-visual { margin: 0; }
+
+.case-figure--diagram img { border: 1px solid var(--portfolio-line); background: white; }
+.case-figure--photo img { aspect-ratio: 1.6; object-fit: cover; }
+
+@media (hover: hover) and (pointer: fine) {
+  .case-link:hover { background-size: 100% 1px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-hero-art--mac img:hover { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-link { transition: background-size var(--portfolio-hover) var(--portfolio-ease-out); }
+  .case-hero-art--mac img { transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
+}
+
+.case-visual--comparison { overflow: hidden; }
+.case-visual--comparison img {
+  width: 125%;
+  max-width: none;
+  margin-inline: -12.5%;
 }

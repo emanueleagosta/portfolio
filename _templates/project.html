@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../assets/general-assets/favicon.png">
     <link rel="stylesheet" href="../style.css?v=nav-motion-14">
-    <link rel="stylesheet" href="../case-studies.css?v=case-media-18">
+    <link rel="stylesheet" href="../case-studies.css?v=shared-cases-19">
     <script src="../navigation.js?v=case-reveals-19" defer></script>
 </head>
 
@@ -41,6 +41,16 @@
         <article class="case-study" aria-labelledby="case-title">
             <a href="../index.html" class="case-back"><span aria-hidden="true">←</span> <span class="case-back-label">All work</span></a>
 
+            <div class="case-layout">
+                <div class="case-contents">
+                    <nav class="case-chapters" aria-label="Project sections">
+                        <a href="#overview">Overview</a>
+                        <a href="#process">Design process</a>
+                        <a href="#challenge">Challenges</a>
+                        <a href="#solution">Solutions</a>
+                    </nav>
+                </div>
+                <div class="case-body">
             <div class="case-hero">
                 <header class="case-intro">
                     <h1 class="case-title" id="case-title">Project Title</h1>
@@ -52,20 +62,20 @@
             </div>
 
             <section class="case-section">
-                <h2 class="case-section-title">Overview</h2>
+                <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                 <div class="case-reading">
                     <p>Describe the project background, motivation, and goals. What problem were you solving? Why does this
                         project matter? Provide enough context for the reader to understand the scope.</p>
                 </div>
             </section>
 
-            <figure class="case-figure">
+            <figure class="case-visual">
                 <img loading="lazy" src="../assets/product-design/b-roll/b-roll-iphone-18-pro-and-ipad-mockup.webp" alt="Supporting visual">
                 <figcaption>Caption describing the image content and context.</figcaption>
             </figure>
 
             <section class="case-section">
-                <h2 class="case-section-title">Design Process</h2>
+                <h2 class="case-section-title" id="process" tabindex="-1">Design Process</h2>
                 <div class="case-reading">
                     <p>Walk through your process — research, ideation, prototyping. How did you approach the problem? What
                         frameworks or methodologies guided your decisions?</p>
@@ -73,7 +83,7 @@
             </section>
 
             <section class="case-section">
-                <h2 class="case-section-title">Challenges</h2>
+                <h2 class="case-section-title" id="challenge" tabindex="-1">Challenges</h2>
                 <div class="case-reading">
                     <p>What were the key constraints or difficulties you encountered? How did they shape the final design?
                     </p>
@@ -81,11 +91,13 @@
             </section>
 
             <section class="case-section">
-                <h2 class="case-section-title">Solutions</h2>
+                <h2 class="case-section-title" id="solution" tabindex="-1">Solutions</h2>
                 <div class="case-reading">
                     <p>Describe the final outcomes, key features, and results. What shipped? What changed?</p>
                 </div>
             </section>
+                </div>
+            </div>
         </article>
     </main>
 
