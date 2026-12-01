@@ -232,12 +232,12 @@
   }
 
   a.talk-card:hover .talk-media img {
-    transform: scale(1.035);
+    transform: translateY(-2px) scale(1.014);
   }
 
   @supports (transition-timing-function: linear(0, 1)) {
     a.talk-card .talk-media img {
-      transition-timing-function: var(--portfolio-settle, var(--portfolio-ease-out));
+      transition-timing-function: var(--portfolio-ease-out);
     }
   }
 
@@ -368,12 +368,12 @@
   }
 
   .article-card:hover .article-media img {
-    transform: scale(1.035);
+    transform: translateY(-2px) scale(1.014);
   }
 
   @supports (transition-timing-function: linear(0, 1)) {
     .article-media img {
-      transition-timing-function: var(--portfolio-settle, var(--portfolio-ease-out));
+      transition-timing-function: var(--portfolio-ease-out);
     }
   }
 

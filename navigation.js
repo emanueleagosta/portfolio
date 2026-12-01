@@ -153,23 +153,44 @@ function caseRevealSlot(element) {
   return [...group.children].indexOf(element);
 }
 
+function listingRevealKind(element) {
+  if (element.matches('.work-gallery > article')) return 'work-card';
+  if (!element.closest('.archive-main')) return undefined;
+  if (element.matches('.archive-section-title, .profile-experience > h2')) return 'work-copy';
+  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-profile, .profile-role, .profile-panel')) return 'work-card';
+  return undefined;
+}
+
+function releaseReveal(element) {
+  element.removeAttribute('data-case-reveal');
+  element.removeAttribute('data-work-reveal');
+}
+
 async function reveal(element, kind, delay = 0) {
   if (seen.has(element)) return;
   seen.add(element);
   revealObserver?.unobserve(element);
 
   if (element.matches(':focus-within') || element.contains(currentAnchor())) {
-    element.removeAttribute('data-case-reveal');
+    releaseReveal(element);
     return;
   }
 
-  if (kind === 'case-media') {
+  if (kind === 'case-media' || kind === 'work-card') {
     // Start the reveal when the image can actually be seen, rather than while it loads.
     const images = [...element.querySelectorAll('img')];
-    await Promise.allSettled(images.filter(img => !img.complete).map(img => img.decode()));
+    const decoded = Promise.allSettled(images.filter(img => !img.complete).map(img => img.decode()));
+    if (kind === 'work-card') {
+      // Remote article thumbnails must not hold back the card's text indefinitely.
+      let timer;
+      await Promise.race([decoded, new Promise(resolve => { timer = setTimeout(resolve, 1200); })]);
+      clearTimeout(timer);
+    } else {
+      await decoded;
+    }
     const bounds = element.getBoundingClientRect();
     if (reduceMotion.matches || element.matches(':focus-within') || element.contains(currentAnchor()) || bounds.bottom < 0 || bounds.top > innerHeight) {
-      element.removeAttribute('data-case-reveal');
+      releaseReveal(element);
       return;
     }
   }
@@ -178,11 +199,32 @@ async function reveal(element, kind, delay = 0) {
   const easing = motion.getPropertyValue('--portfolio-entrance-ease').trim();
   const caseMedia = kind === 'case-media';
   const caseText = kind === 'case-text';
+  const workCard = kind === 'work-card';
+  const workIntro = kind === 'work-copy' || kind === 'work-portrait';
   const slot = caseRevealSlot(element);
   const duration = caseMedia ? 1500 + Math.min(slot, 3) * 100
-    : caseText ? 650 : Number.parseFloat(motion.getPropertyValue(`--portfolio-${kind}`));
+    : caseText ? 650 : workCard ? 900 : workIntro ? 450 : Number.parseFloat(motion.getPropertyValue(`--portfolio-${kind}`));
   if (caseMedia) delay += Math.min(slot, 3) * 140;
+  if (workCard) {
+    const gallery = element.parentElement;
+    const earlierInRow = [...gallery.children].filter(sibling =>
+      sibling !== element && Math.abs(sibling.offsetTop - element.offsetTop) < 2 && sibling.offsetLeft < element.offsetLeft
+    ).length;
+    delay += Math.min(earlierInRow, 2) * 100;
+  }
   const frames = {
+    'work-card': [
+      { opacity: 0, translate: '0 24px' },
+      { opacity: 1, translate: 'none' }
+    ],
+    'work-copy': [
+      { opacity: .2, translate: '0 8px' },
+      { opacity: 1, translate: 'none' }
+    ],
+    'work-portrait': [
+      { opacity: .3, translate: '0 8px' },
+      { opacity: 1, translate: 'none' }
+    ],
     'case-media': [
       { opacity: 0, translate: '0 32px' },
       { opacity: 1, offset: .78 },
@@ -207,9 +249,9 @@ async function reveal(element, kind, delay = 0) {
     ]
   };
 
-  const animation = element.animate(frames[kind], { duration, delay, easing: caseMedia || caseText ? 'cubic-bezier(.25, .46, .45, .94)' : 'linear', fill: 'backwards' });
+  const animation = element.animate(frames[kind], { duration, delay, easing: caseMedia || caseText || workCard || workIntro ? 'cubic-bezier(.25, .46, .45, .94)' : 'linear', fill: 'backwards' });
   // The animation owns the first frame before the pending style is released.
-  element.removeAttribute('data-case-reveal');
+  releaseReveal(element);
   reveals.set(element, animation);
   const cleanup = () => reveals.delete(element);
   animation.onfinish = cleanup;
@@ -226,7 +268,7 @@ function currentAnchor() {
 }
 
 function cancelReveals() {
-  document.querySelectorAll('[data-case-reveal]').forEach(element => element.removeAttribute('data-case-reveal'));
+  document.querySelectorAll('[data-case-reveal], [data-work-reveal]').forEach(releaseReveal);
   for (const animation of reveals.values()) animation.cancel();
   reveals.clear();
 }
@@ -236,6 +278,7 @@ function observeReveals(container = document) {
   for (const element of container.querySelectorAll(scrollReveals)) {
     if (seen.has(element)) continue;
     if (caseRevealKind(element)) element.setAttribute('data-case-reveal', 'pending');
+    if (listingRevealKind(element)) element.setAttribute('data-work-reveal', 'pending');
     revealObserver.observe(element);
   }
 }
@@ -247,9 +290,21 @@ function startReveals() {
   const topLimit = innerHeight * .88;
   const lead = document.querySelector('.work-intro > div, .archive-heading, .case-intro');
   const portrait = document.querySelector('.work-intro > img');
+  const workPage = document.body.classList.contains('work-page');
+  const archivePage = document.body.classList.contains('archive-page');
 
-  if (firstView && portrait) reveal(portrait, 'artwork');
-  if (firstView && lead) reveal(lead, document.body.classList.contains('case-page') ? 'case-text' : 'lead', portrait ? 55 : 0);
+  if (firstView && portrait) reveal(portrait, 'work-portrait');
+  if (firstView && workPage) {
+    document.querySelectorAll('.work-intro-role, .work-intro-history').forEach((element, index) => {
+      reveal(element, 'work-copy', 60 + index * 55);
+    });
+  }
+  if (firstView && archivePage) {
+    document.querySelectorAll('.archive-heading p').forEach((element, index) => {
+      reveal(element, 'work-copy', 60 + index * 55);
+    });
+  }
+  if (firstView && lead && !workPage && !archivePage) reveal(lead, document.body.classList.contains('case-page') ? 'case-text' : 'lead', portrait ? 55 : 0);
 
   const initial = [...document.querySelectorAll(scrollReveals)]
     .filter(element => element.getBoundingClientRect().top < topLimit);
@@ -257,7 +312,7 @@ function startReveals() {
   if (firstView) {
     initial.forEach((element, index) => {
       // Case studies use the same visibility gate on arrival and on scroll.
-      if (caseRevealKind(element)) return;
+      if (caseRevealKind(element) || listingRevealKind(element)) return;
       const kind = element.matches('.about-profile') ? 'artwork' : 'reveal';
       reveal(element, kind, 95 + Math.min(index, 2) * 45);
     });
@@ -267,16 +322,16 @@ function startReveals() {
 
   if (!('IntersectionObserver' in window)) return;
   revealObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting && (!caseRevealKind(entry.target) || entry.intersectionRatio >= .18))
+    const visible = entries.filter(entry => entry.isIntersecting && (!(caseRevealKind(entry.target) || listingRevealKind(entry.target)) || entry.intersectionRatio >= .18))
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top ||
         a.boundingClientRect.left - b.boundingClientRect.left);
     visible.forEach((entry, index) => {
-      const kind = caseRevealKind(entry.target) || 'reveal';
-      reveal(entry.target, kind, kind.startsWith('case-') ? 0 : Math.min(index, 2) * 45);
+      const kind = caseRevealKind(entry.target) || listingRevealKind(entry.target) || 'reveal';
+      reveal(entry.target, kind, (kind.startsWith('case-') || kind.startsWith('work-')) ? 0 : Math.min(index, 2) * 45);
     });
   }, {
-    rootMargin: document.body.classList.contains('case-page') ? `0px 0px -${Math.round(innerHeight * .18)}px 0px` : '0px 0px -24px 0px',
-    threshold: document.body.classList.contains('case-page') ? .18 : 0
+    rootMargin: (document.body.classList.contains('case-page') || workPage || archivePage) ? `0px 0px -${Math.round(innerHeight * .18)}px 0px` : '0px 0px -24px 0px',
+    threshold: (document.body.classList.contains('case-page') || workPage || archivePage) ? .18 : 0
   });
   observeReveals();
 }
@@ -365,13 +420,20 @@ if (chapterContents) {
 }
 
 document.getElementById('articles-container')?.addEventListener('articlesrendered', event => {
+  // A feed refresh should not hide cards the reader can already see.
+  if (revealObserver) {
+    for (const card of event.currentTarget.children) {
+      const bounds = card.getBoundingClientRect();
+      if (bounds.top < innerHeight && bounds.bottom > 0) seen.add(card);
+    }
+  }
   observeReveals(event.currentTarget);
 });
 
 document.addEventListener('focusin', event => {
-  const pending = event.target.closest('[data-case-reveal]');
+  const pending = event.target.closest('[data-case-reveal], [data-work-reveal]');
   if (pending) {
-    pending.removeAttribute('data-case-reveal');
+    releaseReveal(pending);
     seen.add(pending);
     revealObserver?.unobserve(pending);
   }
@@ -383,9 +445,9 @@ document.addEventListener('focusin', event => {
 window.addEventListener('hashchange', () => {
   const target = currentAnchor();
   if (!target) return;
-  for (const element of document.querySelectorAll('[data-case-reveal]')) {
+  for (const element of document.querySelectorAll('[data-case-reveal], [data-work-reveal]')) {
     if (element.contains(target)) {
-      element.removeAttribute('data-case-reveal');
+      releaseReveal(element);
       seen.add(element);
       revealObserver?.unobserve(element);
     }

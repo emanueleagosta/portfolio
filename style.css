@@ -2070,12 +2070,12 @@ html:has(.portfolio-header) {
 .work-page {
   background: var(--portfolio-paper);
   color: var(--portfolio-ink);
-  padding-bottom: calc(var(--work-edge-height) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--portfolio-edge-height) + env(safe-area-inset-bottom));
 }
 
-html:has(.work-page) {
-  --work-edge-height: clamp(4rem, 12svh, 8rem);
-  scroll-padding-bottom: calc(var(--work-edge-height) + env(safe-area-inset-bottom) + 0.75rem);
+html:has(.portfolio-scroll-edge) {
+  --portfolio-edge-height: clamp(4rem, 12svh, 8rem);
+  scroll-padding-bottom: calc(var(--portfolio-edge-height) + env(safe-area-inset-bottom) + 0.75rem);
 }
 
 .work-intro {
@@ -2255,26 +2255,26 @@ html:has(.work-page) {
   background: #ebe9e6;
 }
 
-.work-page:has(:is(.work-card, .portfolio-footer a):focus-visible) .work-scroll-edge {
+body:has(:focus-visible) .portfolio-scroll-edge {
   visibility: hidden;
 }
 
 /* Overlapping masks raise the blur strength toward the viewport edge. */
-.work-scroll-edge {
+.portfolio-scroll-edge {
   position: fixed;
   z-index: 90;
   inset: auto 0 0;
-  height: calc(var(--work-edge-height) + env(safe-area-inset-bottom));
+  height: calc(var(--portfolio-edge-height) + env(safe-area-inset-bottom));
   pointer-events: none;
 }
 
-.work-scroll-edge span,
-.work-scroll-edge::after {
+.portfolio-scroll-edge span,
+.portfolio-scroll-edge::after {
   position: absolute;
   inset: 0;
 }
 
-.work-scroll-edge span {
+.portfolio-scroll-edge span {
   -webkit-backdrop-filter: blur(var(--edge-blur));
   backdrop-filter: blur(var(--edge-blur));
   --edge-mask: linear-gradient(
@@ -2287,16 +2287,16 @@ html:has(.work-page) {
   mask-image: var(--edge-mask);
 }
 
-.work-scroll-edge span:nth-child(1) { --edge-blur: 0.7px; --edge-center: 15%; }
-.work-scroll-edge span:nth-child(2) { --edge-blur: 1.4px; --edge-center: 27%; }
-.work-scroll-edge span:nth-child(3) { --edge-blur: 2.8px; --edge-center: 39%; }
-.work-scroll-edge span:nth-child(4) { --edge-blur: 5.5px; --edge-center: 51%; }
-.work-scroll-edge span:nth-child(5) { --edge-blur: 9px; --edge-center: 63%; }
-.work-scroll-edge span:nth-child(6) { --edge-blur: 14px; --edge-center: 75%; }
-.work-scroll-edge span:nth-child(7) { --edge-blur: 21px; --edge-center: 87%; }
-.work-scroll-edge span:nth-child(8) { --edge-blur: 30px; --edge-center: 100%; }
+.portfolio-scroll-edge span:nth-child(1) { --edge-blur: 0.7px; --edge-center: 15%; }
+.portfolio-scroll-edge span:nth-child(2) { --edge-blur: 1.4px; --edge-center: 27%; }
+.portfolio-scroll-edge span:nth-child(3) { --edge-blur: 2.8px; --edge-center: 39%; }
+.portfolio-scroll-edge span:nth-child(4) { --edge-blur: 5.5px; --edge-center: 51%; }
+.portfolio-scroll-edge span:nth-child(5) { --edge-blur: 9px; --edge-center: 63%; }
+.portfolio-scroll-edge span:nth-child(6) { --edge-blur: 14px; --edge-center: 75%; }
+.portfolio-scroll-edge span:nth-child(7) { --edge-blur: 21px; --edge-center: 87%; }
+.portfolio-scroll-edge span:nth-child(8) { --edge-blur: 30px; --edge-center: 100%; }
 
-.work-scroll-edge::after {
+.portfolio-scroll-edge::after {
   background: linear-gradient(to bottom, transparent 25%, rgb(255 255 255 / 19%) 68%, rgb(255 255 255 / 68%));
   content: '';
 }
@@ -2364,10 +2364,6 @@ html:has(.work-page) {
     .work-card-art img {
       transition-timing-function: var(--portfolio-settle);
     }
-  }
-
-  .work-card:hover:not(:active, :focus-visible) {
-    transform: scale(.982);
   }
 
   .work-card:hover:not(:active, :focus-visible) img {
@@ -2456,12 +2452,12 @@ html:has(.work-page) {
     box-shadow: inset 0 0 0 1px var(--portfolio-muted);
   }
 
-  .work-scroll-edge {
+  .portfolio-scroll-edge {
     display: none;
   }
 
-  html:has(.work-page) {
-    --work-edge-height: 0px;
+  html:has(.portfolio-scroll-edge) {
+    --portfolio-edge-height: 0px;
   }
 }
 
@@ -2491,4 +2487,26 @@ html:has(.work-page) {
   .detail-page :is(.mockup-frame, .mockup-frame img, .feature-img img, .detail-img, .detail-img img, .version-img, .version-img img, .app-store-badge) {
     transform: none !important;
   }
+}
+
+/* Reversible Work page motion trial. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-work-reveal="pending"] { opacity: 0; }
+}
+@media print {
+  [data-work-reveal="pending"] { opacity: 1; }
+}
+
+/* Shared scroll edge keeps the final links clear of the blur. */
+.archive-page:has(.portfolio-scroll-edge) {
+  padding-bottom: calc(var(--portfolio-edge-height) + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 23.75rem) {
+  .portfolio-nav { column-gap: .125rem; }
+  .portfolio-nav a { padding-inline: .25rem; }
+}
+
+@media print {
+  .portfolio-scroll-edge { display: none; }
 }

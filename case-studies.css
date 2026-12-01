@@ -1125,3 +1125,8 @@
   max-width: none;
   margin-inline: -12.5%;
 }
+
+.case-visual--centered-caption figcaption {
+  max-width: none;
+  text-align: center;
+}
