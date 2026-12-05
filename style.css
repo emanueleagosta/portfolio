@@ -2522,3 +2522,4 @@ body:has(:focus-visible) .portfolio-scroll-edge {
 }
 
 .work-card-art--geoshot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.work-card-art--classical { grid-template-columns: repeat(2, minmax(0, 1fr)); }
