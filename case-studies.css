@@ -1130,3 +1130,171 @@
   max-width: none;
   text-align: center;
 }
+
+/* Geoshot keeps motion inside the device, with one active preview at a time. */
+.geoshot-video-device {
+  position: relative;
+  width: min(100%, 14rem);
+  aspect-ratio: 1350 / 2760;
+  isolation: isolate;
+}
+.geoshot-video-device > video {
+  position: absolute;
+  inset: 2.2% 5%;
+  width: 90%;
+  height: 95.6%;
+  object-fit: cover;
+  border-radius: 13% / 6.4%;
+  background: #000;
+}
+.geoshot-video-device > img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.geoshot-video-device > img:hover { transform: none !important; }
+/* Keep Geoshot’s standalone iPhones at the same optical scale. */
+.geoshot-page .case-device img,
+.geoshot-page .case-mockups--accessibility .case-mockup > img {
+  width: min(100%, 14rem);
+}
+.geoshot-video-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eeeef0;
+  color: #1d1d1f;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.geoshot-video-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+.geoshot-video-toggle .geoshot-pause-symbol { display: none; }
+.geoshot-video-toggle[aria-pressed="true"] .geoshot-play-symbol { display: none; }
+.geoshot-video-toggle[aria-pressed="true"] .geoshot-pause-symbol { display: block; }
+.geoshot-video-toggle:hover { background: #e2e2e5; }
+.geoshot-video-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.geoshot-video-toggle:active { transform: scale(.94); }
+@media (prefers-reduced-motion: no-preference) {
+  .geoshot-video-device { transition: transform 450ms var(--portfolio-ease-out); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .geoshot-video-device:hover { transform: scale(1.025); }
+}
+
+.geoshot-videos .geoshot-video-device > img { width: 100%; }
+
+
+@media (min-width: 46.001rem) {
+  .geoshot-page .case-mockups--accessibility {
+    gap: clamp(.75rem, 2.5vw, 2rem);
+  }
+  .geoshot-page .case-device img,
+  .geoshot-page .case-mockups--accessibility .case-mockup > img,
+  .geoshot-page .geoshot-video-device { width: 100%; }
+}
+
+.geoshot-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.geoshot-video-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 94px;
+  height: 44px;
+  border-radius: 999px;
+  background: #eeeef0;
+}
+.geoshot-progress-track {
+  overflow: hidden;
+  width: 38px;
+  height: 6px;
+  border-radius: 999px;
+  background: #747477;
+}
+.geoshot-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #29292b;
+  transform: scaleX(var(--video-progress, 0));
+  transform-origin: left center;
+}
+.geoshot-progress-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #747477;
+}
+
+/* Match the icon to the title-and-copy block, not a viewport-based width. */
+@media (min-width: 46.001rem) {
+  .case-closing--geoshot .case-closing-product {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .case-closing--geoshot .case-app-icon {
+    width: auto;
+    height: 0;
+    min-height: 100%;
+    max-width: none;
+    aspect-ratio: 1;
+  }
+}
+
+/* Mac case studies share the same type, captions and contained detail surfaces. */
+.mac-case-page .case-mac-surface,
+.mac-case-page .case-hero .case-mac-surface {
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--case-radius);
+  background: var(--portfolio-surface);
+}
+.mac-case-page .case-mac-surface img { display: block; width: 100%; height: auto; }
+
+.case-hero .case-mac-landscape {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  padding: clamp(.5rem, 1.5vw, 1rem);
+  border-radius: var(--case-radius);
+  background: linear-gradient(to top, #eaf3ff 0%, #f7fbff 25%, #fff 65%);
+}
+.case-mac-landscape img { width: 100%; height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
+.case-mac-display { padding: 0; }
+.case-link--quiet {
+  color: var(--portfolio-muted);
+  font-weight: inherit;
+}
+.case-link--quiet:hover { color: var(--portfolio-ink); }
+.case-closing--lucid .case-app-icon--lucid {
+  border-radius: 22%;
+  background: #f5f7fa;
+  box-shadow: 0 3px 14px rgb(34 55 80 / .12), 0 0 0 1px rgb(34 55 80 / .04);
+}
+
+/* Captions sit on the page; only the media receives a rounded surface. */
+.case-media-surface {
+  overflow: hidden;
+  border-radius: var(--case-radius);
+  background: var(--portfolio-surface);
+}
+.case-media-surface img { display: block; width: 100%; height: auto; }
+.mac-case-page :is(.case-figure, .case-visual) figcaption {
+  max-width: none;
+  padding: 0;
+  text-align: center;
+}

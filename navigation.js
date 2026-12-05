@@ -176,7 +176,8 @@ async function reveal(element, kind, delay = 0) {
     return;
   }
 
-  if (kind === 'case-media' || kind === 'work-card') {
+  const homeCard = kind === 'work-card' && element.matches('.work-gallery > article');
+  if ((kind === 'case-media' || kind === 'work-card') && !homeCard) {
     // Start the reveal when the image can actually be seen, rather than while it loads.
     const images = [...element.querySelectorAll('img')];
     const decoded = Promise.allSettled(images.filter(img => !img.complete).map(img => img.decode()));
@@ -205,7 +206,7 @@ async function reveal(element, kind, delay = 0) {
   const duration = caseMedia ? 1500 + Math.min(slot, 3) * 100
     : caseText ? 650 : workCard ? 900 : workIntro ? 450 : Number.parseFloat(motion.getPropertyValue(`--portfolio-${kind}`));
   if (caseMedia) delay += Math.min(slot, 3) * 140;
-  if (workCard) {
+  if (workCard && !homeCard) {
     const gallery = element.parentElement;
     const earlierInRow = [...gallery.children].filter(sibling =>
       sibling !== element && Math.abs(sibling.offsetTop - element.offsetTop) < 2 && sibling.offsetLeft < element.offsetLeft
@@ -305,6 +306,15 @@ function startReveals() {
     });
   }
   if (firstView && lead && !workPage && !archivePage) reveal(lead, document.body.classList.contains('case-page') ? 'case-text' : 'lead', portrait ? 55 : 0);
+
+  // Every project arrives on page load, even when only a sliver is above the fold.
+  // Native lazy loading still defers offscreen images, without hiding the cards.
+  if (workPage) {
+    document.querySelectorAll('.work-gallery > article').forEach((element, index) => {
+      if (firstView) reveal(element, 'work-card', index * 90);
+      else seen.add(element);
+    });
+  }
 
   const initial = [...document.querySelectorAll(scrollReveals)]
     .filter(element => element.getBoundingClientRect().top < topLimit);

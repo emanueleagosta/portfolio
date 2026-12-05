@@ -2227,8 +2227,18 @@ html:has(.portfolio-scroll-edge) {
   width: min(59%, 15.625rem);
 }
 
+.work-card-art--mac {
+  grid-template-rows: minmax(0, 1fr);
+  padding: clamp(.75rem, 1.5vw, 1.5rem) 1rem .75rem;
+}
+
 .work-card-art--mac img {
-  width: min(94%, 32rem);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 32rem;
+  object-fit: contain;
+  object-position: center bottom;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
@@ -2510,3 +2520,5 @@ body:has(:focus-visible) .portfolio-scroll-edge {
 @media print {
   .portfolio-scroll-edge { display: none; }
 }
+
+.work-card-art--geoshot { grid-template-columns: repeat(2, minmax(0, 1fr)); }

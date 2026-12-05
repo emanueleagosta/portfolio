@@ -12,12 +12,12 @@
     <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../../assets/general-assets/favicon.png">
     <link rel="apple-touch-icon" href="../../assets/general-assets/favicon.png">
-    <link rel="stylesheet" href="../../style.css?v=shared-blur-25">
-    <link rel="stylesheet" href="../../case-studies.css?v=shared-cases-19">
-    <script src="../../navigation.js?v=case-reveals-19" defer></script>
+    <link rel="stylesheet" href="../../style.css?v=mac-cases-32">
+    <link rel="stylesheet" href="../../case-studies.css?v=mac-cases-32">
+    <script src="../../navigation.js?v=home-arrival-31" defer></script>
 </head>
 
-<body class="case-page narrative-page">
+<body class="case-page narrative-page mac-case-page">
 
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="portfolio-header">
@@ -61,7 +61,7 @@
                             </a>
                         </header>
 
-                        <div class="case-hero-art case-hero-art--mac">
+                        <div class="case-hero-art case-hero-art--mac case-mac-surface">
                             <img src="../../assets/product-design/medusa/medusa-mac-overview.webp" width="2880" height="1800" alt="Mac desktop showing Medusa’s cursor highlight and settings">
                         </div>
                     </div>
@@ -69,9 +69,9 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>Medusa makes <strong>pointer position, movement, and clicks easier to follow</strong>, with click cues and trails that guide viewers between windows.</p>
-                            <p>My role: <strong>research and product design</strong> with the Create with Swift team.</p>
-                            <p id="design-process" tabindex="-1">A <a class="case-link" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift ↗</a> project, created by Matteo Altobello, Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
+                            <p>Medusa makes <strong>pointer position</strong>, <strong>movement</strong>, and <strong>clicks</strong> easier to follow, with click cues and trails that guide viewers between windows.</p>
+                            <p>My role: <strong>research</strong> and <strong>product design</strong> with the Create with Swift team.</p>
+                            <p id="design-process" tabindex="-1">A <a class="case-link case-link--quiet" href="https://www.createwithswift.com" target="_blank" rel="noopener">Create with Swift ↗</a> project, created by Matteo Altobello, Emanuele Agosta, Flora Damiano, Giovanni Monaco, and Pasquale Vittoriosi.</p>
                             <h3 class="case-minor-heading case-use-cases-heading">Use cases</h3>
                             <ul class="case-audience-list case-audience-list--medusa" role="list">
                                 <li>
@@ -106,23 +106,25 @@
                             <p>During a live demo, these cues help viewers see both where the presenter is pointing and which control they use. In a tutorial recording, the same feedback makes those actions visible as they happen.</p>
                         </div>
                         <figure class="case-figure case-figure--detail">
-                            <img loading="lazy" src="../../assets/product-design/medusa/medusa-live-demo-detail.webp" width="2880" height="1800" alt="Aura surrounding the Mac pointer">
+                            <div class="case-media-surface"><img loading="lazy" src="../../assets/product-design/medusa/medusa-live-demo-detail.webp" width="2880" height="1800" alt="Aura surrounding the Mac pointer"></div>
                         <figcaption>Pointer visibility during a live demo.</figcaption></figure>
                         <div class="case-reading">
                             <h3 class="case-minor-heading">Dynamic trails</h3>
                             <p>A <strong>customizable trail</strong> shows the pointer’s path during fast movements, such as switching from an editor to a running app or crossing windows during a walkthrough.</p>
                             <p>The trail connects the pointer’s previous and current positions.</p>
+                        </div>
+                        <figure class="case-visual case-visual--centered-caption">
+                            <div class="case-media-surface"><img src="../../assets/product-design/medusa/medusa-05.webp" width="2400" height="1500" alt="A pink trail traces the Mac pointer’s movement beside Medusa’s menu controls" loading="lazy" decoding="async"></div>
+                            <figcaption>Dynamic trails</figcaption>
+                        </figure>
+                        <div class="case-reading">
                             <h3 class="case-minor-heading">Customization</h3>
                             <p>The team explored different treatments for auras, trails, and click feedback, balancing visibility for an audience with the need to keep the underlying interface readable.</p>
                             <p>Settings group these choices for preparation before presenting or recording. People can adjust the emphasis for their screen and material, from projected workshops to everyday work.</p>
                         </div>
                         <figure class="case-figure case-figure--detail">
-                            <img loading="lazy" src="../../assets/product-design/medusa/medusa-aura-settings-detail.webp" width="2880" height="1800" alt="Pointer trail with blue, pink, and yellow rings beside the effect settings">
-                        <figcaption>Aura appearance and contrast settings.</figcaption></figure>
-                        <div class="case-reading">
-                            <h3 class="case-minor-heading">Performance</h3>
-                            <p>Lightweight background operation was a design constraint: pointer feedback must stay responsive while other apps handle presentations, coding, or recording.</p>
-                        </div>
+                            <div class="case-media-surface"><img loading="lazy" src="../../assets/product-design/medusa/medusa-aura-settings-detail.webp" width="2880" height="1800" alt="Pointer trail with blue, pink, and yellow rings beside the effect settings"></div>
+                        <figcaption>Aura customization</figcaption></figure>
                     </section>
 
 
@@ -130,12 +132,12 @@
                         <h2 class="case-section-title" id="use-cases" tabindex="-1">Accessibility</h2>
                         <div class="case-reading">
                             <p>A presentation may move between a bright slide, a dark editor, and detailed imagery. <strong>Adaptive contrast</strong> adjusts the pointer’s visibility as the background changes, reducing the need to keep changing settings during a demonstration.</p>
-                            <p><strong>Cursor size and effect controls</strong> provide additional ways to make the pointer easier to locate. These settings also support everyday use for users who benefit from stronger visual cues. The effect needs to remain distinct while leaving the content underneath it legible.</p>
+                            <p><strong>Cursor size</strong> and <strong>effect controls</strong> provide additional ways to make the pointer easier to locate. These settings also support everyday use for users who benefit from stronger visual cues.</p>
                         </div>
                     </section>
 
-<figure class="case-visual">
-                        <img loading="lazy" src="../../assets/product-design/medusa/medusa-accessibility-mac-mockup.webp" width="2880" height="1800" alt="Medusa settings with callouts for dynamic contrast, cursor size, clicks, and trails">
+<figure class="case-visual case-visual--centered-caption">
+                        <div class="case-media-surface"><img loading="lazy" src="../../assets/product-design/medusa/medusa-accessibility-mac-mockup.webp" width="2880" height="1800" alt="Medusa settings with callouts for dynamic contrast, cursor size, clicks, and trails"></div><figcaption>Accessibility controls</figcaption>
                     </figure>
                     <section class="case-closing case-closing--product case-closing--medusa" aria-labelledby="try-medusa">
                         <div class="case-closing-product">
