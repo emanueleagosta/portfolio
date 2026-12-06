@@ -20,6 +20,9 @@ const scrollReveals = [
   '.profile-experience > h2',
   '.profile-role',
   '.profile-panel',
+  '.profile-contact-section > h2',
+  '.profile-capabilities > h2',
+  '.profile-capability',
   '.case-hero-art:not(.case-devices)',
   '.case-device',
   '.case-visual',
@@ -156,8 +159,8 @@ function caseRevealSlot(element) {
 function listingRevealKind(element) {
   if (element.matches('.work-gallery > article')) return 'work-card';
   if (!element.closest('.archive-main')) return undefined;
-  if (element.matches('.archive-section-title, .profile-experience > h2')) return 'work-copy';
-  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-profile, .profile-role, .profile-panel')) return 'work-card';
+  if (element.matches('.archive-section-title, .profile-experience > h2, .profile-contact-section > h2, .profile-capabilities > h2')) return 'work-copy';
+  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-profile, .profile-role, .profile-panel, .profile-capability')) return 'work-card';
   return undefined;
 }
 
@@ -288,7 +291,7 @@ function startReveals() {
   if (reduceMotion.matches || typeof Element.prototype.animate !== 'function') return;
   const restored = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
   const firstView = !location.hash && scrollY === 0 && !restored;
-  const topLimit = innerHeight * .88;
+  const topLimit = document.body.classList.contains('archive-page') ? innerHeight : innerHeight * .88;
   const lead = document.querySelector('.work-intro > div, .archive-heading, .case-intro');
   const portrait = document.querySelector('.work-intro > img');
   const workPage = document.body.classList.contains('work-page');
@@ -322,7 +325,12 @@ function startReveals() {
   if (firstView) {
     initial.forEach((element, index) => {
       // Case studies use the same visibility gate on arrival and on scroll.
-      if (caseRevealKind(element) || listingRevealKind(element)) return;
+      if (caseRevealKind(element)) return;
+      const listingKind = listingRevealKind(element);
+      if (listingKind) {
+        reveal(element, listingKind, Math.min(index, 3) * 70);
+        return;
+      }
       const kind = element.matches('.about-profile') ? 'artwork' : 'reveal';
       reveal(element, kind, 95 + Math.min(index, 2) * 45);
     });

@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=shared-blur-25">
-  <link rel="stylesheet" href="archive.css?v=listing-motion-13">
-  <script src="navigation.js?v=listing-motion-21" defer></script>
+  <link rel="stylesheet" href="archive.css?v=archive-41">
+  <script src="navigation.js?v=archive-41" defer></script>
 </head>
 <body class="archive-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -32,22 +32,20 @@
     </div>
   </header>
 
-  <main class="archive-main" id="main-content" tabindex="-1">
-    <div class="portfolio-shell archive-heading">
-      <h1 class="archive-title">About</h1>
-    </div>
-
-    <div class="archive-band">
-      <div class="portfolio-shell archive-card about-profile">
-        <img class="profile-photo" src="assets/general-assets/emanuele-agosta-profile.jpg"
-          width="1696" height="1696" alt="Emanuele Agosta">
-        <div class="profile-copy">
-          <p class="profile-lead">At the Apple Developer Academy in Naples, I helped teams turn an app idea into a prototype they could discuss, test, and revise.</p>
-          <p>I’m an Apple Certified Trainer. In talks and workshops on visionOS, I use demos to make design choices visible. For example, I show what changes when someone looks at a control before selecting it with a gesture.</p>
+  <main class="archive-main about-main" id="main-content" tabindex="-1">
+    <h1 class="archive-visually-hidden">About Emanuele Agosta</h1>
+    <section class="portfolio-shell about-profile" aria-label="Introduction">
+      <img class="profile-photo" src="assets/general-assets/emanuele-agosta-work-portrait.jpg" width="432" height="432" alt="Emanuele Agosta" fetchpriority="high">
+      <div class="profile-copy">
+        <p class="profile-lead">I’m Emanuele, a product designer and Apple Certified Trainer.</p>
+        <p>I design apps and learning experiences that make complex ideas easier to understand. My work connects interface design, spatial computing, and education.</p>
+        <p>Currently an Instructional Designer at Tesla. Previously a Senior Design Mentor at the Apple Developer Academy in Naples.</p>
+        <div class="profile-intro-links">
+          <a class="profile-text-link" href="index.html">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="profile-text-link" href="speaking.html">Talks and workshops <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </div>
-
+    </section>
     <div class="portfolio-shell profile-sections">
       <section class="profile-experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Work experience</h2>
@@ -59,7 +57,7 @@
               <h3><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla <span aria-hidden="true">↗</span></a></h3>
               <p class="archive-meta">Instructional Designer · 2025 to present</p>
               <div class="profile-role-copy">
-                <p>I design learning materials for Tesla’s Sales and Delivery teams in Europe, the Middle East, and Africa. My work includes training for Full Self-Driving (Supervised).</p>
+                <p>Learning materials for Tesla’s Sales and Delivery teams across Europe, the Middle East, and Africa, including Full Self-Driving (Supervised) training.</p>
                 <p>Internal training materials are confidential under NDA.</p>
               </div>
             </div>
@@ -72,17 +70,17 @@
               <h3><a href="https://developer.apple.com/academies/" target="_blank" rel="noopener">Apple Developer Academy <span aria-hidden="true">↗</span></a></h3>
               <p class="archive-meta">Senior Design Mentor · 2019 to 2025</p>
               <div class="profile-role-copy">
-                <p>I helped develop and teach the design curriculum. In workshops and critiques, I worked with teams on research, prototyping, and using Apple’s Human Interface Guidelines to explain their choices.</p>
+                <p>Design curriculum, workshops, and critiques to help teams research, prototype, and refine apps using Apple’s Human Interface Guidelines.</p>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <div class="profile-sidebar">
-        <section class="archive-card profile-panel" aria-labelledby="contact-title">
+        <section class="profile-contact-section" aria-labelledby="contact-title">
           <h2 id="contact-title">Get in touch</h2>
-          <p>For a project, a workshop, or a conversation about design, reach me by email or on LinkedIn.</p>
+          <div class="archive-card profile-panel">
+          <p>Have a project or workshop in mind? Let’s talk.</p>
           <div class="profile-contact">
             <a href="mailto:emanuele.agosta@icloud.com">
               <span>Email</span>
@@ -95,21 +93,36 @@
               <span aria-hidden="true">↗</span>
             </a>
           </div>
+          </div>
         </section>
 
-        <section class="archive-card profile-panel" aria-labelledby="skills-title">
-          <h2 id="skills-title">Skills</h2>
-          <ul class="profile-skills" role="list">
-            <li>Product design</li>
-            <li>Interface design</li>
-            <li>Spatial computing</li>
-            <li>Instructional design</li>
-            <li>Design systems</li>
-            <li>Prototyping</li>
-          </ul>
-        </section>
-      </div>
     </div>
+    <section class="portfolio-shell profile-capabilities" aria-labelledby="capabilities-title">
+      <h2 class="archive-section-title" id="capabilities-title">How I work</h2>
+      <div class="capability-list">
+        <details class="profile-capability" open>
+          <summary>Product and interface design<span class="capability-toggle" aria-hidden="true"></span></summary>
+          <div class="capability-body">
+            <p>I connect research, interface design, and prototyping to turn an idea into an app. Design systems keep the experience consistent as it grows across devices.</p>
+            <a class="profile-text-link" href="projects/b-roll/index.html">See the decisions behind B.Roll <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <details class="profile-capability">
+          <summary>Spatial computing<span class="capability-toggle" aria-hidden="true"></span></summary>
+          <div class="capability-body">
+            <p>I explore how gaze, gestures, scale, and space shape an interface, then share those principles through practical examples and demonstrations.</p>
+            <a class="profile-text-link" href="writing.html">Read my spatial design articles <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+        <details class="profile-capability">
+          <summary>Education and instructional design<span class="capability-toggle" aria-hidden="true"></span></summary>
+          <div class="capability-body">
+            <p>I turn complex topics into learning materials, workshops, and critiques that help people understand a concept and apply it in their own work.</p>
+            <a class="profile-text-link" href="speaking.html">Explore talks and workshops <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="portfolio-shell portfolio-footer">
