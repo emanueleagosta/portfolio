@@ -19,10 +19,11 @@ const scrollReveals = [
   '.about-profile',
   '.profile-experience > h2',
   '.profile-role',
-  '.profile-panel',
-  '.profile-contact-section > h2',
+  '.profile-contact-section',
   '.profile-capabilities > h2',
   '.profile-capability',
+  '.skills-tabs',
+  '.skills-panels',
   '.case-hero-art:not(.case-devices)',
   '.case-device',
   '.case-visual',
@@ -159,8 +160,8 @@ function caseRevealSlot(element) {
 function listingRevealKind(element) {
   if (element.matches('.work-gallery > article')) return 'work-card';
   if (!element.closest('.archive-main')) return undefined;
-  if (element.matches('.archive-section-title, .profile-experience > h2, .profile-contact-section > h2, .profile-capabilities > h2')) return 'work-copy';
-  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-profile, .profile-role, .profile-panel, .profile-capability')) return 'work-card';
+  if (element.matches('.archive-section-title, .profile-experience > h2, .profile-capabilities > h2')) return 'work-copy';
+  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-profile, .profile-role, .profile-contact-section, .profile-capability, .skills-tabs, .skills-panels')) return 'work-card';
   return undefined;
 }
 

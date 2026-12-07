@@ -1942,6 +1942,14 @@ html:has(.portfolio-header) {
   line-height: var(--portfolio-leading-heading);
 }
 
+.portfolio-brand span {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: .12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-brand span { transition: background-size var(--portfolio-hover) var(--portfolio-ease-out); }
+}
+
 .portfolio-social {
   grid-column: 3;
   justify-self: end;
@@ -2239,7 +2247,10 @@ html:has(.portfolio-scroll-edge) {
   max-width: 32rem;
   object-fit: contain;
   object-position: center bottom;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  /* Fade the baked-in glow at its outer edges while keeping the laptop base visible. */
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000 94%, transparent);
+  mask-composite: intersect;
 }
 
 .work-card-art--devices {
@@ -2313,9 +2324,11 @@ body:has(:focus-visible) .portfolio-scroll-edge {
 
 @media (hover: hover) and (pointer: fine) {
   .portfolio-brand:hover {
-    text-decoration: underline;
+    text-decoration: none;
     text-underline-offset: 0.2em;
   }
+
+  .portfolio-brand:hover span { background-size: 100% 1px; }
 
   .portfolio-nav a:not([aria-current], :active):hover {
     color: var(--portfolio-ink);

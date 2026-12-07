@@ -9,19 +9,21 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=shared-blur-25">
-  <link rel="stylesheet" href="archive.css?v=archive-41">
-  <script src="navigation.js?v=archive-41" defer></script>
+  <link rel="stylesheet" href="style.css?v=link-motion-43">
+  <link rel="stylesheet" href="archive.css?v=about-46">
+  <link rel="stylesheet" href="about.css?v=bio-autoplay-54">
+  <script src="navigation.js?v=interactive-47" defer></script>
+  <script src="about.js?v=bio-autoplay-54" defer></script>
 </head>
 <body class="archive-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="portfolio-header">
     <div class="portfolio-shell portfolio-header-inner">
-      <a class="portfolio-brand" href="index.html">Emanuele Agosta</a>
+      <a class="portfolio-brand" href="index.html"><span>Emanuele Agosta</span></a>
       <nav class="portfolio-nav" aria-label="Main navigation">
         <span class="portfolio-nav-selection" aria-hidden="true"></span>
         <a href="index.html">Work</a>
-        <a href="speaking.html">Talks and Workshops</a>
+        <a href="speaking.html">Speaking</a>
         <a href="writing.html">Writing</a>
         <a href="about.html" aria-current="page">About</a>
       </nav>
@@ -34,93 +36,125 @@
 
   <main class="archive-main about-main" id="main-content" tabindex="-1">
     <h1 class="archive-visually-hidden">About Emanuele Agosta</h1>
-    <section class="portfolio-shell about-profile" aria-label="Introduction">
-      <img class="profile-photo" src="assets/general-assets/emanuele-agosta-work-portrait.jpg" width="432" height="432" alt="Emanuele Agosta" fetchpriority="high">
+    <section class="portfolio-shell about-profile" data-bio-theme="designer" aria-label="Introduction">
       <div class="profile-copy">
-        <p class="profile-lead">I’m Emanuele, a product designer and Apple Certified Trainer.</p>
-        <p>I design apps and learning experiences that make complex ideas easier to understand. My work connects interface design, spatial computing, and education.</p>
-        <p>Currently an Instructional Designer at Tesla. Previously a Senior Design Mentor at the Apple Developer Academy in Naples.</p>
-        <div class="profile-intro-links">
-          <a class="profile-text-link" href="index.html">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="profile-text-link" href="speaking.html">Talks and workshops <span aria-hidden="true">↗</span></a>
+        <div class="bio-heading">
+          <p class="profile-lead">Hello! I’m Emanuele,</p>
+          <button class="bio-switch" type="button" aria-label="Show another side of Emanuele. Currently a product designer" aria-controls="bio-description bio-photo-frame" hidden>
+            <span class="bio-role-stack" aria-hidden="true"><span class="bio-role" data-active="true">a product designer</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.36-6.36L21 7M21 3v4h-4M21 13a9 9 0 0 1-15.36 6.36L3 17M3 21v-4h4"/></svg>
+          </button>
+          <span class="bio-role-fallback profile-lead">a product designer.</span>
         </div>
+        <div class="bio-description" id="bio-description" aria-live="polite" aria-atomic="true">
+          <p>I design and build apps for Apple platforms, from movie trackers to tools for presentations.</p>
+        </div>
+        <p class="bio-current">Currently an Instructional Designer at <a class="profile-text-link" href="https://www.tesla.com/" target="_blank" rel="noopener"><span class="profile-link-label">Tesla</span></a>. Previously a Senior Design Mentor at the <a class="profile-text-link" href="https://developer.apple.com/academies/" target="_blank" rel="noopener"><span class="profile-link-label">Apple Developer Academy</span></a>.</p>
+        <ul class="bio-locations" aria-label="Where I’m from and where I live">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span>From Italy</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Based in Amsterdam</span></li>
+        </ul>
+      </div>
+      <figure class="bio-gallery">
+        <div class="bio-photo-frame" id="bio-photo-frame">
+          <img class="bio-photo" src="assets/general-assets/emanuele-agosta-work-portrait.jpg" width="432" height="432" alt="Emanuele Agosta" fetchpriority="high">
+          <button class="bio-photo-next" type="button" aria-label="Next photo and bio" hidden></button>
+          <span class="bio-photo-cue" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
+        <div class="bio-playback" role="group" aria-label="Automatic bio playback" hidden>
+          <div class="bio-playback-progress" role="progressbar" aria-label="Time until the next bio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 of 8 seconds">
+            <span class="bio-progress-track" aria-hidden="true"><span class="bio-progress-fill"></span></span>
+            <span class="bio-progress-dot" aria-hidden="true"></span>
+          </div>
+          <button class="bio-playback-toggle" type="button" aria-label="Pause automatic bio changes" aria-pressed="true" aria-controls="bio-description bio-photo-frame">
+            <svg class="bio-play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.5-.86l11 6.5a1 1 0 0 1 0 1.72l-11 6.5A1 1 0 0 1 8 18.5Z"/></svg>
+            <svg class="bio-pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+          </button>
+        </div>
+      </figure>
+    </section>
+
+    <section class="portfolio-shell profile-experience" aria-labelledby="experience-title">
+      <h2 class="archive-section-title" id="experience-title">Work experience</h2>
+      <div class="profile-employers">
+        <article class="profile-role">
+          <img class="profile-employer-logo" src="assets/general-assets/tesla-motors-logo.jpeg" width="48" height="48" alt="" loading="lazy">
+          <div class="profile-role-info">
+            <h3><a class="profile-text-link" href="https://www.tesla.com" target="_blank" rel="noopener"><span class="profile-link-label">Tesla</span> <span aria-hidden="true">↗</span></a></h3>
+            <p>Instructional Designer</p>
+          </div>
+          <p class="profile-role-date">2025–present</p>
+        </article>
+        <article class="profile-role">
+          <img class="profile-employer-logo" src="assets/general-assets/developer-academy-federico-ii-logo.jpeg" width="48" height="48" alt="" loading="lazy">
+          <div class="profile-role-info">
+            <h3><a class="profile-text-link" href="https://developer.apple.com/academies/" target="_blank" rel="noopener"><span class="profile-link-label">Apple Developer Academy</span> <span aria-hidden="true">↗</span></a></h3>
+            <p>Design Mentor → Senior Design Mentor <span class="profile-role-note">· Promoted in 2021</span></p>
+          </div>
+          <p class="profile-role-date">2019–2025</p>
+        </article>
+        <article class="profile-role">
+          <img class="profile-employer-logo profile-employer-logo--cws" src="assets/general-assets/create-with-swift-logo.svg" width="48" height="48" alt="" loading="lazy">
+          <div class="profile-role-info">
+            <h3><a class="profile-text-link" href="https://www.createwithswift.com/author/emanueleagosta/" target="_blank" rel="noopener"><span class="profile-link-label">Create with Swift</span> <span aria-hidden="true">↗</span></a></h3>
+            <p>Product Designer · Freelance</p>
+          </div>
+          <p class="profile-role-date">2023–2025</p>
+        </article>
       </div>
     </section>
-    <div class="portfolio-shell profile-sections">
-      <section class="profile-experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Work experience</h2>
-        <div class="profile-employers">
-          <article class="profile-role">
-            <img class="profile-employer-logo" src="assets/general-assets/tesla-motors-logo.jpeg"
-              width="48" height="48" alt="" loading="lazy">
-            <div>
-              <h3><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla <span aria-hidden="true">↗</span></a></h3>
-              <p class="archive-meta">Instructional Designer · 2025 to present</p>
-              <div class="profile-role-copy">
-                <p>Learning materials for Tesla’s Sales and Delivery teams across Europe, the Middle East, and Africa, including Full Self-Driving (Supervised) training.</p>
-                <p>Internal training materials are confidential under NDA.</p>
-              </div>
-            </div>
-          </article>
 
-          <article class="profile-role">
-            <img class="profile-employer-logo" src="assets/general-assets/developer-academy-federico-ii-logo.jpeg"
-              width="48" height="48" alt="" loading="lazy">
-            <div>
-              <h3><a href="https://developer.apple.com/academies/" target="_blank" rel="noopener">Apple Developer Academy <span aria-hidden="true">↗</span></a></h3>
-              <p class="archive-meta">Senior Design Mentor · 2019 to 2025</p>
-              <div class="profile-role-copy">
-                <p>Design curriculum, workshops, and critiques to help teams research, prototype, and refine apps using Apple’s Human Interface Guidelines.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-        <section class="profile-contact-section" aria-labelledby="contact-title">
-          <h2 id="contact-title">Get in touch</h2>
-          <div class="archive-card profile-panel">
-          <p>Have a project or workshop in mind? Let’s talk.</p>
-          <div class="profile-contact">
-            <a href="mailto:emanuele.agosta@icloud.com">
-              <span>Email</span>
-              <span>emanuele.agosta@icloud.com</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://www.linkedin.com/in/emanueleagosta/?skipRedirect=true" target="_blank" rel="noopener">
-              <span>LinkedIn</span>
-              <span>emanueleagosta</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          </div>
+    <section class="portfolio-shell profile-capabilities skills-explorer" aria-labelledby="skills-title">
+      <h2 class="archive-section-title" id="skills-title">What I bring</h2>
+      <div class="skills-tabs" role="tablist" aria-label="Explore my skills" hidden>
+        <button type="button" role="tab" id="skill-tab-product" aria-controls="skill-panel-product" aria-selected="true" tabindex="0"><span class="skill-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M9 21V9" /></svg></span><span>Product design</span></button>
+        <button type="button" role="tab" id="skill-tab-research" aria-controls="skill-panel-research" aria-selected="false" tabindex="-1"><span class="skill-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></span><span>Research</span></button>
+        <button type="button" role="tab" id="skill-tab-teaching" aria-controls="skill-panel-teaching" aria-selected="false" tabindex="-1"><span class="skill-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span>Teaching</span></button>
+        <button type="button" role="tab" id="skill-tab-apple" aria-controls="skill-panel-apple" aria-selected="false" tabindex="-1"><span class="skill-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M10 14v4" />
+  <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" />
+  <path d="M7 18h4" />
+  <rect x="15" y="9" width="7" height="12" rx="2" /></svg></span><span>Apple platforms</span></button>
+        <button type="button" role="tab" id="skill-tab-ai" aria-controls="skill-panel-ai" aria-selected="false" tabindex="-1"><span class="skill-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg></span><span>AI and workflows</span></button>
+      </div>
+      <div class="skills-picker" hidden><label for="skills-category">Explore my skills</label><div class="skills-select-wrap"><select id="skills-category"><option value="product">Product design</option><option value="research">Research</option><option value="teaching">Teaching</option><option value="apple">Apple platforms</option><option value="ai">AI and workflows</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 9 6 6 6-6" /></svg></div></div>
+      <div class="skills-panels">
+        <section class="skills-panel" id="skill-panel-product" aria-labelledby="skill-heading-product">
+          <div class="skills-story"><h3 id="skill-heading-product">From idea to interface</h3><p>I work on the whole product, from the first user flows to the details people interact with. Prototypes help me test ideas and work through decisions with developers.</p><p class="skills-tools">Figma · Sketch · Principle</p></div>
+          <ul class="skills-list" role="list"><li>Interface design</li><li>Information architecture</li><li>Design systems</li><li>Prototyping</li><li>Micro-interactions</li><li>Accessibility</li></ul>
         </section>
+        <section class="skills-panel" id="skill-panel-research" aria-labelledby="skill-heading-research">
+          <div class="skills-story"><h3 id="skill-heading-research">Find out what people need</h3><p>I talk to people, look at how they use a product, and test what could work better. Those findings help me decide what to change and what to leave alone.</p><p class="skills-tools">Interviews · Prototypes · Usability studies</p></div>
+          <ul class="skills-list" role="list"><li>User interviews</li><li>Journey mapping</li><li>Usability testing</li><li>Competitive analysis</li><li>Accessibility reviews</li><li>A/B testing</li></ul>
+        </section>
+        <section class="skills-panel" id="skill-panel-teaching" aria-labelledby="skill-heading-teaching">
+          <div class="skills-story"><h3 id="skill-heading-teaching">Give people something they can use</h3><p>I design workshops, courses, and learning materials. I use practical examples to explain a topic, then help people apply it to their own work.</p><p class="skills-tools">Keynote · Articulate Rise · Articulate Storyline</p></div>
+          <ul class="skills-list" role="list"><li>Instructional design</li><li>Curriculum development</li><li>Workshop facilitation</li><li>Design mentoring</li><li>Public speaking</li><li>Technical writing</li></ul>
+        </section>
+        <section class="skills-panel" id="skill-panel-apple" aria-labelledby="skill-heading-apple">
+          <div class="skills-story"><h3 id="skill-heading-apple">Think about the device, too</h3><p>I design across iPhone, iPad, Mac, Apple Watch, and Apple Vision Pro. I pay attention to how navigation, layout, and interaction need to change from one device to another.</p><p class="skills-tools">Xcode · Swift · Apple Human Interface Guidelines</p></div>
+          <ul class="skills-list" role="list"><li>Adaptive interfaces</li><li>Platform conventions</li><li>Spatial computing</li><li>Gaze and gestures</li><li>Design-to-development collaboration</li><li>Swift</li></ul>
+        </section>
+        <section class="skills-panel" id="skill-panel-ai" aria-labelledby="skill-heading-ai">
+          <div class="skills-story"><h3 id="skill-heading-ai">Tools that save time</h3><p>I build AI skills and tools for planning and producing learning materials. Shared templates keep the output consistent.</p><p class="skills-tools">Claude Code · Figma AI · Grok Build</p></div>
+          <ul class="skills-list" role="list"><li>AI interface patterns</li><li>Custom AI skills</li><li>MCP tools</li><li>Workflow automation</li><li>Content design systems</li><li>Presentation templates</li></ul>
+        </section>
+      </div>
+    </section>
 
-    </div>
-    <section class="portfolio-shell profile-capabilities" aria-labelledby="capabilities-title">
-      <h2 class="archive-section-title" id="capabilities-title">How I work</h2>
-      <div class="capability-list">
-        <details class="profile-capability" open>
-          <summary>Product and interface design<span class="capability-toggle" aria-hidden="true"></span></summary>
-          <div class="capability-body">
-            <p>I connect research, interface design, and prototyping to turn an idea into an app. Design systems keep the experience consistent as it grows across devices.</p>
-            <a class="profile-text-link" href="projects/b-roll/index.html">See the decisions behind B.Roll <span aria-hidden="true">↗</span></a>
-          </div>
-        </details>
-        <details class="profile-capability">
-          <summary>Spatial computing<span class="capability-toggle" aria-hidden="true"></span></summary>
-          <div class="capability-body">
-            <p>I explore how gaze, gestures, scale, and space shape an interface, then share those principles through practical examples and demonstrations.</p>
-            <a class="profile-text-link" href="writing.html">Read my spatial design articles <span aria-hidden="true">↗</span></a>
-          </div>
-        </details>
-        <details class="profile-capability">
-          <summary>Education and instructional design<span class="capability-toggle" aria-hidden="true"></span></summary>
-          <div class="capability-body">
-            <p>I turn complex topics into learning materials, workshops, and critiques that help people understand a concept and apply it in their own work.</p>
-            <a class="profile-text-link" href="speaking.html">Explore talks and workshops <span aria-hidden="true">↗</span></a>
-          </div>
-        </details>
+    <section class="portfolio-shell profile-contact-section" aria-labelledby="contact-title">
+      <h2 class="archive-section-title" id="contact-title">Get in touch</h2>
+      <p>Want to work together, or talk about design?</p>
+      <div class="profile-contact">
+        <a class="profile-text-link" href="mailto:emanuele.agosta@icloud.com"><span class="profile-link-label">Email me</span> <span aria-hidden="true">↗</span></a>
+        <a class="profile-text-link" href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span class="profile-link-label">Find me on LinkedIn</span> <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
