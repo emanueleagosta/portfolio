@@ -2,6 +2,52 @@ const portfolioNav = document.querySelector('.portfolio-nav');
 const portfolioSelection = portfolioNav.querySelector('.portfolio-nav-selection');
 const portfolioLinks = [...portfolioNav.querySelectorAll('a')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const socialMenu = document.querySelector('.portfolio-social');
+const socialTrigger = socialMenu.querySelector('summary');
+const socialLinks = socialMenu.querySelector('.portfolio-social-links');
+let openedByHover = false;
+
+function closeSocialMenu() {
+  openedByHover = false;
+  socialMenu.open = false;
+}
+
+socialMenu.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'mouse' || socialMenu.open) return;
+  openedByHover = true;
+  socialMenu.open = true;
+});
+
+socialMenu.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && openedByHover &&
+      !socialLinks.contains(document.activeElement)) closeSocialMenu();
+});
+
+socialTrigger.addEventListener('click', event => {
+  // A mouse click on the hovered disclosure keeps it open when the pointer leaves.
+  if (openedByHover && event.detail > 0) event.preventDefault();
+  openedByHover = false;
+});
+
+socialMenu.addEventListener('toggle', () => {
+  socialLinks.inert = !socialMenu.open;
+});
+
+socialMenu.addEventListener('focusout', event => {
+  if (!socialMenu.contains(event.relatedTarget)) closeSocialMenu();
+});
+
+document.addEventListener('pointerdown', event => {
+  if (socialMenu.open && !socialMenu.contains(event.target)) closeSocialMenu();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented || !socialMenu.open) return;
+  event.preventDefault();
+  if (socialMenu.contains(document.activeElement)) socialTrigger.focus();
+  closeSocialMenu();
+});
+
 let selectionAnimation;
 let selectionMotion;
 const reveals = new Map();
@@ -192,7 +238,8 @@ async function reveal(element, kind, delay = 0) {
       await decoded;
     }
     const bounds = element.getBoundingClientRect();
-    if (reduceMotion.matches || element.matches(':focus-within') || element.contains(currentAnchor()) || bounds.bottom < 0 || bounds.top > innerHeight) {
+    if (!element.isConnected || reduceMotion.matches || element.matches(':focus-within') ||
+        element.contains(currentAnchor()) || bounds.bottom < 0 || bounds.top > innerHeight) {
       releaseReveal(element);
       return;
     }

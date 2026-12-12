@@ -1924,7 +1924,6 @@ html:has(.portfolio-header) {
 }
 
 .portfolio-brand,
-.portfolio-social a,
 .portfolio-nav a {
   display: flex;
   align-items: center;
@@ -1951,14 +1950,181 @@ html:has(.portfolio-header) {
 }
 
 .portfolio-social {
+  --social-trigger-size: 2.75rem;
+  --social-radius: calc(var(--social-trigger-size) / 2);
+  position: relative;
   grid-column: 3;
   justify-self: end;
-  display: flex;
-  gap: clamp(.75rem, 2vw, 1.5rem);
-  color: var(--portfolio-muted);
+  inline-size: 8.75rem;
+  block-size: var(--social-trigger-size);
+  color: var(--portfolio-ink);
   font-size: var(--portfolio-type-label);
   font-weight: var(--portfolio-type-medium);
   line-height: var(--portfolio-leading-label);
+}
+
+.portfolio-social summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--social-trigger-size);
+  padding-inline: .875rem;
+  border: 1px solid var(--portfolio-line);
+  border-radius: var(--social-radius);
+  background: var(--portfolio-surface);
+  font-weight: var(--portfolio-type-semibold);
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.portfolio-social summary::-webkit-details-marker {
+  display: none;
+}
+
+.portfolio-social summary::after {
+  content: '';
+  inline-size: .4375rem;
+  block-size: .4375rem;
+  margin-inline-end: .125rem;
+  border: solid var(--portfolio-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.portfolio-social[open] summary {
+  border-bottom-color: transparent;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.portfolio-social[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.portfolio-social-links {
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  padding: 0 .3125rem .3125rem;
+  border: 1px solid var(--portfolio-line);
+  border-top: 0;
+  border-radius: 0 0 var(--social-radius) var(--social-radius);
+  background: var(--portfolio-surface);
+  box-shadow: 0 12px 24px -16px rgb(20 20 20 / 30%);
+}
+
+.portfolio-social-links a {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-block-size: 2.75rem;
+  padding-inline: .5625rem;
+  border-radius: var(--radius-sm);
+  touch-action: manipulation;
+}
+
+.portfolio-social-links a:hover {
+  background: var(--portfolio-surface-hover);
+}
+
+.portfolio-social-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.125rem;
+  block-size: 1.125rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  color: var(--portfolio-muted);
+  font-size: .625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-social {
+    --social-duration: 460ms;
+    --social-delay: 80ms;
+    --social-ease: cubic-bezier(.4, 0, .32, 1);
+    --social-fade: 160ms;
+  }
+
+  .portfolio-social[open] {
+    --social-duration: 320ms;
+    --social-delay: 0ms;
+    --social-ease: cubic-bezier(.3, 0, .2, 1);
+    --social-fade: var(--portfolio-control);
+  }
+
+  .portfolio-social summary::after {
+    transition: transform var(--social-duration) var(--social-ease) var(--social-delay);
+  }
+
+  @supports selector(::details-content) and (transition-behavior: allow-discrete) {
+    .portfolio-social summary {
+      position: relative;
+      z-index: 1;
+      padding-inline: calc(.875rem + 1px);
+      border: 0;
+      background: transparent;
+    }
+
+    /* A single surface extends behind the trigger and grows with the link rows. */
+    .portfolio-social::details-content {
+      position: absolute;
+      inset: 0 0 auto;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-rows: 0fr;
+      padding-block-start: calc(var(--social-trigger-size) - 2px);
+      border: 1px solid var(--portfolio-line);
+      border-radius: var(--social-radius);
+      background: var(--portfolio-surface);
+      pointer-events: none;
+      transition:
+        grid-template-rows var(--social-duration) var(--social-ease) var(--social-delay),
+        box-shadow var(--social-duration) var(--social-ease) var(--social-delay),
+        content-visibility var(--social-duration) var(--social-delay) allow-discrete;
+    }
+
+    .portfolio-social[open]::details-content {
+      grid-template-rows: 1fr;
+      box-shadow: 0 12px 24px -16px rgb(20 20 20 / 30%);
+      pointer-events: auto;
+    }
+
+    .portfolio-social-links {
+      position: static;
+      min-block-size: 0;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .portfolio-social-links a {
+      margin-inline: .3125rem;
+      opacity: 0;
+      translate: 0 -.3125rem;
+      transition:
+        opacity var(--social-fade) var(--social-ease),
+        translate var(--social-duration) var(--social-ease);
+    }
+
+    .portfolio-social-links a:last-child {
+      margin-block-end: .375rem;
+    }
+
+    .portfolio-social[open] .portfolio-social-links a {
+      opacity: 1;
+      translate: none;
+      transition-delay: 35ms;
+    }
+
+    .portfolio-social-links a:focus-visible {
+      transition: none;
+    }
+  }
 }
 
 .portfolio-nav {
@@ -2026,7 +2192,7 @@ html:has(.portfolio-header) {
   pointer-events: none;
 }
 
-.portfolio-header a:focus-visible,
+.portfolio-header :is(a, summary):focus-visible,
 .skip-link:focus-visible,
 .portfolio-footer a:focus-visible,
 .work-card:focus-visible {
@@ -2037,6 +2203,10 @@ html:has(.portfolio-header) {
 .portfolio-nav a:focus-visible {
   border-radius: 999px;
   outline-offset: 3px;
+}
+
+.portfolio-header .portfolio-social :is(summary, a):focus-visible {
+  outline-offset: -3px;
 }
 
 .portfolio-footer {
@@ -2135,7 +2305,7 @@ html:has(.portfolio-scroll-edge) {
 }
 
 .work-intro-history a,
-:is(.portfolio-social, .portfolio-footer-links) a span {
+.portfolio-footer-links a span {
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
 }
 
@@ -2145,23 +2315,23 @@ html:has(.portfolio-scroll-edge) {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.portfolio-social, .portfolio-footer-links) a:hover {
+  .portfolio-footer-links a:hover {
     color: var(--portfolio-ink);
   }
 
   .work-intro-history a:hover,
-  :is(.portfolio-social, .portfolio-footer-links) a:hover span {
+  .portfolio-footer-links a:hover span {
     background-size: 100% 1px;
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.portfolio-social, .portfolio-footer-links) a {
+  .portfolio-footer-links a {
     transition: color var(--portfolio-control) var(--portfolio-ease-out);
   }
 
   .work-intro-history a,
-  :is(.portfolio-social, .portfolio-footer-links) a span {
+  .portfolio-footer-links a span {
     transition: background-size var(--portfolio-hover) var(--portfolio-ease-out);
   }
 }

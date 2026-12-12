@@ -30,15 +30,15 @@
     content="https://emanueleagosta.github.io/portfolio/assets/general-assets/open-graph.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/general-assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/general-assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/general-assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/general-assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=link-motion-43">
+  <link rel="stylesheet" href="style.css?v=connect-menu-6">
   <link rel="stylesheet" href="bio.css?v=bio-spacing-64">
-  <script src="navigation.js?v=bio-slim-56" defer></script>
+  <script src="navigation.js?v=connect-menu-3" defer></script>
   <script src="bio.js?v=bio-intro-65" defer></script>
 </head>
 
@@ -53,10 +53,13 @@
         <a href="writing.html">Writing</a>
         <a href="about.html">About</a>
       </nav>
-      <nav class="portfolio-social" aria-label="Social profiles">
-        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
-        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-      </nav>
+      <details class="portfolio-social">
+        <summary>Let’s connect</summary>
+        <nav class="portfolio-social-links" aria-label="Social profiles">
+          <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span class="portfolio-social-icon" aria-hidden="true">Bē</span><span>Behance</span></a>
+          <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span class="portfolio-social-icon" aria-hidden="true">in</span><span>LinkedIn</span></a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -265,9 +268,9 @@
               <p id="b-roll-description">A movie and TV show tracker designed for iPhone, iPhone Duo, and iPad.</p>
             </div>
             <div class="work-card-art work-card-art--devices">
-              <img class="work-card-device--phone" src="assets/product-design/b-roll/b-roll-iphone-cover.webp"
+              <img class="work-card-device--phone" src="assets/product-design/b-roll/b-roll-explore-iphone-18-pro-mockup.webp"
                 width="446" height="911" alt="Explore in B.Roll on iPhone 18 Pro" fetchpriority="high" decoding="async">
-              <img class="work-card-device--duo" src="assets/product-design/b-roll/b-roll-iphone-duo-cover.webp"
+              <img class="work-card-device--duo" src="assets/product-design/b-roll/b-roll-movie-details-iphone-duo-mockup.webp"
                 width="520" height="725" alt="Oppenheimer in B.Roll on a folded iPhone Duo" decoding="async">
             </div>
           </a>

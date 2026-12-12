@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Emanuele Agosta</title>
   <meta name="description" content="Emanuele Agosta is a product designer, educator, and international speaker. Read about his work at Tesla and the Apple Developer Academy.">
-  <link rel="icon" type="image/png" href="assets/general-assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/general-assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/general-assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=link-motion-43">
+  <link rel="stylesheet" href="style.css?v=connect-menu-6">
   <link rel="stylesheet" href="archive.css?v=about-46">
   <link rel="stylesheet" href="playback-controls.css?v=1">
   <link rel="stylesheet" href="about.css?v=expertise-67">
-  <script src="navigation.js?v=expertise-65" defer></script>
-  <script src="about.js?v=expertise-65" defer></script>
+  <script src="navigation.js?v=connect-menu-3" defer></script>
+  <script src="about.js?v=webp-66" defer></script>
 </head>
 <body class="archive-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -28,10 +29,13 @@
         <a href="writing.html">Writing</a>
         <a href="about.html" aria-current="page">About</a>
       </nav>
-      <nav class="portfolio-social" aria-label="Social profiles">
-        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
-        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-      </nav>
+      <details class="portfolio-social">
+        <summary>Let’s connect</summary>
+        <nav class="portfolio-social-links" aria-label="Social profiles">
+          <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span class="portfolio-social-icon" aria-hidden="true">Bē</span><span>Behance</span></a>
+          <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span class="portfolio-social-icon" aria-hidden="true">in</span><span>LinkedIn</span></a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -49,7 +53,7 @@
       </div>
       <figure class="about-gallery" aria-label="Photos of Emanuele">
         <div class="about-photo-frame" id="about-photos">
-          <img class="about-photo" data-active="true" src="assets/about/emanuele-coastal-portrait.jpg" width="1280" height="720" alt="Emanuele Agosta in a coastal town" fetchpriority="high">
+          <img class="about-photo" data-active="true" src="assets/about/emanuele-coastal-portrait.webp" width="1280" height="720" alt="Emanuele Agosta in a coastal town" fetchpriority="high">
           <button class="about-photo-next" type="button" aria-label="Next photo" aria-controls="about-photos" hidden></button>
           <span class="about-photo-cue" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
         </div>

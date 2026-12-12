@@ -3,10 +3,10 @@
   const gallery = document.querySelector('.about-gallery');
   if (gallery) {
     const photoData = [
-      { src: 'assets/about/emanuele-coastal-portrait.jpg', alt: 'Emanuele Agosta in a coastal town', title: 'Coastal portrait' },
-      { src: 'assets/about/emanuele-speaking-on-stage.jpg', alt: 'Emanuele speaking beside a slide showing an early iPhone', title: 'Speaking on stage' },
-      { src: 'assets/about/emanuele-vision-pro-demo.jpg', alt: 'Emanuele wearing an Apple Vision Pro and making a pinch gesture', title: 'Trying Vision Pro' },
-      { src: 'assets/about/emanuele-tesla-cabin.jpg', alt: 'Emanuele in the driver’s seat of a Tesla', title: 'Inside a Tesla' }
+      { src: 'assets/about/emanuele-coastal-portrait.webp', alt: 'Emanuele Agosta in a coastal town', title: 'Coastal portrait' },
+      { src: 'assets/about/emanuele-speaking-on-stage.webp', alt: 'Emanuele speaking beside a slide showing an early iPhone', title: 'Speaking on stage' },
+      { src: 'assets/about/emanuele-vision-pro-demo.webp', alt: 'Emanuele wearing an Apple Vision Pro and making a pinch gesture', title: 'Trying Vision Pro' },
+      { src: 'assets/about/emanuele-tesla-cabin.webp', alt: 'Emanuele in the driver’s seat of a Tesla', title: 'Inside a Tesla' }
     ];
     const frame = gallery.querySelector('.about-photo-frame');
     const nextButton = gallery.querySelector('.about-photo-next');
