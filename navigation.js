@@ -16,14 +16,12 @@ const scrollReveals = [
   '.selected-writing-grid > a',
   '#more-writing-title',
   '.article-grid > a',
-  '.about-profile',
+  '.about-story',
   '.profile-experience > h2',
   '.profile-role',
   '.profile-contact-section',
-  '.profile-capabilities > h2',
   '.profile-capability',
-  '.skills-tabs',
-  '.skills-panels',
+  '.about-expertise',
   '.case-hero-art:not(.case-devices)',
   '.case-device',
   '.case-visual',
@@ -160,8 +158,8 @@ function caseRevealSlot(element) {
 function listingRevealKind(element) {
   if (element.matches('.work-gallery > article')) return 'work-card';
   if (!element.closest('.archive-main')) return undefined;
-  if (element.matches('.archive-section-title, .profile-experience > h2, .profile-capabilities > h2')) return 'work-copy';
-  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-profile, .profile-role, .profile-contact-section, .profile-capability, .skills-tabs, .skills-panels')) return 'work-card';
+  if (element.matches('.archive-section-title, .profile-experience > h2')) return 'work-copy';
+  if (element.matches('.talk-card, .selected-writing-card, .article-card, .about-story, .profile-role, .profile-contact-section, .profile-capability, .about-expertise')) return 'work-card';
   return undefined;
 }
 
@@ -300,7 +298,7 @@ function startReveals() {
 
   if (firstView && portrait) reveal(portrait, 'work-portrait');
   if (firstView && workPage) {
-    document.querySelectorAll('.work-intro-role, .work-intro-history').forEach((element, index) => {
+    document.querySelectorAll('.work-intro-role, .work-intro-history, .home-bio .bio-heading, .home-bio .bio-description, .home-bio .bio-current, .home-bio .bio-footer').forEach((element, index) => {
       reveal(element, 'work-copy', 60 + index * 55);
     });
   }
@@ -332,7 +330,7 @@ function startReveals() {
         reveal(element, listingKind, Math.min(index, 3) * 70);
         return;
       }
-      const kind = element.matches('.about-profile') ? 'artwork' : 'reveal';
+      const kind = element.matches('.about-story') ? 'artwork' : 'reveal';
       reveal(element, kind, 95 + Math.min(index, 2) * 45);
     });
   } else {

@@ -1,0 +1,59 @@
+/* The homepage introduction keeps General Sans, with a quieter editorial scale. */
+.interactive-bio { --bio-ink: #355d9b; --bio-soft: #edf2fb; }
+.interactive-bio[data-bio-theme="trainer"] { --bio-ink: #28644f; --bio-soft: #eaf5ee; }
+.interactive-bio[data-bio-theme="speaker"] { --bio-ink: #915022; --bio-soft: #fcf0e5; }
+.interactive-bio[data-bio-theme="gamer"] { --bio-ink: #74519b; --bio-soft: #f3edf9; }
+.work-intro.home-bio { display: block; padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
+.bio-copy { display: grid; gap: 1rem; max-width: 40rem; color: var(--portfolio-muted); font: var(--portfolio-type-medium) 1rem/1.6 var(--font); }
+.bio-heading { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: .875rem; row-gap: .125rem; align-items: center; justify-items: start; }
+.bio-art { position: relative; grid-column: 1; grid-row: 1 / 3; width: 4.5rem; height: 5rem; align-self: center; user-select: none; pointer-events: none; }
+.bio-illustration { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; opacity: 0; }
+.bio-illustration[data-active="true"] { opacity: 1; }
+.bio-phone-device, .bio-app-window, .bio-mic-device, .bio-gamepad-device { transform-box: view-box; transform-origin: 50% 65%; }
+.bio-phone-card, .bio-app-panel, .bio-app-focus, .bio-mic-wave, .bio-gamepad-button, .bio-gamepad-stick { transform-box: fill-box; transform-origin: center; }
+.bio-heading > h1 { grid-column: 2; align-self: end; }
+.bio-heading > .bio-role-line { grid-column: 2; align-self: start; }
+.work-intro.home-bio h1 { margin: 0; color: var(--portfolio-ink); font-size: clamp(1.25rem, 1.15rem + .3vw, 1.375rem); font-weight: var(--portfolio-type-semibold); line-height: 1.25; letter-spacing: -.025em; }
+.bio-role-line { --bio-size-transition: 420ms cubic-bezier(.22, 1, .36, 1); display: flex; align-items: center; gap: .3rem; width: 100%; min-width: 0; font-size: 1rem; }
+.bio-switch { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; min-width: 0; max-width: 100%; min-height: 2rem; padding: .125rem .625rem; border: 1px solid #e8e8e5; border-radius: .625rem; background: #f9f9f8; color: var(--bio-ink); font: var(--portfolio-type-medium) 1rem/1.35 var(--font); letter-spacing: -.015em; text-align: left; cursor: pointer; touch-action: manipulation; }
+/* Extend the hit area while keeping the visible control slender. */
+.bio-switch::before { content: ''; position: absolute; inset: -6px 0; }
+.bio-role-prefix { flex: none; overflow: clip; }
+.bio-prefix-text { white-space: nowrap; }
+.bio-role-stack { position: relative; flex: 1 1 auto; min-width: 0; height: 1.35em; overflow: clip; }
+.bio-role { position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; opacity: 0; pointer-events: none; }
+.bio-switch[data-constrained="true"] .bio-role { text-overflow: ellipsis; }
+.bio-role-measure { position: absolute; left: 0; top: 0; width: max-content; white-space: nowrap; visibility: hidden; pointer-events: none; }
+.bio-role[data-active="true"] { opacity: 1; }
+.bio-switch svg { flex: 0 0 1rem; width: 1rem; height: 1rem; opacity: .9; }
+.bio-description { color: var(--portfolio-ink); display: grid; align-items: start; }
+.bio-description p { grid-area: 1 / 1; margin: 0; pointer-events: none; }
+.bio-word { display: inline-block; white-space: nowrap; opacity: 0; }
+.bio-word[data-active="true"] { opacity: 1; }
+.bio-accessible-copy { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.bio-current { margin: 0; }
+.bio-current a { display: inline; color: var(--portfolio-ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px; }
+.bio-switch:focus-visible, .bio-current a:focus-visible { outline: 2px solid var(--portfolio-focus); outline-offset: 3px; }
+.bio-switch[hidden], .bio-role-fallback[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .bio-switch:hover { background: #f1f1ef; }
+  .bio-current a:hover { background-size: 100% 1px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bio-switch svg { transition: transform 420ms var(--portfolio-ease-out); }
+  .interactive-bio[data-bio-instant="true"] .bio-switch svg { transition: none; }
+  .bio-role-prefix { transition: width var(--bio-size-transition); }
+  .bio-switch { transition: width var(--bio-size-transition), color 280ms var(--portfolio-ease-out), background-color 280ms var(--portfolio-ease-out), transform var(--portfolio-press) var(--portfolio-ease-out); }
+  .bio-role-line[data-size-instant="true"] :is(.bio-role-prefix, .bio-switch) { transition: none; }
+  .bio-switch:active { transform: scale(.98); }
+  .bio-current a { transition: background-size var(--portfolio-hover) var(--portfolio-ease-out); }
+}
+@media (max-width: 46rem) {
+  .bio-copy { gap: 1rem; }
+}
+@media (max-width: 26rem) {
+  .bio-heading { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: .625rem; row-gap: .375rem; }
+  .bio-art { grid-row: 1; width: 2.75rem; height: 3.25rem; }
+  .bio-heading > h1 { align-self: center; }
+  .bio-heading > .bio-role-line { grid-column: 1 / -1; }
+}
