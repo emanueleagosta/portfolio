@@ -1,28 +1,24 @@
-# Emanuele Agosta – Product Design Portfolio
+# Emanuele Agosta · Product Design Portfolio
 
-![Portfolio Hero Image](assets/general-assets/portfolio-hero.png)
+I’m a product designer and Apple Certified Trainer. I design apps, build software, and teach design. My case studies look at the decisions behind the work, from organizing a movie and TV watchlist to making a map work like a camera. I also share my talks and articles on adaptive interfaces, accessibility, and spatial computing.
 
-**Live Demo:** [emanueleagosta.github.io/portfolio/index.html](https://emanueleagosta.github.io/portfolio/index.html)
+[Visit the portfolio](https://emanueleagosta.github.io/portfolio/)
 
-Welcome to the repository for my personal product design portfolio. This site showcases my work in product design, UX research, and UI development, highlighting case studies and key projects.
+![The Work page of the portfolio, featuring B.Roll and Geoshot](assets/general-assets/portfolio-hero.webp)
 
-## Design Process & Components
+## Explore the site
 
-This portfolio was designed with a focus on minimalism, clean typography, and a seamless user experience that lets the work speak for itself. 
+- [Work](index.html) covers independent apps, team projects, and design studies.
+- [Speaking](speaking.html) collects talks and workshops.
+- [Writing](writing.html) features articles on interface design and Apple platforms.
+- [About](about.html) covers my background in product design and education.
 
-- **Typography:** [General Sans](https://www.fontshare.com/fonts/general-sans) stays consistent across the site. The shared scale in `style.css` gives page titles, section headings, cards, prose, and labels distinct roles. Case studies use more space between lines for longer reading, while the Work introduction uses a compact identity size beside the portrait.
-- **Color Palette & Theme:** I established a subtle, neutral color palette that ensures high contrast and accessibility without distracting from the vibrant project imagery. The UI components leverage CSS variables for easy theming and consistency.
-- **Component System:** The architecture is built on reusable vanilla HTML/CSS components such as navigation pills, responsive grids for case studies, and structured detail pages, allowing for a scalable and maintainable codebase.
+## Run locally
 
-## Tech Stack
+The site uses HTML, CSS, and vanilla JavaScript. From the repository root, run `python3 -m http.server 8000` and open [the local preview](http://localhost:8000).
 
-The portfolio is built without heavy frameworks to ensure maximum performance and simplicity:
-- **HTML5:** Semantic markup for accessibility and structure.
-- **CSS3:** Custom styles leveraging Flexbox, CSS Grid, and CSS Variables.
-- **Vanilla JavaScript:** For lightweight interactions and dynamic elements.
+## Credits and license
 
-## License
+Some interface icons are adapted from [Lucide](https://lucide.dev/). See the [third-party license notice](assets/icons/lucide/LICENSE).
 
-This repository and its contents, including all custom design work, code, and media, are the intellectual property of Emanuele Agosta. **All Rights Reserved.** 
-
-*Please note: You may not clone, copy, modify, distribute, or use this work for your own personal or commercial projects without explicit written permission.*
+My original work is all rights reserved. See the [repository license](LICENSE).
