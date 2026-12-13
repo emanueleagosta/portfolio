@@ -10,6 +10,10 @@
     scroll-padding-top: calc(var(--mobile-header-height) + env(safe-area-inset-top) + .75rem);
   }
 
+  html:has(:is(.work-page, .archive-page) > .portfolio-header) {
+    --mobile-header-height: 3.75rem;
+  }
+
   body:is(.work-page, .archive-page, .case-page) {
     min-block-size: 100svh;
     min-block-size: 100dvh;
@@ -26,8 +30,9 @@
   }
 
   .portfolio-header-inner {
-    grid-template-columns: minmax(0, 1fr) max-content minmax(2.75rem, 1fr);
-    gap: .625rem;
+    --mobile-nav-target: 3rem;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(var(--mobile-nav-target), 1fr);
+    column-gap: clamp(.25rem, 1.25vw, .625rem);
     justify-items: stretch;
     min-height: var(--mobile-header-height);
     margin-left: max(.75rem, env(safe-area-inset-left));
@@ -47,24 +52,25 @@
   }
 
   .portfolio-nav a {
-    min-width: 2.75rem;
-    padding-inline: clamp(.25rem, 1.35vw, .75rem);
-    font-size: var(--portfolio-type-meta);
+    min-width: var(--mobile-nav-target);
+    min-height: var(--mobile-nav-target);
+    padding-inline: clamp(.3125rem, 1.5vw, .75rem);
+    font-size: clamp(.875rem, 3.8vw, 1rem);
   }
 
   .portfolio-social {
     grid-column: 3;
     grid-row: 1;
     justify-self: end;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: var(--mobile-nav-target);
+    block-size: var(--mobile-nav-target);
   }
 
   .portfolio-social summary,
   .portfolio-social[open] summary {
     justify-content: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: var(--mobile-nav-target);
+    block-size: var(--mobile-nav-target);
     padding: 0;
     border: 1px solid var(--portfolio-line);
     border-radius: 50%;
@@ -130,30 +136,15 @@
   }
 
   html:has(.portfolio-scroll-edge) {
-    --portfolio-edge-height: clamp(1.25rem, 5svh, 2.5rem);
+    --portfolio-edge-height: 0px;
   }
 
-  .portfolio-scroll-edge::after {
-    background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 27%));
-  }
-
-  @supports (-webkit-touch-callout: none) {
-    /* A fixed layer flush with the bottom edge makes Safari fill its toolbar. */
-    .portfolio-scroll-edge {
-      bottom: 12px;
-      -webkit-mask-image: linear-gradient(#000 55%, transparent);
-      mask-image: linear-gradient(#000 55%, transparent);
-    }
+  .portfolio-scroll-edge {
+    display: none;
   }
 
   .case-page > .portfolio-footer {
     padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  }
-
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    html:has(.portfolio-scroll-edge) {
-      --portfolio-edge-height: 0px;
-    }
   }
 
   .work-intro.home-bio {
