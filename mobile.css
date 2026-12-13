@@ -1,17 +1,12 @@
 .portfolio-contact-icon,
-.case-mobile-header,
-.case-full-size {
+.case-mobile-header {
   display: none;
 }
 
 @media screen and (max-width: 46rem), screen and (max-width: 62rem) and (max-height: 34rem) and (hover: none) and (pointer: coarse) {
-  html:has(.portfolio-header) {
-    --mobile-header-height: 3.5rem;
-    scroll-padding-top: calc(var(--mobile-header-height) + env(safe-area-inset-top) + .75rem);
-  }
-
   html:has(:is(.work-page, .archive-page) > .portfolio-header) {
     --mobile-header-height: 3.75rem;
+    scroll-padding-top: calc(var(--mobile-header-height) + env(safe-area-inset-top) + .75rem);
   }
 
   body:is(.work-page, .archive-page, .case-page) {
@@ -54,8 +49,8 @@
   .portfolio-nav a {
     min-width: var(--mobile-nav-target);
     min-height: var(--mobile-nav-target);
-    padding-inline: clamp(.3125rem, 1.5vw, .75rem);
-    font-size: clamp(.875rem, 3.8vw, 1rem);
+    padding-inline: clamp(.375rem, 1.7vw, .875rem);
+    font-size: clamp(.84375rem, 3.55vw, .9375rem);
   }
 
   .portfolio-social {
@@ -175,110 +170,16 @@
     min-height: 2.75rem;
   }
 
-  /* The compact row replaces both navigation blocks on case studies. */
-  .case-page .portfolio-header-inner,
-  .case-study > .case-back,
-  .case-contents {
-    display: none;
+  .work-card-art--mac {
+    padding-inline: .25rem;
   }
 
-  .case-mobile-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: var(--mobile-header-height);
-    padding-block: .375rem;
-  }
-
-  .case-mobile-header svg {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-
-  .case-mobile-menu {
-    position: relative;
-  }
-
-  .case-mobile-menu summary {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--portfolio-line);
-    border-radius: 50%;
-    background: var(--portfolio-surface);
-    list-style: none;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .case-mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .case-mobile-panel {
-    position: absolute;
-    z-index: 2;
-    inset: calc(100% + .375rem) 0 auto auto;
-    width: min(19rem, calc(100vw - max(var(--portfolio-gutter), env(safe-area-inset-left)) - max(var(--portfolio-gutter), env(safe-area-inset-right))));
-    max-height: calc(100svh - var(--mobile-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
-    max-height: calc(100dvh - var(--mobile-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    padding: .375rem;
-    border: 1px solid var(--portfolio-line);
-    border-radius: 1rem;
-    background: var(--portfolio-paper);
-    box-shadow: 0 12px 24px -16px rgb(20 20 20 / 30%);
-  }
-
-  .case-mobile-panel a {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: .375rem .625rem;
-    border-radius: .625rem;
-    font-size: var(--portfolio-type-caption);
-    touch-action: manipulation;
-  }
-
-  .case-mobile-panel :is(a[aria-current="location"], a:active) {
-    background: var(--portfolio-surface);
-  }
-
-  .case-mobile-site-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-bottom: .375rem;
-    border-bottom: 1px solid var(--portfolio-line);
-  }
-
-  #case-mobile-sections {
-    padding: .75rem .625rem .25rem;
-    color: var(--portfolio-muted);
-    font-size: var(--portfolio-type-meta);
-    font-weight: var(--portfolio-type-semibold);
-  }
-
-  .case-main {
-    padding-top: .75rem;
-  }
-
-  .case-layout {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 0;
-  }
-
-  .case-intro {
-    padding-top: 0;
-  }
-
-  .case-main :is(.case-mockups--cropped, .case-mockups--adaptive, .classical-comparison, .case-media-pair, .geoshot-videos) {
+  .case-main :is(.case-mockups--adaptive, .case-media-pair) {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .case-main [data-mobile-gallery] {
-    --mobile-gallery-column: min(80%, 19rem);
+    --mobile-gallery-column: min(76%, 18rem);
   }
 
   [data-mobile-gallery][tabindex="0"]:focus-visible {
@@ -293,45 +194,37 @@
     grid-auto-flow: column;
     grid-auto-columns: var(--mobile-gallery-column);
     gap: 1rem;
-    max-width: 100%;
+    min-width: 0;
+    --gallery-gutter-start: max(var(--portfolio-gutter), env(safe-area-inset-left));
+    --gallery-gutter-end: max(var(--portfolio-gutter), env(safe-area-inset-right));
+    width: calc(100% + var(--gallery-gutter-start) + var(--gallery-gutter-end));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gallery-gutter-start)) calc(-1 * var(--gallery-gutter-end));
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    scrollbar-width: none;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: .25rem;
-    padding: .25rem .25rem .75rem;
+    scroll-padding-inline: var(--gallery-gutter-start) var(--gallery-gutter-end);
+    padding-block: .25rem .75rem;
+    padding-inline: var(--gallery-gutter-start) var(--gallery-gutter-end);
+  }
+
+  /* The next slide meets the viewport edge with a soft transition. */
+  [data-mobile-gallery]:not(:focus-visible) {
+    --gallery-edge-fade: .875rem;
+    mask-image: linear-gradient(to right, transparent, #000 var(--gallery-edge-fade), #000 calc(100% - var(--gallery-edge-fade)), transparent);
   }
 
   [data-mobile-gallery] > * {
     scroll-snap-align: start;
   }
 
-  .case-main [data-mobile-gallery] > :is(.case-device, .case-mockup) > img {
+  .case-main [data-mobile-gallery] > :is(.case-device, .case-mockup) > :is(img, .geoshot-video-device) {
     width: min(100%, 14rem);
   }
 
-  .case-main .case-full-size {
-    display: flex;
-    align-items: center;
-    justify-self: start;
-    width: fit-content;
-    min-height: 2.75rem;
-    margin: .25rem 0 0;
-    color: var(--portfolio-muted);
-    font-size: var(--portfolio-type-caption);
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-
-  .case-hero > .case-full-size {
-    margin-top: -1rem;
-  }
-
-  .case-mac-display + .case-full-size {
-    margin-top: -.75rem;
-  }
-
-  .case-main :is(figcaption, .case-visual--centered-caption) .case-full-size {
-    margin-inline: auto;
+  .case-main .classical-comparison[data-mobile-gallery] > .case-mockup > img {
+    width: min(100%, 18rem);
   }
 
   .case-closing--product {
@@ -398,5 +291,107 @@
 
   .portfolio-footer-links a {
     min-width: 2.75rem;
+  }
+}
+
+/* The compact chapter menu also covers the gap before the desktop sidebar. */
+@media screen and (width < 55rem), screen and (max-width: 62rem) and (max-height: 34rem) and (hover: none) and (pointer: coarse) {
+  html:has(.case-page) {
+    --mobile-header-height: 3.5rem;
+    scroll-padding-top: calc(var(--mobile-header-height) + env(safe-area-inset-top) + .75rem);
+  }
+
+  .case-page .portfolio-header {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .case-page .portfolio-header-inner,
+  .case-study > .case-back,
+  .case-contents {
+    display: none;
+  }
+
+  .case-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--mobile-header-height);
+    padding-block: .375rem;
+  }
+
+  .case-mobile-header svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .case-mobile-menu {
+    position: relative;
+  }
+
+  .case-mobile-menu summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 50%;
+    background: var(--portfolio-surface);
+    list-style: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .case-mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .case-mobile-panel {
+    position: absolute;
+    z-index: 2;
+    inset: calc(100% + .375rem) 0 auto auto;
+    width: min(16rem, calc(100vw - max(var(--portfolio-gutter), env(safe-area-inset-left)) - max(var(--portfolio-gutter), env(safe-area-inset-right))));
+    max-height: calc(100svh - var(--mobile-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
+    max-height: calc(100dvh - var(--mobile-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: .375rem;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 1rem;
+    background: var(--portfolio-paper);
+    box-shadow: 0 12px 24px -16px rgb(20 20 20 / 30%);
+  }
+
+  .case-mobile-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .375rem .625rem;
+    border-radius: .625rem;
+    font-size: var(--portfolio-type-caption);
+    touch-action: manipulation;
+  }
+
+  .case-mobile-panel :is(a[aria-current="location"], a:active) {
+    background: var(--portfolio-surface);
+  }
+
+  #case-mobile-sections {
+    padding: .5rem .625rem .25rem;
+    color: var(--portfolio-muted);
+    font-size: var(--portfolio-type-meta);
+    font-weight: var(--portfolio-type-semibold);
+  }
+
+  .case-main {
+    padding-top: .75rem;
+  }
+
+  .case-layout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .case-intro {
+    padding-top: 0;
   }
 }

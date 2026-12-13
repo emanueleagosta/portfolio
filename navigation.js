@@ -519,7 +519,9 @@ if (chapterContents) {
     caseMenu.addEventListener('focusout', event => {
       if (event.relatedTarget && !caseMenu.contains(event.relatedTarget)) caseMenu.open = false;
     });
-    mobileLayout.addEventListener('change', () => { caseMenu.open = false; });
+    const closeCaseMenu = () => { caseMenu.open = false; };
+    mobileLayout.addEventListener('change', closeCaseMenu);
+    matchMedia('screen and (width < 55rem)').addEventListener('change', closeCaseMenu);
   }
 
   function followChapter(event, chapter) {
