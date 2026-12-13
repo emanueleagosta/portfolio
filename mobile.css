@@ -138,10 +138,6 @@
     display: none;
   }
 
-  .case-page > .portfolio-footer {
-    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  }
-
   .work-intro.home-bio {
     padding-block: clamp(1.25rem, 4vw, 1.875rem) 1.5rem;
   }

@@ -2210,34 +2210,60 @@ html:has(.portfolio-header) {
 }
 
 .portfolio-footer {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .25rem 2rem;
-  padding-block: .75rem 1.5rem;
   border-top: 1px solid var(--portfolio-line);
+  background: var(--portfolio-surface);
   color: var(--portfolio-muted);
   font-size: var(--portfolio-type-label);
   font-weight: var(--portfolio-type-medium);
   line-height: var(--portfolio-leading-label);
 }
 
+.portfolio-footer:has(~ .portfolio-scroll-edge) {
+  position: relative;
+  z-index: 91;
+}
+
+.portfolio-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .25rem 2rem;
+  padding-block: .875rem calc(.875rem + env(safe-area-inset-bottom));
+}
+
 .portfolio-footer-credit {
-  color: var(--portfolio-ink);
+  grid-area: 1 / 1;
   line-height: var(--portfolio-leading-body);
 }
 
 .portfolio-footer-links {
+  grid-area: 1 / 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: .25rem 1.25rem;
 }
 
 .portfolio-footer-links a {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
+}
+
+.portfolio-footer-work {
+  color: var(--portfolio-ink);
+  font-weight: var(--portfolio-type-semibold);
+}
+
+@media (max-width: 42rem) {
+  .portfolio-footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: .625rem calc(1.125rem + env(safe-area-inset-bottom));
+  }
+
+  .portfolio-footer-credit,
+  .portfolio-footer-links {
+    grid-area: auto;
+  }
 }
 
 .portfolio-header ~ .detail-page {
@@ -2248,7 +2274,6 @@ html:has(.portfolio-header) {
 .work-page {
   background: var(--portfolio-paper);
   color: var(--portfolio-ink);
-  padding-bottom: calc(var(--portfolio-edge-height) + env(safe-area-inset-bottom));
 }
 
 html:has(.portfolio-scroll-edge) {
@@ -2688,11 +2713,6 @@ body:has(:focus-visible) .portfolio-scroll-edge {
 }
 @media print {
   [data-work-reveal="pending"] { opacity: 1; }
-}
-
-/* Shared scroll edge keeps the final links clear of the blur. */
-.archive-page:has(.portfolio-scroll-edge) {
-  padding-bottom: calc(var(--portfolio-edge-height) + env(safe-area-inset-bottom));
 }
 
 @media (max-width: 23.75rem) {
