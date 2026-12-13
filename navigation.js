@@ -2,6 +2,7 @@ const portfolioNav = document.querySelector('.portfolio-nav');
 const portfolioSelection = portfolioNav.querySelector('.portfolio-nav-selection');
 const portfolioLinks = [...portfolioNav.querySelectorAll('a')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileLayout = matchMedia('screen and (max-width: 46rem), screen and (max-width: 62rem) and (max-height: 34rem) and (hover: none) and (pointer: coarse)');
 const socialMenu = document.querySelector('.portfolio-social');
 const socialTrigger = socialMenu.querySelector('summary');
 const socialLinks = socialMenu.querySelector('.portfolio-social-links');
@@ -13,7 +14,7 @@ function closeSocialMenu() {
 }
 
 socialMenu.addEventListener('pointerenter', event => {
-  if (event.pointerType !== 'mouse' || socialMenu.open) return;
+  if (mobileLayout.matches || event.pointerType !== 'mouse' || socialMenu.open) return;
   openedByHover = true;
   socialMenu.open = true;
 });
@@ -34,8 +35,12 @@ socialMenu.addEventListener('toggle', () => {
 });
 
 socialMenu.addEventListener('focusout', event => {
+  // Safari can leave relatedTarget empty while a touch is activating a link.
+  if (mobileLayout.matches && !event.relatedTarget) return;
   if (!socialMenu.contains(event.relatedTarget)) closeSocialMenu();
 });
+
+mobileLayout.addEventListener('change', closeSocialMenu);
 
 document.addEventListener('pointerdown', event => {
   if (socialMenu.open && !socialMenu.contains(event.target)) closeSocialMenu();
@@ -96,6 +101,7 @@ function slideSelection(previousURL, departure) {
   const from = previous.getBoundingClientRect();
   const to = current.getBoundingClientRect();
   const nav = portfolioNav.getBoundingClientRect();
+  if (!from.width || !to.width || !nav.width) return;
   const continuing = departure && Math.abs(departure.navWidth - nav.width) < 1;
   const motion = departure?.motion;
   if (continuing && motion?.destination === current.href) {
@@ -214,12 +220,16 @@ function releaseReveal(element) {
   element.removeAttribute('data-work-reveal');
 }
 
+function isMobileGalleryItem(element) {
+  return mobileLayout.matches && element.closest('[data-mobile-gallery]');
+}
+
 async function reveal(element, kind, delay = 0) {
   if (seen.has(element)) return;
   seen.add(element);
   revealObserver?.unobserve(element);
 
-  if (element.matches(':focus-within') || element.contains(currentAnchor())) {
+  if (isMobileGalleryItem(element) || element.matches(':focus-within') || element.contains(currentAnchor())) {
     releaseReveal(element);
     return;
   }
@@ -238,7 +248,7 @@ async function reveal(element, kind, delay = 0) {
       await decoded;
     }
     const bounds = element.getBoundingClientRect();
-    if (!element.isConnected || reduceMotion.matches || element.matches(':focus-within') ||
+    if (!element.isConnected || reduceMotion.matches || isMobileGalleryItem(element) || element.matches(':focus-within') ||
         element.contains(currentAnchor()) || bounds.bottom < 0 || bounds.top > innerHeight) {
       releaseReveal(element);
       return;
@@ -326,7 +336,7 @@ function cancelReveals() {
 function observeReveals(container = document) {
   if (!revealObserver) return;
   for (const element of container.querySelectorAll(scrollReveals)) {
-    if (seen.has(element)) continue;
+    if (seen.has(element) || isMobileGalleryItem(element)) continue;
     if (caseRevealKind(element)) element.setAttribute('data-case-reveal', 'pending');
     if (listingRevealKind(element)) element.setAttribute('data-work-reveal', 'pending');
     revealObserver.observe(element);
@@ -400,11 +410,42 @@ function startReveals() {
   observeReveals();
 }
 
+const mobileGalleries = document.querySelectorAll('[data-mobile-gallery]');
+
+function updateMobileGalleries() {
+  for (const gallery of mobileGalleries) {
+    if (mobileLayout.matches) {
+      gallery.tabIndex = 0;
+      gallery.setAttribute('role', 'region');
+      gallery.setAttribute('aria-label', gallery.dataset.mobileGallery);
+      for (const item of gallery.querySelectorAll(scrollReveals)) {
+        releaseReveal(item);
+        revealObserver?.unobserve(item);
+        reveals.get(item)?.cancel();
+      }
+    } else {
+      gallery.removeAttribute('tabindex');
+      gallery.removeAttribute('role');
+      gallery.removeAttribute('aria-label');
+      observeReveals(gallery);
+    }
+  }
+}
+
+if (mobileGalleries.length) {
+  updateMobileGalleries();
+  mobileLayout.addEventListener('change', updateMobileGalleries);
+}
+
 const chapterContents = document.querySelector('.case-contents');
 if (chapterContents) {
   const nav = chapterContents.querySelector('.case-chapters');
+  const caseMenu = document.querySelector('.case-mobile-menu');
+  const caseMenuTrigger = caseMenu?.querySelector('summary');
+  const mobileChapters = new Map([...caseMenu?.querySelectorAll('a[href^="#"]') ?? []].map(link => [link.hash, link]));
   const chapters = [...nav.querySelectorAll('a')].map(link => ({
     link,
+    mobileLink: mobileChapters.get(link.hash),
     heading: document.getElementById(link.hash.slice(1))
   })).filter(chapter => chapter.heading);
   const marker = document.createElement('span');
@@ -419,9 +460,14 @@ if (chapterContents) {
 
   function selectChapter(chapter) {
     if (!chapter) return;
-    for (const { link } of chapters) {
-      if (link === chapter.link) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    for (const { link, mobileLink } of chapters) {
+      if (link === chapter.link) {
+        link.setAttribute('aria-current', 'location');
+        mobileLink?.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+        mobileLink?.removeAttribute('aria-current');
+      }
     }
     marker.style.height = `${chapter.link.offsetHeight}px`;
     marker.style.transform = `translateY(${chapter.link.offsetTop}px)`;
@@ -460,22 +506,50 @@ if (chapterContents) {
   window.addEventListener('hashchange', scheduleChapterUpdate);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleChapterUpdate).observe(nav);
   document.fonts?.ready.then(scheduleChapterUpdate);
-  for (const chapter of chapters) {
-    chapter.link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      pending = chapter;
-      // Keyboard navigation updates immediately; pointer navigation glides.
-      const instant = event.detail === 0 || reduceMotion.matches;
-      if (instant) {
-        nav.removeAttribute('data-marker-ready');
-        marker.getBoundingClientRect();
-      }
-      selectChapter(chapter);
-      if (instant) marker.getBoundingClientRect();
-      chapter.heading.focus({ preventScroll: true });
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(finishScroll, 1200);
+  if (caseMenu) {
+    document.addEventListener('pointerdown', event => {
+      if (caseMenu.open && !caseMenu.contains(event.target)) caseMenu.open = false;
     });
+    document.addEventListener('keydown', event => {
+      if (!caseMenu.open || event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      caseMenu.open = false;
+      caseMenuTrigger.focus();
+    });
+    caseMenu.addEventListener('focusout', event => {
+      if (event.relatedTarget && !caseMenu.contains(event.relatedTarget)) caseMenu.open = false;
+    });
+    mobileLayout.addEventListener('change', () => { caseMenu.open = false; });
+  }
+
+  function followChapter(event, chapter) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const fromMobileMenu = event.currentTarget === chapter.mobileLink;
+    if (fromMobileMenu) {
+      event.preventDefault();
+      caseMenu.open = false;
+    }
+    pending = chapter;
+    // Keyboard navigation updates immediately; pointer navigation glides.
+    const instant = event.detail === 0 || reduceMotion.matches;
+    if (instant) {
+      nav.removeAttribute('data-marker-ready');
+      marker.getBoundingClientRect();
+    }
+    selectChapter(chapter);
+    if (instant) marker.getBoundingClientRect();
+    chapter.heading.focus({ preventScroll: true });
+    if (fromMobileMenu) {
+      if (location.hash === chapter.link.hash) chapter.heading.scrollIntoView();
+      else location.hash = chapter.link.hash;
+    }
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(finishScroll, 1200);
+  }
+
+  for (const chapter of chapters) {
+    chapter.link.addEventListener('click', event => followChapter(event, chapter));
+    chapter.mobileLink?.addEventListener('click', event => followChapter(event, chapter));
   }
   reduceMotion.addEventListener('change', () => {
     if (selected) selectChapter(selected);

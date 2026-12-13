@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Writing | Emanuele Agosta</title>
   <meta name="description" content="Selected writing by Emanuele Agosta on Liquid Glass, typography, spatial design, and practical interface decisions, published on Create with Swift.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/general-assets/favicon-32.png?v=portrait-2">
@@ -12,7 +12,8 @@
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=connect-menu-6">
   <link rel="stylesheet" href="archive.css?v=article-cards-45">
-  <script src="navigation.js?v=connect-menu-3" defer></script>
+  <link rel="stylesheet" href="mobile.css?v=3">
+  <script src="navigation.js?v=mobile-3" defer></script>
 </head>
 <body class="archive-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -27,7 +28,7 @@
         <a href="about.html">About</a>
       </nav>
       <details class="portfolio-social">
-        <summary>Let’s connect</summary>
+        <summary><span>Let’s connect</span><span class="portfolio-social-send" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.5.5 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span></summary>
         <nav class="portfolio-social-links" aria-label="Social profiles">
           <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span class="portfolio-social-icon" aria-hidden="true">Bē</span><span>Behance</span></a>
           <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span class="portfolio-social-icon" aria-hidden="true">in</span><span>LinkedIn</span></a>
@@ -41,7 +42,7 @@
 
     <section class="portfolio-shell selected-writing" aria-labelledby="selected-writing-title">
       <h2 class="archive-section-title" id="selected-writing-title">Highlights</h2>
-      <div class="selected-writing-grid">
+      <div class="selected-writing-grid" data-mobile-gallery="Featured articles">
         <a class="archive-card selected-writing-card" href="https://www.createwithswift.com/exploring-a-new-visual-language-liquid-glass/" target="_blank" rel="noopener">
           <div class="selected-writing-media"><img src="assets/writing/exploring-a-new-visual-language-liquid-glass.webp" width="1000" height="563" alt="" decoding="async"></div>
           <div class="selected-writing-copy">
