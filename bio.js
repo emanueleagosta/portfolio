@@ -6,19 +6,15 @@
     const aspects = [
       {
         role: 'product designer', article: 'a', theme: 'designer',
-        description: 'I design and build digital products for mobile, web, and spatial computing, from the first sketches to the details people interact with every day.',
       },
       {
         role: 'Apple Certified Trainer', article: 'an', theme: 'trainer',
-        description: 'I help designers and developers make the most of Apple platforms through hands-on workshops, design sessions, and practical feedback.',
       },
       {
         role: 'speaker', article: 'a', theme: 'speaker',
-        description: 'I speak at conferences about designing across platforms and how emerging technologies change the way people interact with products.',
       },
       {
         role: 'nerd', article: 'a', theme: 'gamer',
-        description: 'I’m playing GTA VI at the moment. I’m into anime and manga, I play guitar and listen to metal, and I read design books.',
       }
     ];
     const switcher = introduction.querySelector('.bio-switch');
@@ -223,41 +219,56 @@
         sizeFrame = requestAnimationFrame(() => { delete roleLine.dataset.sizeInstant; });
       }
     }
-    const storyWords = [];
-    const stories = aspects.map((aspect, index) => {
-      const paragraph = index === 0 ? description.querySelector('p') : document.createElement('p');
-      paragraph.textContent = '';
-      // Assistive technology gets the complete sentence once; visual words
-      // animate independently without changing line wrapping or paragraph size.
+    function appendStoryText(paragraph, text, animateWord) {
+      // Expose each text run once while its visual words animate independently.
       const accessibleCopy = document.createElement('span');
       accessibleCopy.className = 'bio-accessible-copy';
-      accessibleCopy.textContent = aspect.description;
+      accessibleCopy.textContent = text;
       const visualCopy = document.createElement('span');
       visualCopy.setAttribute('aria-hidden', 'true');
-      const words = [];
-      aspect.description.split(/(\s+)/).forEach(part => {
+      text.split(/(\s+)/).forEach(part => {
         if (/^\s+$/.test(part)) { visualCopy.append(document.createTextNode(part)); return; }
         if (!part) return;
         const word = document.createElement('span');
-        word.className = 'bio-word';
         word.textContent = part;
+        visualCopy.append(animateWord(word));
+      });
+      paragraph.append(accessibleCopy, visualCopy);
+    }
+
+    const storyWords = [];
+    const stories = aspects.map((aspect, index) => {
+      const story = description.querySelector(`[data-bio-story="${aspect.theme}"]`);
+      const words = [];
+      const animateWord = word => {
+        word.classList.add('bio-word');
         word.dataset.active = String(index === 0);
         words.push(word);
-        visualCopy.append(word);
-      });
+        return word;
+      };
+      for (const paragraph of story.children) {
+        const source = [...paragraph.childNodes];
+        paragraph.replaceChildren();
+        for (const part of source) {
+          // Keep real links in the reading and tab order of the active story.
+          if (part.nodeType === Node.ELEMENT_NODE) paragraph.append(animateWord(part));
+          else appendStoryText(paragraph, part.textContent, animateWord);
+        }
+      }
       storyWords.push(words);
-      paragraph.append(accessibleCopy, visualCopy);
-      paragraph.setAttribute('aria-hidden', String(index !== 0));
-      paragraph.dataset.active = String(index === 0);
-      if (index > 0) description.append(paragraph);
-      return paragraph;
+      story.inert = index !== 0;
+      story.setAttribute('aria-hidden', String(index !== 0));
+      story.dataset.active = String(index === 0);
+      story.hidden = false;
+      return story;
     });
     function revealStory(index, visible, instant) {
-      const paragraph = stories[index];
+      const story = stories[index];
       const words = storyWords[index];
-      const wasActive = paragraph.dataset.active === 'true';
-      paragraph.dataset.active = String(visible);
-      paragraph.setAttribute('aria-hidden', String(!visible));
+      const wasActive = story.dataset.active === 'true';
+      story.dataset.active = String(visible);
+      story.inert = !visible;
+      story.setAttribute('aria-hidden', String(!visible));
       if (!visible && !wasActive && !words.some(word => transitions.has(word))) return;
       const stagger = visible ? Math.min(20, 420 / Math.max(1, words.length - 1)) : 5;
       words.forEach((word, i) => blend(word, visible, {
@@ -283,6 +294,7 @@
     function showAspect(index, keyboard = false) {
       const next = (index + aspects.length) % aspects.length;
       if (next === active) return;
+      if (stories[active].contains(document.activeElement)) switcher.focus({ preventScroll: true });
       active = next;
       const aspect = aspects[active];
       article.textContent = aspect.article;
@@ -305,6 +317,11 @@
       }
     }
     switcher.addEventListener('click', event => showAspect(active + 1, event.detail === 0));
+    description.addEventListener('focusin', event => {
+      const word = event.target.closest('.bio-word');
+      transitions.get(word)?.cancel();
+      transitions.delete(word);
+    });
     reduced.addEventListener('change', () => {
       if (!reduced.matches) return;
       transitions.forEach(animation => animation.cancel());
