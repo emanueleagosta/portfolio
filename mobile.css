@@ -1,4 +1,4 @@
-.portfolio-social-send,
+.portfolio-contact-icon,
 .case-mobile-header,
 .case-full-size {
   display: none;
@@ -26,8 +26,8 @@
   }
 
   .portfolio-header-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .375rem;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(2.75rem, 1fr);
+    gap: .625rem;
     justify-items: stretch;
     min-height: var(--mobile-header-height);
     margin-left: max(.75rem, env(safe-area-inset-left));
@@ -40,10 +40,10 @@
   }
 
   .portfolio-nav {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
-    justify-content: space-between;
-    column-gap: 0;
+    justify-content: start;
+    column-gap: .25rem;
   }
 
   .portfolio-nav a {
@@ -53,7 +53,7 @@
   }
 
   .portfolio-social {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1;
     justify-self: end;
     inline-size: 2.75rem;
@@ -75,7 +75,7 @@
     content: none;
   }
 
-  .portfolio-social summary > span:not(.portfolio-social-send) {
+  .portfolio-social summary > span {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -84,11 +84,10 @@
     white-space: nowrap;
   }
 
-  .portfolio-social-send,
-  .portfolio-social-send svg {
+  .portfolio-contact-icon {
     display: block;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   @supports selector(::details-content) {
@@ -136,6 +135,15 @@
 
   .portfolio-scroll-edge::after {
     background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 27%));
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    /* A fixed layer flush with the bottom edge makes Safari fill its toolbar. */
+    .portfolio-scroll-edge {
+      bottom: 12px;
+      -webkit-mask-image: linear-gradient(#000 55%, transparent);
+      mask-image: linear-gradient(#000 55%, transparent);
+    }
   }
 
   .case-page > .portfolio-footer {
