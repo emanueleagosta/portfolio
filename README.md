@@ -4,11 +4,11 @@ I’m a product designer and Apple Certified Trainer. I design apps, build softw
 
 [Visit the portfolio](https://emanueleagosta.github.io/portfolio/)
 
-![The Work page of the portfolio, featuring B.Roll and Geoshot](assets/general-assets/portfolio-hero.webp)
+![Portfolio homepage with the interactive introduction and featured B.Roll and Geoshot previews](assets/general-assets/portfolio-hero.webp)
 
 ## Explore the site
 
-- [Work](index.html) covers independent apps, team projects, and design studies.
+- [Work](index.html) opens with an interactive introduction and featured previews of B.Roll and Geoshot. The full collection includes independent apps, team projects, and design studies.
 - [Speaking](speaking.html) collects talks and workshops.
 - [Writing](writing.html) features articles on interface design and Apple platforms.
 - [About](about.html) covers my background in product design and education.
