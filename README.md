@@ -13,10 +13,6 @@ I’m a product designer and Apple Certified Trainer. I design apps, build softw
 - [Writing](writing.html) features articles on interface design and Apple platforms.
 - [About](about.html) covers my background in product design and education.
 
-## Run locally
-
-The site uses HTML, CSS, and vanilla JavaScript. From the repository root, run `python3 -m http.server 8000` and open [the local preview](http://localhost:8000).
-
 ## Credits and license
 
 Some interface icons are adapted from [Lucide](https://lucide.dev/). See the [third-party license notice](assets/icons/lucide/LICENSE).
