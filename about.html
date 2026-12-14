@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=archive-layout-1">
-  <link rel="stylesheet" href="archive.css?v=about-46">
+  <link rel="stylesheet" href="style.css?v=shared-contact-1">
+  <link rel="stylesheet" href="archive.css?v=portfolio-hover-1">
   <link rel="stylesheet" href="playback-controls.css?v=1">
-  <link rel="stylesheet" href="about.css?v=expertise-67">
-  <link rel="stylesheet" href="mobile.css?v=8">
-  <script src="navigation.js?v=mobile-3" defer></script>
+  <link rel="stylesheet" href="about.css?v=editorial-11">
+  <link rel="stylesheet" href="mobile.css?v=shared-footer-2">
+  <script src="navigation.js?v=shared-footer-2" defer></script>
   <script src="about.js?v=webp-66" defer></script>
 </head>
-<body class="archive-page">
+<body class="archive-page archive-editorial about-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="portfolio-header">
     <div class="portfolio-shell portfolio-header-inner">
@@ -40,15 +40,14 @@
   </header>
 
   <main class="archive-main about-main" id="main-content" tabindex="-1">
-    <h1 class="archive-visually-hidden">About Emanuele Agosta</h1>
-    <section class="portfolio-shell about-story" aria-label="About me">
+    <section class="portfolio-shell about-story" aria-labelledby="about-title">
       <div class="about-story-copy">
-        <p>I’m Emanuele, a product designer and Apple Certified Trainer from Italy.</p>
-        <p>At Tesla, I work in UX and learning design. I build internal knowledge hubs for EMEA teams and create content across Tesla’s vehicle, energy, and AI products, including Model Y, Powerwall, and Full Self-Driving (Supervised). I also build AI workflows to speed up training production.</p>
-        <p>At the Apple Developer Academy, I spent six years helping teams turn research into app prototypes. I ran design reviews and workshops on UX, accessibility, and spatial computing.</p>
-        <ul class="about-locations" aria-label="Where I’m from and where I live">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span>From Italy</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Based in Amsterdam</span></li>
+        <h1 class="archive-visually-hidden" id="about-title">About Emanuele Agosta</h1>
+        <p>I’m Emanuele, a product designer and Apple Certified Trainer with 7+ years across digital products, design education, and learning experiences.</p>
+        <p>At Tesla, I led the design of the internal knowledge hub for EMEA sales and delivery teams. Before that, I spent six years at the Apple Developer Academy helping teams turn research into working apps.</p>
+        <ul class="about-locations" role="list" aria-label="Where I’m from and where I live">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>From Italy</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Based in Amsterdam</li>
         </ul>
       </div>
       <figure class="about-gallery" aria-label="Photos of Emanuele">
@@ -70,70 +69,62 @@
 
     <section class="portfolio-shell profile-experience" aria-labelledby="experience-title">
       <h2 class="archive-section-title" id="experience-title">Work experience</h2>
-      <div class="profile-employers">
-        <article class="profile-role">
-          <img class="profile-employer-logo" src="assets/general-assets/tesla-motors-logo.jpeg" width="48" height="48" alt="" loading="lazy">
-          <div class="profile-role-info">
-            <h3><a class="profile-text-link" href="https://www.tesla.com" target="_blank" rel="noopener"><span class="profile-link-label">Tesla</span> <span aria-hidden="true">↗</span></a></h3>
-            <p>Instructional Designer</p>
+      <ul class="profile-employers" role="list">
+        <li class="profile-role">
+          <div class="about-role-row">
+            <img class="profile-employer-logo" src="assets/general-assets/tesla-motors-logo.jpeg" width="48" height="48" alt="" loading="lazy">
+            <div class="about-role-heading">
+              <h3 class="about-role-company">Tesla</h3>
+              <p class="about-role-title">Instructional Designer</p>
+              <p class="about-role-date">2025–present</p>
+            </div>
           </div>
-          <p class="profile-role-date">2025–present</p>
-        </article>
-        <article class="profile-role">
-          <img class="profile-employer-logo" src="assets/general-assets/developer-academy-federico-ii-logo.jpeg" width="48" height="48" alt="" loading="lazy">
-          <div class="profile-role-info">
-            <h3><a class="profile-text-link" href="https://developer.apple.com/academies/" target="_blank" rel="noopener"><span class="profile-link-label">Apple Developer Academy</span> <span aria-hidden="true">↗</span></a></h3>
-            <p>Design Mentor → Senior Design Mentor <span class="profile-role-note">· Promoted in 2021</span></p>
+          <p class="about-role-intro">I create training content and visual assets for these products.</p>
+          <ul class="about-role-resources" role="list" aria-label="Products covered in the training">
+            <li><a class="profile-text-link" href="https://www.youtube.com/watch?v=xhtqtcqRcPc" target="_blank" rel="noopener"><span class="profile-link-label">Full Self-Driving (Supervised)</span> <span aria-hidden="true">↗</span></a></li>
+            <li><a class="profile-text-link" href="https://www.tesla.com/model3" target="_blank" rel="noopener"><span class="profile-link-label">Model 3</span> <span aria-hidden="true">↗</span></a></li>
+            <li><a class="profile-text-link" href="https://www.tesla.com/modely" target="_blank" rel="noopener"><span class="profile-link-label">Model Y</span> <span aria-hidden="true">↗</span></a></li>
+            <li><a class="profile-text-link" href="https://www.youtube.com/watch?v=4HEjwX-REIE" target="_blank" rel="noopener"><span class="profile-link-label">Grok in Tesla vehicles</span> <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </li>
+        <li class="profile-role">
+          <div class="about-role-row">
+            <img class="profile-employer-logo" src="assets/general-assets/developer-academy-federico-ii-logo.jpeg" width="48" height="48" alt="" loading="lazy">
+            <div class="about-role-heading">
+              <h3 class="about-role-company">Apple Developer Academy</h3>
+              <p class="about-role-title">Design Mentor → Senior Design Mentor <span class="about-role-note">· Promoted in 2021</span></p>
+              <p class="about-role-date">2019–2025</p>
+            </div>
           </div>
-          <p class="profile-role-date">2019–2025</p>
-        </article>
-        <article class="profile-role">
-          <img class="profile-employer-logo profile-employer-logo--cws" src="assets/general-assets/create-with-swift-logo.svg" width="48" height="48" alt="" loading="lazy">
-          <div class="profile-role-info">
-            <h3><a class="profile-text-link" href="https://www.createwithswift.com/author/emanueleagosta/" target="_blank" rel="noopener"><span class="profile-link-label">Create with Swift</span> <span aria-hidden="true">↗</span></a></h3>
-            <p>Product Designer · Freelance</p>
-          </div>
-          <p class="profile-role-date">2023–2025</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="portfolio-shell profile-capabilities" aria-labelledby="skills-title">
-      <div class="about-expertise">
-        <h2 class="archive-section-title" id="skills-title">What I bring</h2>
-        <div class="about-expertise-grid">
-          <div class="about-expertise-item">
-            <svg class="about-expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            <h3>Product design</h3>
-            <p>I prototype interfaces, build design systems, and adapt interactions for mobile, web, and spatial computing.</p>
-          </div>
-          <div class="about-expertise-item">
-            <svg class="about-expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <h3>Research</h3>
-            <p>I use interviews, usability tests, and accessibility reviews to find where people get stuck.</p>
-          </div>
-          <div class="about-expertise-item">
-            <svg class="about-expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5zM22 10v6M6 12v4a6 3 0 0 0 12 0v-4"/></svg>
-            <h3>Learning design</h3>
-            <p>I develop courses and hands-on workshops and help teams apply what they learn.</p>
-          </div>
-          <div class="about-expertise-item">
-            <svg class="about-expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8L10 3ZM19 13v6m-3-3h6"/></svg>
-            <h3>AI and workflows</h3>
-            <p>I build AI tools and templates that simplify content planning and automate repetitive work.</p>
-          </div>
-        </div>
-      </div>
+          <ul class="about-role-resources" role="list" aria-label="Coverage of the Naples Academy">
+            <li><a class="profile-text-link" href="https://www.apple.com/uk/newsroom/2021/09/apple-expands-naples-developer-academy-creating-new-opportunities-for-european-entrepreneurs/" target="_blank" rel="noopener"><span class="profile-link-label">Apple Newsroom · Academy expansion</span> <span aria-hidden="true">↗</span></a></li>
+            <li><a class="profile-text-link" href="https://ec.europa.eu/regional_policy/whats-new/panorama/2026/08/08-07-2026-a-decade-later-a-bold-gamble-in-naples-is-still-paying-off%20_en" target="_blank" rel="noopener"><span class="profile-link-label">European Commission · The Academy in Naples</span> <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </li>
+        <li class="profile-role">
+          <a class="about-role-row portfolio-list-link" href="https://www.createwithswift.com/author/emanueleagosta/" target="_blank" rel="noopener" aria-labelledby="cws-title">
+            <img class="profile-employer-logo profile-employer-logo--cws" src="assets/general-assets/create-with-swift-logo.svg" width="48" height="48" alt="" loading="lazy">
+            <div class="about-role-heading">
+              <h3 class="about-role-company" id="cws-title">Create with Swift</h3>
+              <p class="about-role-title">Product Designer · Freelance</p>
+              <p class="about-role-date">2023–2025</p>
+            </div>
+            <span class="about-role-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
   </main>
 
   <footer class="portfolio-footer">
     <div class="portfolio-shell portfolio-footer-inner">
-      <nav class="portfolio-footer-links" aria-label="Footer">
-        <a href="mailto:emanuele.agosta@icloud.com"><span>Email</span></a>
-        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span></a>
+      <nav class="portfolio-footer-links" aria-label="Contact links">
+        <a href="mailto:emanuele.agosta@icloud.com"><span>Email</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a1.94 1.94 0 0 1-2.009 0L2 7"/></svg></a>
+        <a href="https://www.linkedin.com/in/emanueleagosta/" target="_blank" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+        <a href="https://www.behance.net/emanueleagosta" target="_blank" rel="noopener"><span>Behance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+        <a href="https://x.com/emanueleagosta1" target="_blank" rel="noopener"><span>X</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+        <a href="https://www.threads.com/@emanuele.agosta" target="_blank" rel="noopener"><span>Threads</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
       </nav>
       <p class="portfolio-footer-credit">&copy; 2026 Emanuele Agosta. All rights reserved.</p>
     </div>

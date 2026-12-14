@@ -1921,6 +1921,7 @@ html:has(.portfolio-header) {
 }
 
 .portfolio-header-inner {
+  --portfolio-width: var(--portfolio-content-width);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -2214,6 +2215,7 @@ html:has(.portfolio-header) {
 }
 
 .portfolio-footer-inner {
+  --portfolio-width: var(--portfolio-content-width);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -2236,12 +2238,18 @@ html:has(.portfolio-header) {
 .portfolio-footer-links a {
   display: flex;
   align-items: center;
+  gap: .25rem;
   min-height: 2.75rem;
 }
 
-.portfolio-footer-work {
-  color: var(--portfolio-ink);
-  font-weight: var(--portfolio-type-semibold);
+.portfolio-footer-links svg {
+  width: .875rem;
+  height: .875rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (max-width: 42rem) {
