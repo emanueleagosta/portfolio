@@ -291,7 +291,7 @@
       if (document.hidden) stopIllustration();
     });
 
-    function showAspect(index, keyboard = false) {
+    function showAspect(index, { keyboard = false, automatic = false } = {}) {
       const next = (index + aspects.length) % aspects.length;
       if (next === active) return;
       if (stories[active].contains(document.activeElement)) switcher.focus({ preventScroll: true });
@@ -299,6 +299,7 @@
       const aspect = aspects[active];
       article.textContent = aspect.article;
       introduction.dataset.bioTheme = aspect.theme;
+      description.setAttribute('aria-live', automatic ? 'off' : 'polite');
       const instant = reduced.matches || keyboard;
       cancelAnimationFrame(instantFrame);
       introduction.dataset.bioInstant = String(instant);
@@ -316,7 +317,72 @@
         instantFrame = requestAnimationFrame(() => { delete introduction.dataset.bioInstant; });
       }
     }
-    switcher.addEventListener('click', event => showAspect(active + 1, event.detail === 0));
+    switcher.addEventListener('click', event => showAspect(active + 1, { keyboard: event.detail === 0 }));
+
+    function previewNextRole() {
+      if (reduced.matches || !('IntersectionObserver' in window) || introduction.matches(':focus-within')) return;
+
+      const listeners = new AbortController();
+      const options = { signal: listeners.signal };
+      const headerHeight = document.querySelector('.portfolio-header').getBoundingClientRect().height;
+      const interval = 8000;
+      let remaining = interval;
+      let startedAt;
+      let timer;
+      let inView = false;
+
+      function pause() {
+        if (timer === undefined) return;
+        clearTimeout(timer);
+        timer = undefined;
+        remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      }
+
+      function stop() {
+        pause();
+        observer.disconnect();
+        listeners.abort();
+      }
+
+      function updateTimer() {
+        if (listeners.signal.aborted) return;
+        if (!inView || document.hidden) {
+          pause();
+          return;
+        }
+        if (timer !== undefined) return;
+        startedAt = performance.now();
+        timer = setTimeout(() => {
+          if (document.hidden) {
+            pause();
+            return;
+          }
+          if (reduced.matches) {
+            stop();
+            return;
+          }
+          timer = undefined;
+          remaining = interval;
+          showAspect(active + 1, { automatic: true });
+          updateTimer();
+        }, remaining);
+      }
+
+      const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio === 1;
+        updateTimer();
+      }, { threshold: 1, rootMargin: `-${headerHeight}px 0px 0px` });
+      observer.observe(switcher);
+      document.addEventListener('visibilitychange', updateTimer, options);
+      reduced.addEventListener('change', event => {
+        if (event.matches) stop();
+      }, options);
+      for (const event of ['pointerenter', 'pointerdown', 'focusin', 'click']) {
+        introduction.addEventListener(event, stop, options);
+      }
+    }
+
+    previewNextRole();
     description.addEventListener('focusin', event => {
       const word = event.target.closest('.bio-word');
       transitions.get(word)?.cancel();
