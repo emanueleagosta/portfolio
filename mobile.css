@@ -166,10 +166,6 @@
     min-height: 2.75rem;
   }
 
-  .work-card-art--mac {
-    padding-inline: .25rem;
-  }
-
   .case-main :is(.case-mockups--adaptive, .case-media-pair) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -178,12 +174,21 @@
     --mobile-gallery-column: min(76%, 18rem);
   }
 
+  .work-featured {
+    --work-image-width: min(81%, 21rem);
+  }
+
+  .work-card-gallery[data-mobile-gallery] {
+    --mobile-gallery-column: var(--work-image-width);
+  }
+
   [data-mobile-gallery][tabindex="0"]:focus-visible {
     outline: 2px solid var(--portfolio-focus);
     outline-offset: -2px;
   }
 
   .case-main [data-mobile-gallery],
+  .work-card-gallery[data-mobile-gallery],
   .selected-writing-grid[data-mobile-gallery] {
     display: grid;
     grid-template-columns: none;
