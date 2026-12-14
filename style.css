@@ -1824,6 +1824,7 @@ a:focus-visible, button:focus-visible {
 /* Shared navigation and page frame */
 :root {
   --portfolio-width: 67.5rem;
+  --portfolio-content-width: 48rem;
   --portfolio-gutter: clamp(1rem, 6.15vw, 2.5rem);
   --portfolio-paper: #fff;
   --portfolio-ink: #141414;
@@ -1902,11 +1903,11 @@ html:has(.portfolio-header) {
   color: var(--portfolio-ink);
 }
 
-.work-page .portfolio-header {
+:is(.work-page, .case-page) .portfolio-header {
   background: rgb(255 255 255 / 90%);
 }
 
-.work-page .portfolio-social summary {
+:is(.work-page, .case-page) .portfolio-social summary {
   font-weight: var(--portfolio-type-medium);
 }
 
@@ -1917,7 +1918,7 @@ html:has(.portfolio-header) {
     backdrop-filter: blur(16px) saturate(125%);
   }
 
-  .work-page .portfolio-header {
+  :is(.work-page, .case-page) .portfolio-header {
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
@@ -2282,14 +2283,13 @@ html:has(.portfolio-header) {
 
 /* Work */
 .work-page {
-  --work-content-width: 48rem;
   --work-copy-muted: #50504d;
   background: var(--portfolio-paper);
   color: var(--portfolio-ink);
 }
 
 .work-page :is(.work-main, .portfolio-footer-inner) {
-  --portfolio-width: var(--work-content-width);
+  --portfolio-width: var(--portfolio-content-width);
 }
 
 .work-page .bio-copy {
@@ -2762,7 +2762,7 @@ body:has(:focus-visible) .portfolio-scroll-edge {
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .portfolio-header,
-  .work-page .portfolio-header {
+  :is(.work-page, .case-page) .portfolio-header {
     background: var(--bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

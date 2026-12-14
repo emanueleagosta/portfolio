@@ -12,6 +12,10 @@
   padding-block: clamp(1rem, 2.5vw, 2.25rem) var(--case-gap);
 }
 
+.case-page .portfolio-footer-inner {
+  --portfolio-width: var(--portfolio-content-width);
+}
+
 .case-back,
 .case-action,
 .case-chapters a {
@@ -41,6 +45,12 @@
   display: grid;
   gap: clamp(1.5rem, 3vw, 2.75rem);
 }
+
+.case-hero--b-roll { --case-hero-surface: #f2faf6; }
+.case-hero--geoshot { --case-hero-surface: #fff7f1; }
+.case-hero--medusa { --case-hero-surface: #f5f2f8; }
+.case-hero--lucid { --case-hero-surface: #f1f3f9; }
+.case-hero--apple-music-classical { --case-hero-surface: #f1f4ee; }
 
 .case-intro {
   padding-top: .375rem;
@@ -217,6 +227,55 @@
   }
 
 
+}
+
+@media (min-width: 55rem) and (not ((max-width: 62rem) and (max-height: 34rem) and (hover: none) and (pointer: coarse))) {
+  .case-page .case-main {
+    --portfolio-width: 90rem;
+    --portfolio-type-title: clamp(1.75rem, 2.65vw, 2rem);
+    --portfolio-tracking-title: var(--portfolio-tracking-heading);
+    --portfolio-type-lead: clamp(1.0625rem, 1rem + .18vw, 1.125rem);
+    --portfolio-type-reading: var(--portfolio-type-lead);
+    --portfolio-type-section: clamp(1.375rem, 1.15rem + .55vw, 1.625rem);
+    --case-copy: min(100%, 38rem, 64ch);
+    --case-radius: var(--radius-md);
+    --case-rail-width: clamp(8.25rem, 11vw, 9.75rem);
+    --case-rail-gap: clamp(1.25rem, 8vw - 3rem, 4.5rem);
+    --case-column: min(var(--portfolio-content-width), calc(100% - 2 * (var(--case-rail-width) + var(--case-rail-gap))));
+  }
+
+  .case-page .case-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--case-column)) minmax(0, 1fr);
+    column-gap: var(--case-rail-gap);
+  }
+
+  .case-page .case-contents {
+    justify-self: end;
+    inline-size: var(--case-rail-width);
+    margin-inline: 0;
+  }
+
+  .case-page .case-chapters a {
+    padding-inline: .5rem;
+  }
+
+  .case-page .case-study > .case-back {
+    margin-inline-start: calc((100% - var(--case-column)) / 2 - var(--case-rail-gap) - var(--case-rail-width));
+    font-weight: var(--portfolio-type-medium);
+  }
+
+  .case-page .case-hero {
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .case-page .case-hero .case-hero-art {
+    border-radius: var(--case-radius);
+    background: var(--case-hero-surface, var(--portfolio-surface));
+  }
+
+  .case-page .case-hero .case-devices {
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
 }
 
 .case-action:active {
