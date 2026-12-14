@@ -253,21 +253,15 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  a.talk-card .talk-media img {
+  a.talk-card:not(.talk-card--row) .talk-media img {
     transition: transform var(--portfolio-hover) var(--portfolio-ease-out);
   }
 
-  a.talk-card:hover .talk-media img {
+  a.talk-card:not(.talk-card--row):hover .talk-media img {
     transform: translateY(-2px) scale(1.014);
   }
 
-  @supports (transition-timing-function: linear(0, 1)) {
-    a.talk-card .talk-media img {
-      transition-timing-function: var(--portfolio-ease-out);
-    }
-  }
-
-  a.talk-card:active .talk-media img {
+  a.talk-card:not(.talk-card--row):active .talk-media img {
     transform: scale(1.01);
   }
 }
@@ -389,31 +383,6 @@
     background: var(--portfolio-line);
   }
 
-  .article-card:hover h3 {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.17em;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .article-media img {
-    transition: transform var(--portfolio-hover) var(--portfolio-ease-out);
-  }
-
-  .article-card:hover .article-media img {
-    transform: translateY(-2px) scale(1.014);
-  }
-
-  @supports (transition-timing-function: linear(0, 1)) {
-    .article-media img {
-      transition-timing-function: var(--portfolio-ease-out);
-    }
-  }
-
-  .article-card:active .article-media img {
-    transform: scale(1.01);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -677,14 +646,156 @@
   text-underline-offset: .2em;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  :is(.selected-writing-card, a.talk-card, .article-card):hover {
-    background: var(--portfolio-surface-hover);
-  }
-}
-
 @media (max-width: 48rem) {
   .selected-writing-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.archive-editorial {
+  --archive-copy-muted: #50504d;
+  --archive-thumbnail-width: clamp(4.5rem, 15vw, 7rem);
+}
+
+.archive-editorial :is(.archive-main, .portfolio-footer-inner) {
+  --portfolio-width: var(--portfolio-content-width);
+}
+
+.archive-page.archive-editorial .archive-main {
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.archive-editorial :is(.talk-card, .selected-writing-card, .article-card) {
+  border-radius: 0;
+  background: transparent;
+}
+
+.archive-editorial .archive-main a.archive-card:focus-visible {
+  border-radius: var(--radius-sm);
+}
+
+.archive-editorial :is(.talk-media, .selected-writing-media) {
+  border-radius: var(--radius-md);
+}
+
+.archive-editorial :is(.talk-copy, .selected-writing-copy) {
+  gap: .35rem;
+  margin-block-start: .65rem;
+  padding: 0;
+}
+
+.archive-editorial :is(.talk-copy h2, .selected-writing-card h3, .article-copy h3) {
+  font-size: var(--portfolio-type-compact);
+  font-weight: var(--portfolio-type-semibold);
+  letter-spacing: normal;
+}
+
+.archive-editorial :is(.talk-copy > p:not(.archive-meta), .selected-writing-card p:not(.archive-meta), .article-description) {
+  color: var(--archive-copy-muted);
+  font-size: var(--portfolio-type-compact);
+  font-weight: var(--portfolio-type-medium);
+}
+
+.archive-editorial .archive-meta {
+  font-weight: var(--portfolio-type-medium);
+}
+
+.archive-editorial .archive-action {
+  font-weight: var(--portfolio-type-medium);
+}
+
+.archive-editorial a:focus-visible .archive-action-label {
+  background-size: 100% 1px;
+}
+
+@media (forced-colors: active) {
+  .archive-editorial a:is(:hover, :focus-visible) .archive-action-label {
+    text-decoration: underline;
+  }
+}
+
+.speaking-page .talk-grid {
+  row-gap: 0;
+}
+
+.speaking-page .talk-card--row {
+  display: grid;
+  overflow: visible;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--archive-thumbnail-width) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding-block: .625rem;
+  border-bottom: 1px solid var(--portfolio-line);
+}
+
+.speaking-page .talk-card:not(.talk-card--row) + .talk-card--row {
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.speaking-page .talk-card--row .talk-media {
+  aspect-ratio: 1.65;
+  border-radius: var(--radius-sm);
+}
+
+.speaking-page .talk-card--row .talk-copy {
+  grid-template-rows: auto;
+  gap: .2rem;
+  margin: 0;
+}
+
+.speaking-page .talk-card--row .talk-copy > :is(h2, p) {
+  max-width: none;
+}
+
+.talk-row-action {
+  color: var(--portfolio-muted);
+  font-size: var(--portfolio-type-label);
+}
+
+.writing-page .selected-writing {
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+}
+
+.writing-page .selected-writing-card .archive-action {
+  min-height: 2rem;
+}
+
+.writing-page #more-writing-title {
+  margin-bottom: .875rem;
+  font-size: var(--portfolio-type-subheading);
+}
+
+.writing-page #articles-container {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: 0;
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.writing-page .article-card {
+  min-height: 0;
+  padding: .625rem 0;
+  border-bottom: 1px solid var(--portfolio-line);
+}
+
+.writing-page .article-media {
+  flex-basis: var(--archive-thumbnail-width);
+  aspect-ratio: 1.65;
+  border-radius: var(--radius-sm);
+}
+
+.writing-page .article-description {
+  min-block-size: 0;
+}
+
+@media (max-width: 44rem) {
+  .speaking-page .talk-card + .talk-card:not(.talk-card--row) {
+    margin-block-start: 1.375rem;
+  }
+
+  .speaking-page .talk-card--row {
+    column-gap: .75rem;
   }
 }

@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.href = article.url;
       card.target = '_blank';
       card.rel = 'noopener';
-      card.className = 'article-card';
+      card.className = 'article-card portfolio-list-link';
 
       if (article.image) {
         const thumbnail = document.createElement('div');
