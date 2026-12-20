@@ -153,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const articleUrl = url => new URL(url).pathname.replace(/\/$/, '');
 
   function renderArticles(articles) {
+    const previousCards = new Map([...container.children].map(card => [articleUrl(card.href), card]));
     for (const card of document.querySelectorAll('.selected-writing-card')) {
       const article = articles.find(item => articleUrl(item.url) === articleUrl(card.href));
       if (article?.subtitle) card.querySelector('.selected-writing-description').textContent = article.subtitle;
@@ -166,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
       selectedUrls.add(path);
       return true;
     }).map(article => {
+      const path = articleUrl(article.url);
       const card = document.createElement('a');
       card.href = article.url;
       card.target = '_blank';
@@ -198,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const title = document.createElement('h3');
-      const slug = articleUrl(article.url).split('/').pop();
+      const slug = path.split('/').pop();
       title.textContent = editorialTitles[slug] || article.title;
       info.append(title);
 
@@ -215,11 +217,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       arrow.className = 'article-arrow';
       card.append(info, arrow);
-      return card;
+
+      const previous = previousCards.get(path);
+      if (!previous) return card;
+
+      // Keep the row's in-progress entrance animation during a feed refresh.
+      previousCards.delete(path);
+      previous.href = card.href;
+      if (previous.innerHTML !== card.innerHTML) previous.replaceChildren(...card.childNodes);
+      return previous;
     });
 
     container.replaceChildren(...cards);
-    container.dispatchEvent(new Event('articlesrendered'));
+    container.dispatchEvent(new CustomEvent('articlesrendered', { detail: { removedCards: [...previousCards.values()] } }));
   }
 
   async function loadArticles() {

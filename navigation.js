@@ -235,12 +235,13 @@ async function reveal(element, kind, delay = 0) {
   }
 
   const homeCard = kind === 'work-card' && element.matches('.work-gallery > article');
-  if ((kind === 'case-media' || kind === 'work-card') && !homeCard) {
+  if ((kind === 'case-media' || kind === 'work-card') && !homeCard && !element.matches('.article-card')) {
+    if (kind === 'work-card') element.setAttribute('data-work-reveal', 'pending');
     // Start the reveal when the image can actually be seen, rather than while it loads.
     const images = [...element.querySelectorAll('img')];
     const decoded = Promise.allSettled(images.filter(img => !img.complete).map(img => img.decode()));
     if (kind === 'work-card') {
-      // Remote article thumbnails must not hold back the card's text indefinitely.
+      // Images should not hold back the rest of the card indefinitely.
       let timer;
       await Promise.race([decoded, new Promise(resolve => { timer = setTimeout(resolve, 1200); })]);
       clearTimeout(timer);
@@ -560,12 +561,10 @@ if (chapterContents) {
 }
 
 document.getElementById('articles-container')?.addEventListener('articlesrendered', event => {
-  // A feed refresh should not hide cards the reader can already see.
-  if (revealObserver) {
-    for (const card of event.currentTarget.children) {
-      const bounds = card.getBoundingClientRect();
-      if (bounds.top < innerHeight && bounds.bottom > 0) seen.add(card);
-    }
+  if (!revealObserver) return;
+  for (const card of event.detail.removedCards) {
+    revealObserver.unobserve(card);
+    reveals.get(card)?.cancel();
   }
   observeReveals(event.currentTarget);
 });

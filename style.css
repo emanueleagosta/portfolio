@@ -2017,16 +2017,11 @@ html:has(.portfolio-header) {
 }
 
 .portfolio-social-icon {
-  display: grid;
-  place-items: center;
   flex: 0 0 1.125rem;
+  inline-size: 1.125rem;
   block-size: 1.125rem;
-  border: 1px solid currentColor;
-  border-radius: .25rem;
-  color: var(--portfolio-muted);
-  font-size: .625rem;
-  font-weight: 700;
-  line-height: 1;
+  object-fit: contain;
+  opacity: .62;
 }
 
 @media (prefers-reduced-motion: no-preference) {

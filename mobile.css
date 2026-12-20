@@ -105,7 +105,9 @@
     inset: calc(100% + .375rem) 0 auto auto;
     z-index: 2;
     inline-size: 10.5rem;
-    overflow: visible;
+    max-block-size: calc(100dvh - var(--mobile-header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - .75rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: .25rem;
     border: 1px solid var(--portfolio-line);
     border-radius: 1rem;
