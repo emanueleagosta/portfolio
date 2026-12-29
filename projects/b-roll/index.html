@@ -79,7 +79,7 @@
                     <div class="case-hero case-hero--b-roll">
                         <header class="case-intro">
                             <h1 class="case-title" id="case-title">B.Roll: Movie and TV Tracker</h1>
-                            <p class="case-subtitle">Research, design, and development across iPhone, iPhone Duo, and iPad.</p>
+                            <p class="case-subtitle">Designing and developing a native SwiftUI app for iPhone, iPhone Duo, and iPad.</p>
                             <a href="https://apps.apple.com/us/app/b-roll-movies-tv-tracker/id6751709573" class="case-action"
                                 target="_blank" rel="noopener">
                                 B.Roll on the App Store ↗
@@ -96,8 +96,9 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="overview" tabindex="-1">Overview</h2>
                         <div class="case-reading">
-                            <p>B.Roll helps people <strong>organize movies, track TV shows</strong>, and resume watching. Interviews with movie and TV enthusiasts, alongside a review of existing trackers, informed how collections and viewing progress work.</p>
-                            <p>Feedback from more than <strong>500 beta testers</strong> shaped navigation, tracking, and accessibility before the App Store launch.</p>
+                            <p>I designed and developed B.Roll to help people keep track of the movies they want to see and the TV shows they’re watching.</p>
+                            <p>Interviews with movie and TV enthusiasts informed the initial design. Feedback from more than <strong>500 beta testers</strong> helped me refine navigation, viewing progress, and accessibility before the App Store launch.</p>
+                            <p>Widgets and App Intents bring frequently used actions outside the app, while on-device intelligence helps people discover what to watch next.</p>
                             <ul class="case-credits" role="list">
                                 <li>Emanuele Agosta · Research, design, and development.</li>
                                 <li><a class="case-link" href="https://www.linkedin.com/in/alessandrostuppino/" target="_blank" rel="noopener">Alessandro Stuppino ↗</a> · Development collaboration.</li>
@@ -125,7 +126,7 @@
                         <h2 class="case-section-title" id="challenge" tabindex="-1">Challenge</h2>
                         <div class="case-reading">
                             <p>Interviews and comparisons with TV Time, Letterboxd, and Trakt revealed three recurring problems: dense screens hid viewing progress, some apps required an account before exploration, and controls departed from familiar iOS patterns.</p>
-                            <p>I prioritized <strong>saving titles</strong> and <strong>viewing progress</strong>, using native controls. People can start without a B.Roll account and sync their library through iCloud.</p>
+                            <p>I prioritized <strong>saving titles</strong> and <strong>viewing progress</strong>. iCloud keeps viewing progress in sync without requiring a separate account.</p>
                         </div>
                         <figure class="case-visual"><img src="../../assets/product-design/b-roll/b-roll-iphone-18-pro-and-ipad-mockup.webp" width="1416" height="937" alt="Movie details adapted for iPhone and landscape iPad" loading="lazy" decoding="async"></figure>
 
@@ -135,7 +136,7 @@
                         <h2 class="case-section-title" id="features" tabindex="-1">Interaction design</h2>
                         <div class="case-reading">
                             <p id="filters" tabindex="-1">Four tabs separate the main tasks: <strong>Explore</strong> for new and trending titles, <strong>Movies</strong> for saved and watched films, <strong>TV Shows</strong> for series progress and <strong>Watch Next</strong>, and <strong>Search</strong> for titles, genres, and streaming services.</p>
-                            <p>Early versions mixed saved series and upcoming episodes. Top filters now separate <strong>Watchlist</strong> from <strong>Watch Next</strong>, so people can switch between browsing saved series and finding their next episode.</p>
+                            <p>Early versions grouped saved series and upcoming episodes together. I separated them into <strong>Watchlist</strong> and <strong>Watch Next</strong>, giving people a dedicated space to find their next episode.</p>
                         </div>
                         <div class="case-mockups case-mockups--cropped" data-mobile-gallery="Watchlist and Watch Next screenshots">
                             <figure class="case-mockup">
@@ -154,7 +155,8 @@
                             </figure>
                         </div>
                         <div class="case-reading">
-                            <p>Visible states and explicit action labels distinguish <strong>Added</strong>, <strong>In Progress</strong>, and <strong>Watched</strong>, showing both the status and what a tap changes. Beta feedback also led to <strong>Stopped</strong>: series stay in the collection without appearing among shows to continue.</p>
+                            <p>Visible states and explicit action labels distinguish <strong>Added</strong>, <strong>In Progress</strong>, and <strong>Watched</strong>, showing both the status and what a tap changes.</p>
+                            <p>Beta feedback also led to a new state, <strong>Stopped</strong>. People could now keep a series in their collection without seeing it among the shows they wanted to continue.</p>
                             <p id="progress" tabindex="-1">When earlier episodes remain unwatched, a <strong>confirmation alert</strong> asks whether to mark just the selected episode or previous ones too. Marking an entire series as watched also requires confirmation, protecting the viewing record from unintended changes.</p>
                         </div>
                     </section>
@@ -163,7 +165,7 @@
                     <section class="case-section">
                         <h2 class="case-section-title" id="adaptive" tabindex="-1">Adaptive design</h2>
                         <div class="case-reading">
-                            <p>Layouts adapt to the space available for browsing, tracking, and title details. Navigation follows each device while keeping the core tasks familiar.</p>
+                            <p>I used native components and adapted layouts to the available space across devices and window sizes. Navigation follows each device while keeping the core tasks familiar.</p>
                         </div>
                         <figure class="case-visual case-visual--boxed case-visual--pose"><img src="../../assets/product-design/b-roll/b-roll-iphone-duo-ai.webp" width="1920" height="1080" alt="B.Roll recommendations on a partially folded iPhone Duo above a hand" loading="lazy" decoding="async"></figure>
                         <div class="case-reading">
